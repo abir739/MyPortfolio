@@ -35,6 +35,7 @@ class _App {
   final String? playStore;
   final String? appStore;
   final String? website;
+  final bool whiteLabel;
   const _App({
     required this.title,
     required this.description,
@@ -43,6 +44,7 @@ class _App {
     this.playStore,
     this.appStore,
     this.website,
+    this.whiteLabel = false,
   });
 }
 
@@ -1617,6 +1619,28 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
           tech: const ['Flutter', 'GetX', 'WebSocket', 'Dio'],
           website: 'https://zenifytrip.com/',
         ),
+        _App(
+          title: 'Tunisie Booking',
+          description: _tr(
+            'Travel agency brand (hotels in Tunisia, organised trips, flights, Omra) running on the white-label platform, with its own flavor, theme and feature set.',
+            "Marque d'agence de voyage (hôtels en Tunisie, voyages organisés, vols, Omra) basée sur la plateforme white-label, avec son propre flavor, thème et fonctionnalités.",
+          ),
+          image: 'assets/images/tunisie_booking.png',
+          tech: const ['Flutter', 'White-label', 'Feature flags', 'Multi-flavor'],
+          website: 'https://tn.tunisiebooking.com/',
+          whiteLabel: true,
+        ),
+        _App(
+          title: 'CityGo',
+          description: _tr(
+            'Car rental and transfers brand (rental, chauffeur service, airport transfers, long-term leasing) running on the white-label platform.',
+            'Marque de location de voitures et de transferts (location, chauffeur, transferts aéroport, LLD) basée sur la plateforme white-label.',
+          ),
+          image: 'assets/images/citygo.png',
+          tech: const ['Flutter', 'White-label', 'Transfers', 'Multi-flavor'],
+          website: 'https://www.citygo.tn/',
+          whiteLabel: true,
+        ),
       ];
 
   List<_Project> get _projects => [
@@ -1745,7 +1769,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _subheading(_tr('Production apps', 'Applications en production')),
+          _subheading(_tr('Production apps & brands', 'Applications & marques en production')),
           _grid(_apps.map((a) => _HoverLift(child: _appCard(a))).toList()),
           const SizedBox(height: 44),
           _subheading(_tr('Personal projects', 'Projets personnels')),
@@ -1797,10 +1821,13 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
     final liveBadge = Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: _green,
+        color: a.whiteLabel ? _accent : _green,
         borderRadius: BorderRadius.circular(999),
       ),
-      child: Text(_tr('Live', 'En ligne'),
+      child: Text(
+          a.whiteLabel
+              ? _tr('White-label brand', 'Marque white-label')
+              : _tr('Live', 'En ligne'),
           style: _ts(11, weight: FontWeight.w800, color: Colors.white)),
     );
     return _imageCard(
