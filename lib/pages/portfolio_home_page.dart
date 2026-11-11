@@ -1,33 +1,118 @@
+import 'dart:ui' show ImageFilter;
+
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:animate_do/animate_do.dart';
-import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+// ─── DATA MODELS ─────────────────────────────────────────────────────────────
+
+class _Exp {
+  final String title;
+  final String company;
+  final String location;
+  final String period;
+  final bool current;
+  final List<String> bullets;
+  final List<String> tech;
+  const _Exp({
+    required this.title,
+    required this.company,
+    required this.location,
+    required this.period,
+    required this.bullets,
+    this.current = false,
+    this.tech = const [],
+  });
+}
+
+class _App {
+  final String title;
+  final String description;
+  final String image;
+  final List<String> tech;
+  final String? playStore;
+  final String? appStore;
+  final String? website;
+  const _App({
+    required this.title,
+    required this.description,
+    required this.image,
+    required this.tech,
+    this.playStore,
+    this.appStore,
+    this.website,
+  });
+}
+
+class _Project {
+  final String title;
+  final String description;
+  final String image;
+  final String github;
+  final List<String> tech;
+  final List<String> bullets;
+  final bool featured;
+  const _Project({
+    required this.title,
+    required this.description,
+    required this.image,
+    required this.github,
+    required this.tech,
+    this.bullets = const [],
+    this.featured = false,
+  });
+}
+
+class _SkillGroup {
+  final String title;
+  final IconData icon;
+  final List<String> items;
+  const _SkillGroup(this.title, this.icon, this.items);
+}
+
+// ─── PAGE ────────────────────────────────────────────────────────────────────
 
 class PortfolioHomePage extends StatefulWidget {
   const PortfolioHomePage({super.key});
 
   @override
-  _PortfolioHomePageState createState() => _PortfolioHomePageState();
+  State<PortfolioHomePage> createState() => _PortfolioHomePageState();
 }
 
-class _PortfolioHomePageState extends State<PortfolioHomePage>
-    with SingleTickerProviderStateMixin {
+class _PortfolioHomePageState extends State<PortfolioHomePage> {
   bool isFrench = false;
-  bool isDarkMode = true;
-  final String githubUrl = 'https://github.com/abir739';
-  final String linkedinUrl =
+  bool isDarkMode = false;
+
+  static const String email = 'abircherif212@gmail.com';
+  static const String githubUrl = 'https://github.com/abir739';
+  static const String linkedinUrl =
       'https://www.linkedin.com/in/abir-cherif-931770202/';
-  final String cvEnglishUrl =
+  static const String cvEnglishUrl =
       'https://abir739.github.io/MyPortfolio/assets/assets/pdf/Abir-Cherif-Mobile-Engineer.pdf';
-  final String cvFrenchUrl =
+  static const String cvFrenchUrl =
       'https://abir739.github.io/MyPortfolio/assets/assets/pdf/Abir_Cherif_Développeuse_Mobile.pdf';
-  final String portfolioUrl =
+  static const String portfolioUrl =
       'https://abir739.github.io/MyPortfolio/portfolio.html';
-  final ScrollController _scrollController = ScrollController();
-  late AnimationController _fabAnimationController;
-  bool _showFab = false;
+
+  final _scaffoldKey = GlobalKey<ScaffoldState>();
+  final _scrollController = ScrollController();
+  final Map<String, GlobalKey> _keys = {
+    for (final id in [
+      'home',
+      'about',
+      'experience',
+      'skills',
+      'projects',
+      'education',
+      'contact',
+    ])
+      id: GlobalKey(),
+  };
+  final _activeSection = ValueNotifier<String>('home');
+  final _progress = ValueNotifier<double>(0);
+  final _showTop = ValueNotifier<bool>(false);
 
   // Contact form
   final _nameController = TextEditingController();
@@ -37,45 +122,60 @@ class _PortfolioHomePageState extends State<PortfolioHomePage>
   bool _isSending = false;
   bool _sentSuccess = false;
 
-  // Color system — Purple/Violet + Sky Blue accent
-  Color get _primaryColor =>
-      isDarkMode ? const Color(0xFFA78BFA) : const Color(0xFF7C3AED);
-  Color get _accentColor =>
+  // ─── THEME TOKENS ──────────────────────────────────────────────────────────
+
+  Color get _primary =>
+      isDarkMode ? const Color(0xFFA78BFA) : const Color(0xFF6D28D9);
+  Color get _accent =>
       isDarkMode ? const Color(0xFF38BDF8) : const Color(0xFF0284C7);
-  Color get _backgroundColor =>
-      isDarkMode ? const Color(0xFF0D0B1A) : const Color(0xFFFAFAFF);
-  Color get _cardColor => isDarkMode ? const Color(0xFF1E1A3A) : Colors.white;
-  Color get _textColor =>
-      isDarkMode ? const Color(0xFFF1F0FF) : const Color(0xFF1E1B4B);
-  Color get _subtextColor =>
-      isDarkMode ? const Color(0xFF9CA3AF) : const Color(0xFF6B7280);
-  Color get _borderColor =>
-      isDarkMode ? const Color(0xFF2D2750) : const Color(0xFFE9D5FF);
+  Color get _bg => isDarkMode ? const Color(0xFF0B0F1E) : const Color(0xFFF6F6FB);
+  Color get _surface => isDarkMode
+      ? Colors.white.withOpacity(0.045)
+      : Colors.white.withOpacity(0.72);
+  Color get _surfaceSolid =>
+      isDarkMode ? const Color(0xFF141A2E) : Colors.white;
+  Color get _border => isDarkMode
+      ? Colors.white.withOpacity(0.09)
+      : const Color(0xFF6D28D9).withOpacity(0.09);
+  Color get _text =>
+      isDarkMode ? const Color(0xFFF1F5F9) : const Color(0xFF0F172A);
+  Color get _sub =>
+      isDarkMode ? const Color(0xFFA3AEC2) : const Color(0xFF475569);
+  Color get _muted =>
+      isDarkMode ? const Color(0xFF6B7891) : const Color(0xFF94A3B8);
+  static const Color _green = Color(0xFF10B981);
+
+  TextStyle _ts(
+    double size, {
+    FontWeight weight = FontWeight.w400,
+    Color? color,
+    double? height,
+    double? spacing,
+  }) =>
+      GoogleFonts.manrope(
+        fontSize: size,
+        fontWeight: weight,
+        color: color ?? _text,
+        height: height,
+        letterSpacing: spacing,
+      );
+
+  String _tr(String en, String fr) => isFrench ? fr : en;
+
+  // ─── LIFECYCLE ─────────────────────────────────────────────────────────────
 
   @override
   void initState() {
     super.initState();
-    _fabAnimationController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 300),
-    );
-    _scrollController.addListener(_scrollListener);
-  }
-
-  void _scrollListener() {
-    if (_scrollController.offset > 300 && !_showFab) {
-      setState(() => _showFab = true);
-      _fabAnimationController.forward();
-    } else if (_scrollController.offset <= 300 && _showFab) {
-      setState(() => _showFab = false);
-      _fabAnimationController.reverse();
-    }
+    _scrollController.addListener(_onScroll);
   }
 
   @override
   void dispose() {
     _scrollController.dispose();
-    _fabAnimationController.dispose();
+    _activeSection.dispose();
+    _progress.dispose();
+    _showTop.dispose();
     _nameController.dispose();
     _emailController.dispose();
     _subjectController.dispose();
@@ -83,72 +183,61 @@ class _PortfolioHomePageState extends State<PortfolioHomePage>
     super.dispose();
   }
 
-  Future<void> _sendMessage() async {
-    final name = _nameController.text.trim();
-    final email = _emailController.text.trim();
-    final subject = _subjectController.text.trim();
-    final message = _messageController.text.trim();
+  void _onScroll() {
+    final pos = _scrollController.position;
+    _progress.value = pos.maxScrollExtent <= 0
+        ? 0
+        : (pos.pixels / pos.maxScrollExtent).clamp(0.0, 1.0);
+    _showTop.value = pos.pixels > 500;
 
-    if (name.isEmpty || email.isEmpty || message.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(isFrench ? 'Veuillez remplir tous les champs.' : 'Please fill in all fields.'),
-        backgroundColor: Colors.red,
-      ));
-      return;
+    String active = 'home';
+    for (final entry in _keys.entries) {
+      final ctx = entry.value.currentContext;
+      if (ctx == null) continue;
+      final box = ctx.findRenderObject() as RenderBox?;
+      if (box == null || !box.attached) continue;
+      final dy = box.localToGlobal(Offset.zero).dy;
+      if (dy <= 160) active = entry.key;
     }
-
-    setState(() => _isSending = true);
-
-    final body = 'From: $name <$email>\n\n$message';
-    final mailtoUrl =
-        'mailto:abircherif212@gmail.com?subject=${Uri.encodeComponent(subject.isEmpty ? 'Portfolio Contact' : subject)}&body=${Uri.encodeComponent(body)}';
-
-    await _launchUrl(mailtoUrl);
-
-    _nameController.clear();
-    _emailController.clear();
-    _subjectController.clear();
-    _messageController.clear();
-    setState(() { _isSending = false; _sentSuccess = true; });
-    await Future.delayed(const Duration(seconds: 3));
-    if (mounted) setState(() => _sentSuccess = false);
+    if (pos.pixels >= pos.maxScrollExtent - 4) active = 'contact';
+    _activeSection.value = active;
   }
 
+  void _scrollTo(String id) {
+    final ctx = _keys[id]?.currentContext;
+    if (ctx == null) return;
+    Scrollable.ensureVisible(
+      ctx,
+      duration: const Duration(milliseconds: 750),
+      curve: Curves.easeInOutCubic,
+    );
+  }
+
+  // ─── ACTIONS ───────────────────────────────────────────────────────────────
+
   Future<void> _launchUrl(String url) async {
-    final Uri uri = Uri.parse(url);
+    final uri = Uri.parse(url);
     try {
-      if (kIsWeb && url.startsWith('mailto:')) {
+      if (kIsWeb) {
         await launchUrl(
           uri,
           mode: LaunchMode.platformDefault,
-          webOnlyWindowName: '_self',
-        );
-      } else if (kIsWeb) {
-        await launchUrl(
-          uri,
-          mode: LaunchMode.platformDefault,
-          webOnlyWindowName: '_blank',
+          webOnlyWindowName: url.startsWith('mailto:') ? '_self' : '_blank',
         );
       } else {
-        final canLaunch = await canLaunchUrl(uri);
-        if (!canLaunch) throw 'Cannot launch this URL';
-        LaunchMode mode;
-        if (url.startsWith('mailto:') ||
-            url.startsWith('tel:') ||
-            url.startsWith('sms:')) {
-          mode = LaunchMode.platformDefault;
-        } else {
-          mode = LaunchMode.externalApplication;
-        }
-        await launchUrl(uri, mode: mode);
+        if (!await canLaunchUrl(uri)) throw 'Cannot launch $url';
+        await launchUrl(
+          uri,
+          mode: url.startsWith('mailto:')
+              ? LaunchMode.platformDefault
+              : LaunchMode.externalApplication,
+        );
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              isFrench ? 'Impossible d\'ouvrir le lien' : 'Could not open link',
-            ),
+            content: Text(_tr('Could not open link', "Impossible d'ouvrir le lien")),
             backgroundColor: Colors.red,
           ),
         );
@@ -157,258 +246,391 @@ class _PortfolioHomePageState extends State<PortfolioHomePage>
     }
   }
 
-  void _toggleLanguage() => setState(() => isFrench = !isFrench);
-  void _toggleDarkMode() => setState(() => isDarkMode = !isDarkMode);
   void _downloadCV() => _launchUrl(isFrench ? cvFrenchUrl : cvEnglishUrl);
 
-  void _scrollToSection(double position) {
-    _scrollController.animateTo(
-      position,
-      duration: const Duration(milliseconds: 800),
-      curve: Curves.easeInOut,
+  Future<void> _sendMessage() async {
+    final name = _nameController.text.trim();
+    final from = _emailController.text.trim();
+    final subject = _subjectController.text.trim();
+    final message = _messageController.text.trim();
+
+    if (name.isEmpty || from.isEmpty || message.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(_tr('Please fill in your name, email and message.',
+            'Veuillez renseigner votre nom, email et message.')),
+        backgroundColor: Colors.red,
+      ));
+      return;
+    }
+
+    setState(() => _isSending = true);
+    final body = 'From: $name <$from>\n\n$message';
+    await _launchUrl(
+      'mailto:$email?subject=${Uri.encodeComponent(subject.isEmpty ? 'Portfolio Contact' : subject)}&body=${Uri.encodeComponent(body)}',
     );
+    _nameController.clear();
+    _emailController.clear();
+    _subjectController.clear();
+    _messageController.clear();
+    setState(() {
+      _isSending = false;
+      _sentSuccess = true;
+    });
+    await Future.delayed(const Duration(seconds: 3));
+    if (mounted) setState(() => _sentSuccess = false);
   }
+
+  // ─── BUILD ─────────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = MediaQuery.of(context).size.width < 600;
+    final width = MediaQuery.of(context).size.width;
+    final isMobile = width < 900;
+
     return Theme(
-      data: isDarkMode
-          ? ThemeData.dark().copyWith(
-              scaffoldBackgroundColor: _backgroundColor,
-              cardColor: _cardColor,
-              primaryColor: _primaryColor,
-              iconTheme: IconThemeData(color: _textColor),
-            )
-          : ThemeData.light().copyWith(
-              scaffoldBackgroundColor: _backgroundColor,
-              cardColor: _cardColor,
-              primaryColor: _primaryColor,
-              iconTheme: IconThemeData(color: _textColor),
-            ),
+      data: (isDarkMode ? ThemeData.dark() : ThemeData.light()).copyWith(
+        scaffoldBackgroundColor: _bg,
+        primaryColor: _primary,
+        colorScheme: (isDarkMode
+                ? const ColorScheme.dark()
+                : const ColorScheme.light())
+            .copyWith(primary: _primary, secondary: _accent),
+        textSelectionTheme: TextSelectionThemeData(cursorColor: _primary),
+      ),
       child: Scaffold(
-        backgroundColor: _backgroundColor,
-        body: CustomScrollView(
-          controller: _scrollController,
-          slivers: [
-            _buildAppBar(),
-            SliverToBoxAdapter(
+        key: _scaffoldKey,
+        backgroundColor: _bg,
+        endDrawer: isMobile ? _buildDrawer() : null,
+        body: Stack(
+          children: [
+            Positioned.fill(child: _buildBackdrop()),
+            SingleChildScrollView(
+              controller: _scrollController,
               child: Column(
                 children: [
-                  _buildHeroSection(isMobile),
-                  _buildStatsSection(isMobile),
-                  _buildAboutSection(),
-                  _buildWhatIDoSection(isMobile),
-                  _buildExperienceSection(),
-                  _buildProjectsSection(),
-                  _buildSkillsSection(isMobile),
-                  _buildEducationSection(),
-                  _buildContactSection(isMobile),
+                  const SizedBox(height: 72),
+                  _buildHero(isMobile),
+                  _buildAbout(),
+                  _buildExperience(),
+                  _buildSkills(),
+                  _buildProjects(),
+                  _buildEducation(),
+                  _buildContact(),
                   _buildFooter(),
                 ],
               ),
             ),
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: _buildNavBar(isMobile),
+            ),
           ],
         ),
-        drawer: _buildDrawer(),
-        floatingActionButton: _showFab
-            ? ScaleTransition(
-                scale: _fabAnimationController,
-                child: FloatingActionButton(
-                  onPressed: () => _scrollToSection(0),
-                  backgroundColor: _primaryColor,
-                  foregroundColor: Colors.white,
-                  child: const Icon(Icons.arrow_upward),
-                ),
-              )
-            : null,
+        floatingActionButton: ValueListenableBuilder<bool>(
+          valueListenable: _showTop,
+          builder: (_, show, __) => AnimatedScale(
+            scale: show ? 1 : 0,
+            duration: const Duration(milliseconds: 200),
+            child: FloatingActionButton.small(
+              onPressed: () => _scrollTo('home'),
+              backgroundColor: _primary,
+              foregroundColor: Colors.white,
+              elevation: 2,
+              tooltip: _tr('Back to top', 'Haut de page'),
+              child: const Icon(Icons.arrow_upward_rounded),
+            ),
+          ),
+        ),
       ),
     );
   }
 
-  SliverAppBar _buildAppBar() {
-    return SliverAppBar(
-      expandedHeight: 0,
-      floating: true,
-      snap: true,
-      pinned: true,
-      elevation: 0,
-      backgroundColor: isDarkMode
-          ? const Color(0xFF0D0B1A).withOpacity(0.95)
-          : const Color(0xFF6D28D9).withOpacity(0.97),
-      flexibleSpace: ClipRRect(
-        child: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: isDarkMode
-                  ? [const Color(0xFF1A1033), const Color(0xFF0D0B1A)]
-                  : [const Color(0xFF7C3AED), const Color(0xFF4F46E5)],
-            ),
-            border: Border(
-              bottom: BorderSide(
-                color: _primaryColor.withOpacity(0.3),
-                width: 1,
-              ),
-            ),
-          ),
+  // ─── BACKDROP ──────────────────────────────────────────────────────────────
+
+  Widget _blob(double size, Color color) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(colors: [color, color.withOpacity(0)]),
         ),
-      ),
-      leading: Builder(
-        builder: (context) => IconButton(
-          icon: const Icon(Icons.menu, color: Colors.white),
-          onPressed: () => Scaffold.of(context).openDrawer(),
-        ),
-      ),
-      title: Row(
+      );
+
+  Widget _buildBackdrop() {
+    return IgnorePointer(
+      child: Stack(
         children: [
-          Container(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: _accentColor, width: 2),
-            ),
-            child: const CircleAvatar(
-              radius: 16,
-              backgroundImage: AssetImage('assets/images/img3.png'),
-            ),
+          Positioned(
+            top: -180,
+            left: -160,
+            child: _blob(560, _primary.withOpacity(isDarkMode ? 0.20 : 0.13)),
           ),
-          const SizedBox(width: 10),
-          Text(
-            'Abir Cherif',
-            style: GoogleFonts.poppins(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 20,
+          Positioned(
+            top: 120,
+            right: -200,
+            child: _blob(620, _accent.withOpacity(isDarkMode ? 0.14 : 0.11)),
+          ),
+          Positioned(
+            bottom: -240,
+            left: 120,
+            child: _blob(
+              640,
+              const Color(0xFFEC4899).withOpacity(isDarkMode ? 0.08 : 0.06),
             ),
           ),
         ],
       ),
-      actions: [
-        IconButton(
-          icon: Icon(
-            isFrench ? Icons.language : Icons.translate,
-            color: Colors.white,
+    );
+  }
+
+  // ─── NAVBAR ────────────────────────────────────────────────────────────────
+
+  List<(String, String)> get _navItems => [
+        ('about', _tr('About', 'À propos')),
+        ('experience', _tr('Experience', 'Expérience')),
+        ('skills', _tr('Skills', 'Compétences')),
+        ('projects', _tr('Projects', 'Projets')),
+        ('contact', 'Contact'),
+      ];
+
+  Widget _buildNavBar(bool isMobile) {
+    return ClipRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+        child: Container(
+          decoration: BoxDecoration(
+            color: _bg.withOpacity(0.72),
+            border: Border(bottom: BorderSide(color: _border)),
           ),
-          onPressed: _toggleLanguage,
-          tooltip: isFrench ? 'English' : 'Français',
-        ),
-        IconButton(
-          icon: Icon(
-            isDarkMode ? Icons.light_mode : Icons.dark_mode,
-            color: Colors.white,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                height: 70,
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1120),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Row(
+                        children: [
+                          InkWell(
+                            onTap: () => _scrollTo('home'),
+                            borderRadius: BorderRadius.circular(30),
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 38,
+                                  height: 38,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    gradient: LinearGradient(
+                                      colors: [_primary, _accent],
+                                    ),
+                                  ),
+                                  child: Text(
+                                    'AC',
+                                    style: _ts(13,
+                                        weight: FontWeight.w800,
+                                        color: Colors.white),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Text(
+                                  'Abir Cherif',
+                                  style: _ts(17, weight: FontWeight.w700),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Spacer(),
+                          if (!isMobile)
+                            ValueListenableBuilder<String>(
+                              valueListenable: _activeSection,
+                              builder: (_, active, __) => Row(
+                                children: _navItems
+                                    .map((e) => _navLink(e.$1, e.$2, active))
+                                    .toList(),
+                              ),
+                            ),
+                          const SizedBox(width: 8),
+                          _iconAction(
+                            child: Text(
+                              isFrench ? 'EN' : 'FR',
+                              style: _ts(13, weight: FontWeight.w700),
+                            ),
+                            tooltip: isFrench ? 'English' : 'Français',
+                            onTap: () => setState(() => isFrench = !isFrench),
+                          ),
+                          _iconAction(
+                            child: Icon(
+                              isDarkMode
+                                  ? Icons.light_mode_outlined
+                                  : Icons.dark_mode_outlined,
+                              size: 20,
+                              color: _text,
+                            ),
+                            tooltip: isDarkMode
+                                ? _tr('Light mode', 'Mode clair')
+                                : _tr('Dark mode', 'Mode sombre'),
+                            onTap: () =>
+                                setState(() => isDarkMode = !isDarkMode),
+                          ),
+                          if (!isMobile) ...[
+                            const SizedBox(width: 10),
+                            _filledButton(
+                              _tr("Let's talk", 'Parlons-en'),
+                              Icons.waving_hand_outlined,
+                              () => _scrollTo('contact'),
+                              compact: true,
+                            ),
+                          ] else
+                            _iconAction(
+                              child: Icon(Icons.menu_rounded, color: _text),
+                              tooltip: 'Menu',
+                              onTap: () =>
+                                  _scaffoldKey.currentState?.openEndDrawer(),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              ValueListenableBuilder<double>(
+                valueListenable: _progress,
+                builder: (_, p, __) => Align(
+                  alignment: Alignment.centerLeft,
+                  child: FractionallySizedBox(
+                    widthFactor: p,
+                    child: Container(
+                      height: 2,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(colors: [_primary, _accent]),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-          onPressed: _toggleDarkMode,
-          tooltip: isDarkMode ? 'Light Mode' : 'Dark Mode',
         ),
-        IconButton(
-          icon: const Icon(Icons.picture_as_pdf, color: Colors.white),
-          onPressed: _downloadCV,
-          tooltip: isFrench ? 'Télécharger CV' : 'Download CV',
+      ),
+    );
+  }
+
+  Widget _navLink(String id, String label, String active) {
+    final selected = id == active;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: InkWell(
+        onTap: () => _scrollTo(id),
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                label,
+                style: _ts(
+                  14,
+                  weight: selected ? FontWeight.w700 : FontWeight.w500,
+                  color: selected ? _primary : _sub,
+                ),
+              ),
+              const SizedBox(height: 4),
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                height: 2,
+                width: selected ? 22 : 0,
+                decoration: BoxDecoration(
+                  color: _primary,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ],
+          ),
         ),
-        IconButton(
-          icon: const Icon(Icons.folder_special_rounded, color: Colors.white),
-          onPressed: () => _launchUrl(portfolioUrl),
-          tooltip: isFrench ? 'Portfolio PDF' : 'Portfolio PDF',
-        ),
-        const SizedBox(width: 8),
-      ],
+      ),
+    );
+  }
+
+  Widget _iconAction({
+    required Widget child,
+    required String tooltip,
+    required VoidCallback onTap,
+  }) {
+    return Tooltip(
+      message: tooltip,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(20),
+        child: SizedBox(width: 40, height: 40, child: Center(child: child)),
+      ),
     );
   }
 
   Widget _buildDrawer() {
     return Drawer(
-      child: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: isDarkMode
-                ? [const Color(0xFF0D0B1A), const Color(0xFF1E1A3A)]
-                : [const Color(0xFFF5F3FF), Colors.white],
-          ),
-        ),
+      backgroundColor: _surfaceSolid,
+      child: SafeArea(
         child: ListView(
-          padding: EdgeInsets.zero,
+          padding: const EdgeInsets.all(20),
           children: [
-            DrawerHeader(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: isDarkMode
-                      ? [const Color(0xFF4C1D95), const Color(0xFF1E1A3A)]
-                      : [const Color(0xFF7C3AED), const Color(0xFF4F46E5)],
+            Row(
+              children: [
+                const CircleAvatar(
+                  radius: 26,
+                  backgroundColor: Colors.white,
+                  backgroundImage: AssetImage('assets/images/img2.png'),
                 ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: _accentColor, width: 2),
-                    ),
-                    child: const CircleAvatar(
-                      radius: 35,
-                      backgroundImage: AssetImage('assets/images/img3.png'),
-                    ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Abir Cherif',
+                          style: _ts(16, weight: FontWeight.w700)),
+                      Text(
+                        _tr('Mobile Software Engineer',
+                            'Développeuse Mobile'),
+                        style: _ts(12, color: _sub),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'Abir Cherif',
-                    style: GoogleFonts.poppins(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  Text(
-                    isFrench
-                        ? 'Ingénieure Mobile | Flutter & Android'
-                        : 'Mobile Engineer | Flutter & Android',
-                    style: GoogleFonts.poppins(
-                      color: Colors.white70,
-                      fontSize: 13,
-                    ),
-                  ),
-                ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            ..._navItems.map(
+              (e) => ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(e.$2, style: _ts(15, weight: FontWeight.w600)),
+                trailing: Icon(Icons.chevron_right_rounded, color: _muted),
+                onTap: () {
+                  Navigator.pop(context);
+                  Future.delayed(
+                    const Duration(milliseconds: 250),
+                    () => _scrollTo(e.$1),
+                  );
+                },
               ),
             ),
-            _buildDrawerItem(Icons.home, isFrench ? 'Accueil' : 'Home', 0),
-            _buildDrawerItem(
-              Icons.person,
-              isFrench ? 'À Propos' : 'About',
-              700,
+            const SizedBox(height: 20),
+            _filledButton(
+              _tr('Download CV', 'Télécharger le CV'),
+              Icons.download_rounded,
+              _downloadCV,
             ),
-            _buildDrawerItem(
-              Icons.work,
-              isFrench ? 'Expérience' : 'Experience',
-              1400,
-            ),
-            _buildDrawerItem(
-              Icons.apps,
-              isFrench ? 'Projets' : 'Projects',
-              2800,
-            ),
-            _buildDrawerItem(
-              Icons.star,
-              isFrench ? 'Compétences' : 'Skills',
-              4200,
-            ),
-            _buildDrawerItem(
-              Icons.school,
-              isFrench ? 'Formation' : 'Education',
-              4900,
-            ),
-            _buildDrawerItem(Icons.contact_mail, 'Contact', 5500),
-            const Divider(height: 32),
-            ListTile(
-              leading: Icon(Icons.email, color: _primaryColor),
-              title: Text(
-                'abircherif212@gmail.com',
-                style: GoogleFonts.poppins(color: _subtextColor, fontSize: 12),
-              ),
-              onTap: () => _launchUrl('mailto:abircherif212@gmail.com'),
+            const SizedBox(height: 10),
+            _outlineButton(
+              'Portfolio PDF',
+              Icons.picture_as_pdf_outlined,
+              () => _launchUrl(portfolioUrl),
             ),
           ],
         ),
@@ -416,2469 +638,1671 @@ class _PortfolioHomePageState extends State<PortfolioHomePage>
     );
   }
 
-  Widget _buildDrawerItem(IconData icon, String title, double scrollPosition) {
-    return ListTile(
-      leading: Icon(icon, color: _primaryColor),
-      title: Text(
-        title,
-        style: GoogleFonts.poppins(color: _textColor, fontSize: 15),
+  // ─── SHARED UI ─────────────────────────────────────────────────────────────
+
+  Widget _section({
+    required String id,
+    required String title,
+    String? subtitle,
+    required Widget child,
+  }) {
+    return Container(
+      key: _keys[id],
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(20, 84, 20, 8),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1080),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 36,
+                height: 4,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(colors: [_primary, _accent]),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(title, style: _ts(32, weight: FontWeight.w800, spacing: -0.5)),
+              if (subtitle != null) ...[
+                const SizedBox(height: 6),
+                Text(subtitle, style: _ts(15, color: _sub)),
+              ],
+              const SizedBox(height: 32),
+              child,
+            ],
+          ),
+        ),
       ),
-      onTap: () {
-        Navigator.pop(context);
-        _scrollToSection(scrollPosition);
-      },
     );
   }
 
-  // ─── HERO ────────────────────────────────────────────────────────────────
-
-  Widget _buildHeroSection(bool isMobile) {
+  Widget _glass({
+    required Widget child,
+    EdgeInsetsGeometry padding = const EdgeInsets.all(24),
+    double radius = 20,
+  }) {
     return Container(
-      width: double.infinity,
+      padding: padding,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: isDarkMode
-              ? [
-                  const Color(0xFF0D0B1A),
-                  const Color(0xFF1A0F2E),
-                  const Color(0xFF0F172A),
-                ]
-              : [
-                  const Color(0xFF5B21B6),
-                  const Color(0xFF4F46E5),
-                  const Color(0xFF0284C7),
-                ],
-        ),
-      ),
-      child: Stack(
-        children: [
-          Positioned(
-            top: -60,
-            right: -60,
-            child: Container(
-              width: 320,
-              height: 320,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: _primaryColor.withOpacity(0.06),
-              ),
-            ),
-          ),
-          Positioned(
-            bottom: -40,
-            left: -40,
-            child: Container(
-              width: 220,
-              height: 220,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: _accentColor.withOpacity(0.06),
-              ),
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: isMobile ? 24.0 : 80.0,
-              vertical: isMobile ? 60.0 : 100.0,
-            ),
-            child: isMobile
-                ? Column(
-                    children: [
-                      _buildHeroAvatar(isMobile),
-                      const SizedBox(height: 32),
-                      ..._buildHeroTextContent(isMobile),
-                    ],
-                  )
-                : Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        flex: 3,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: _buildHeroTextContent(isMobile),
-                        ),
-                      ),
-                      Expanded(
-                        flex: 2,
-                        child: Center(child: _buildHeroAvatar(isMobile)),
-                      ),
-                    ],
-                  ),
+        color: _surface,
+        borderRadius: BorderRadius.circular(radius),
+        border: Border.all(color: _border),
+        boxShadow: [
+          BoxShadow(
+            color: isDarkMode
+                ? Colors.black.withOpacity(0.25)
+                : const Color(0xFF4C1D95).withOpacity(0.06),
+            blurRadius: 32,
+            offset: const Offset(0, 12),
           ),
         ],
       ),
+      child: child,
     );
   }
 
-  Widget _buildHeroAvatar(bool isMobile) {
-    return FadeInDown(
-      duration: const Duration(milliseconds: 800),
+  Widget _chip(String label, {Color? color}) {
+    final c = color ?? _primary;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+      decoration: BoxDecoration(
+        color: c.withOpacity(isDarkMode ? 0.14 : 0.08),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: c.withOpacity(0.18)),
+      ),
+      child: Text(label, style: _ts(12, weight: FontWeight.w600, color: c)),
+    );
+  }
+
+  Widget _chips(List<String> items, {Color? color}) => Wrap(
+        spacing: 7,
+        runSpacing: 7,
+        children: items.map((e) => _chip(e, color: color)).toList(),
+      );
+
+  Widget _filledButton(
+    String label,
+    IconData icon,
+    VoidCallback onTap, {
+    bool compact = false,
+  }) {
+    return ElevatedButton.icon(
+      onPressed: onTap,
+      icon: Icon(icon, size: compact ? 16 : 18),
+      label: Text(label, style: _ts(compact ? 13 : 14, weight: FontWeight.w700, color: Colors.white)),
+      style: ElevatedButton.styleFrom(
+        backgroundColor: _primary,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        padding: EdgeInsets.symmetric(
+          horizontal: compact ? 18 : 22,
+          vertical: compact ? 12 : 16,
+        ),
+        shape: const StadiumBorder(),
+      ),
+    );
+  }
+
+  Widget _outlineButton(String label, IconData icon, VoidCallback onTap) {
+    return OutlinedButton.icon(
+      onPressed: onTap,
+      icon: Icon(icon, size: 18, color: _text),
+      label: Text(label, style: _ts(14, weight: FontWeight.w600)),
+      style: OutlinedButton.styleFrom(
+        backgroundColor: _surface,
+        side: BorderSide(color: _border, width: 1.2),
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
+        shape: const StadiumBorder(),
+      ),
+    );
+  }
+
+  Widget _circleIcon(Widget child, String tooltip, VoidCallback onTap) {
+    return Tooltip(
+      message: tooltip,
+      child: InkWell(
+        onTap: onTap,
+        customBorder: const CircleBorder(),
+        child: Container(
+          width: 42,
+          height: 42,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: _surface,
+            border: Border.all(color: _border),
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+
+  /// Responsive grid: 1–3 columns depending on available width.
+  Widget _grid(
+    List<Widget> children, {
+    double minItemWidth = 300,
+    double gap = 20,
+    int maxCols = 3,
+  }) {
+    return LayoutBuilder(builder: (context, c) {
+      final cols =
+          ((c.maxWidth + gap) ~/ (minItemWidth + gap)).clamp(1, maxCols);
+      final itemWidth = (c.maxWidth - gap * (cols - 1)) / cols;
+      return Wrap(
+        spacing: gap,
+        runSpacing: gap,
+        children: children
+            .map((w) => SizedBox(width: itemWidth, child: w))
+            .toList(),
+      );
+    });
+  }
+
+  // ─── HERO ──────────────────────────────────────────────────────────────────
+
+  Widget _buildHero(bool isMobile) {
+    final text = Column(
+      crossAxisAlignment:
+          isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+      children: [
+        FadeInUp(
+          duration: const Duration(milliseconds: 600),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: _green.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: _green.withOpacity(0.3)),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 7,
+                  height: 7,
+                  decoration: const BoxDecoration(
+                    color: _green,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  _tr('Available for new opportunities',
+                      'Disponible pour de nouvelles opportunités'),
+                  style: _ts(12, weight: FontWeight.w700, color: _green),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 22),
+        FadeInUp(
+          duration: const Duration(milliseconds: 700),
+          child: Text(
+            _tr("Hi, I'm", 'Bonjour, je suis'),
+            style: _ts(16, weight: FontWeight.w600, color: _accent),
+          ),
+        ),
+        const SizedBox(height: 6),
+        FadeInUp(
+          duration: const Duration(milliseconds: 750),
+          child: ShaderMask(
+            shaderCallback: (r) =>
+                LinearGradient(colors: [_primary, _accent]).createShader(r),
+            child: Text(
+              'Abir Cherif',
+              style: _ts(
+                isMobile ? 46 : 64,
+                weight: FontWeight.w800,
+                color: Colors.white,
+                height: 1.05,
+                spacing: -1.5,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        FadeInUp(
+          duration: const Duration(milliseconds: 800),
+          child: Text(
+            _tr('Mobile Software Engineer · Flutter & Native Android',
+                'Développeuse Mobile · Flutter & Android Natif'),
+            textAlign: isMobile ? TextAlign.center : TextAlign.start,
+            style: _ts(isMobile ? 18 : 21, weight: FontWeight.w700),
+          ),
+        ),
+        const SizedBox(height: 14),
+        FadeInUp(
+          duration: const Duration(milliseconds: 850),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Text(
+              _tr(
+                'I build production mobile apps for iOS and Android: from architecture and Figma prototypes to App Store and Google Play releases.',
+                "Je conçois et livre des applications mobiles en production pour iOS et Android : de l'architecture et des prototypes Figma jusqu'à la publication sur l'App Store et Google Play.",
+              ),
+              textAlign: isMobile ? TextAlign.center : TextAlign.start,
+              style: _ts(16, color: _sub, height: 1.65),
+            ),
+          ),
+        ),
+        const SizedBox(height: 30),
+        FadeInUp(
+          duration: const Duration(milliseconds: 900),
+          child: Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
+            children: [
+              _filledButton(
+                _tr('View projects', 'Voir les projets'),
+                Icons.arrow_downward_rounded,
+                () => _scrollTo('projects'),
+              ),
+              _outlineButton(
+                _tr('Download CV', 'Télécharger le CV'),
+                Icons.download_rounded,
+                _downloadCV,
+              ),
+              _outlineButton(
+                'Portfolio PDF',
+                Icons.picture_as_pdf_outlined,
+                () => _launchUrl(portfolioUrl),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 34),
+        FadeInUp(
+          duration: const Duration(milliseconds: 950),
+          child: Wrap(
+            spacing: 28,
+            runSpacing: 18,
+            alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
+            children: [
+              _stat('3+', _tr('Years of experience', "Années d'expérience")),
+              _stat('3', _tr('Production apps', 'Apps en production')),
+              _stat('11', _tr('Flutter packages', 'Packages Flutter')),
+              _stat('57%', _tr('Faster delivery', 'Livraison accélérée')),
+            ],
+          ),
+        ),
+        const SizedBox(height: 26),
+        FadeInUp(
+          duration: const Duration(milliseconds: 1000),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _circleIcon(Icon(Icons.code_rounded, size: 20, color: _text),
+                  'GitHub', () => _launchUrl(githubUrl)),
+              const SizedBox(width: 10),
+              _circleIcon(
+                  Text('in', style: _ts(16, weight: FontWeight.w800)),
+                  'LinkedIn',
+                  () => _launchUrl(linkedinUrl)),
+              const SizedBox(width: 10),
+              _circleIcon(
+                  Icon(Icons.mail_outline_rounded, size: 20, color: _text),
+                  email,
+                  () => _launchUrl('mailto:$email')),
+            ],
+          ),
+        ),
+      ],
+    );
+
+    final photo = FadeIn(
+      duration: const Duration(milliseconds: 900),
+      child: _heroPhoto(isMobile ? 250 : 340),
+    );
+
+    return Container(
+      key: _keys['home'],
+      width: double.infinity,
+      padding: EdgeInsets.fromLTRB(20, isMobile ? 40 : 90, 20, 30),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1080),
+          child: isMobile
+              ? Column(children: [photo, const SizedBox(height: 36), text])
+              : Row(
+                  children: [
+                    Expanded(flex: 6, child: text),
+                    const SizedBox(width: 40),
+                    Expanded(flex: 4, child: Center(child: photo)),
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+
+  Widget _stat(String value, String label) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(value,
+            style: _ts(30, weight: FontWeight.w800, color: _primary, height: 1.1)),
+        const SizedBox(height: 2),
+        Text(label, style: _ts(13, color: _sub, weight: FontWeight.w500)),
+      ],
+    );
+  }
+
+  Widget _heroPhoto(double size) {
+    final orbit = size + 70;
+    Widget dot(double s, Color c) => Container(
+          width: s,
+          height: s,
+          decoration: BoxDecoration(
+            color: c,
+            shape: BoxShape.circle,
+            boxShadow: [BoxShadow(color: c.withOpacity(0.5), blurRadius: 8)],
+          ),
+        );
+    return SizedBox(
+      width: orbit,
+      height: orbit,
       child: Stack(
         alignment: Alignment.center,
         children: [
           Container(
-            width: isMobile ? 260 : 380,
-            height: isMobile ? 260 : 380,
+            width: orbit,
+            height: orbit,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
+              border: Border.all(color: _primary.withOpacity(0.14)),
               gradient: RadialGradient(
-                colors: [_primaryColor.withOpacity(0.25), Colors.transparent],
+                colors: [_primary.withOpacity(0.10), Colors.transparent],
               ),
             ),
           ),
           Container(
-            width: isMobile ? 250 : 370,
-            height: isMobile ? 250 : 370,
+            padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(
-                color: _accentColor.withOpacity(0.5),
-                width: 2,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [_primary, _accent],
               ),
+              boxShadow: [
+                BoxShadow(
+                  color: _primary.withOpacity(0.28),
+                  blurRadius: 40,
+                  offset: const Offset(0, 16),
+                ),
+              ],
             ),
-          ),
-          CircleAvatar(
-            radius: isMobile ? 118 : 178,
-            backgroundImage: const AssetImage('assets/images/img3.png'),
-            backgroundColor: _cardColor,
-          ),
-          Positioned(
-            bottom: isMobile ? 10 : 16,
-            right: isMobile ? 10 : 16,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(
-                color: Colors.green.shade500,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Colors.white, width: 2),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 6,
-                    height: 6,
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
-                    ),
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(shape: BoxShape.circle, color: _bg),
+              child: ClipOval(
+                child: Container(
+                  width: size,
+                  height: size,
+                  color: Colors.white,
+                  child: Image.asset(
+                    'assets/images/img2.png',
+                    fit: BoxFit.cover,
+                    alignment: const Alignment(0, -0.7),
                   ),
-                  const SizedBox(width: 4),
-                  Text(
-                    isFrench ? 'Disponible' : 'Available',
-                    style: GoogleFonts.poppins(
-                      color: Colors.white,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
+          ),
+          Positioned(top: orbit * 0.06, right: orbit * 0.22, child: dot(9, _accent)),
+          Positioned(bottom: orbit * 0.12, right: orbit * 0.10, child: dot(11, _primary)),
+          Positioned(top: orbit * 0.46, left: 0, child: dot(8, _primary)),
+        ],
+      ),
+    );
+  }
+
+  // ─── ABOUT ─────────────────────────────────────────────────────────────────
+
+  Widget _buildAbout() {
+    final focus = [
+      (
+        Icons.phone_android_rounded,
+        _tr('Flutter & Native Android', 'Flutter & Android natif'),
+        _tr('Cross-platform Flutter apps and native Kotlin + Jetpack Compose, bridged with Platform Channels.',
+            'Apps Flutter cross-platform et Android natif en Kotlin + Jetpack Compose, reliés par Platform Channels.'),
+        const Color(0xFF7C3AED),
+      ),
+      (
+        Icons.account_tree_outlined,
+        _tr('Architecture', 'Architecture'),
+        _tr('11-package white-label monorepo: Clean Architecture, modular packages, DI and feature flags.',
+            'Monorepo white-label de 11 packages : Clean Architecture, packages modulaires, DI et feature flags.'),
+        const Color(0xFF0284C7),
+      ),
+      (
+        Icons.palette_outlined,
+        _tr('Design Systems & Figma', 'Design System & Figma'),
+        _tr('Tokens and variant-based components kept in sync between Figma and Flutter, WCAG AA contrast.',
+            'Tokens et composants à variantes synchronisés entre Figma et Flutter, contraste WCAG AA.'),
+        const Color(0xFFEC4899),
+      ),
+      (
+        Icons.rocket_launch_outlined,
+        _tr('CI/CD & Releases', 'CI/CD & Publication'),
+        _tr('GitLab CI/CD, multi-flavor builds, TestFlight and Google Play tracks through to store approval.',
+            "GitLab CI/CD, builds multi-flavors, TestFlight et pistes Google Play jusqu'à la validation des stores."),
+        const Color(0xFF10B981),
+      ),
+    ];
+
+    return _section(
+      id: 'about',
+      title: _tr('About me', 'À propos'),
+      child: Column(
+        children: [
+          _glass(
+            padding: const EdgeInsets.all(32),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _tr(
+                    'Mobile Software Engineer with 3+ years of experience building and shipping production Flutter applications for Android and iOS. I architected an 11-package, white-label mobile platform powering 4 travel brands, reducing delivery time by 57% through Clean Architecture, modular design, reusable design systems and CI/CD automation.',
+                    "Développeuse mobile avec plus de 3 ans d'expérience dans le développement et la publication d'applications Flutter en production sur Android et iOS. Architecte d'une plateforme mobile en marque blanche de 11 packages, déployée auprès de 4 marques du secteur du voyage, qui a réduit de 57 % les délais de livraison grâce à la Clean Architecture, à la conception modulaire, aux design systems réutilisables et à l'automatisation CI/CD.",
+                  ),
+                  style: _ts(16, color: _sub, height: 1.75),
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  _tr(
+                    'I work across the full mobile cycle, from Figma prototyping and UI implementation to testing and App Store and Google Play releases, and I am hands-on with BLE/GATT and Kotlin Platform Channels.',
+                    "Je maîtrise le cycle mobile complet, du prototypage Figma et de l'implémentation UI aux tests, jusqu'à la publication sur l'App Store et Google Play, et je suis à l'aise avec le BLE/GATT et les Platform Channels Kotlin.",
+                  ),
+                  style: _ts(16, color: _sub, height: 1.75),
+                ),
+                const SizedBox(height: 22),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    _infoPill(Icons.location_on_outlined,
+                        _tr('Tunisia · Open to relocation', 'Tunisie · Mobilité possible')),
+                    _infoPill(Icons.business_center_outlined, 'Continuous Net'),
+                    _infoPill(Icons.translate_rounded,
+                        _tr('Arabic · French · English', 'Arabe · Français · Anglais')),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          _grid(
+            focus
+                .map((f) => _HoverLift(
+                      child: _glass(
+                        padding: const EdgeInsets.all(22),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: f.$4.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Icon(f.$1, color: f.$4, size: 22),
+                            ),
+                            const SizedBox(height: 14),
+                            Text(f.$2, style: _ts(15, weight: FontWeight.w700)),
+                            const SizedBox(height: 6),
+                            Text(f.$3, style: _ts(13, color: _sub, height: 1.55)),
+                          ],
+                        ),
+                      ),
+                    ))
+                .toList(),
+            minItemWidth: 230,
+            maxCols: 4,
           ),
         ],
       ),
     );
   }
 
-  List<Widget> _buildHeroTextContent(bool isMobile) {
-    return [
-      FadeInUp(
-        duration: const Duration(milliseconds: 700),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-          decoration: BoxDecoration(
-            color: _accentColor.withOpacity(0.15),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: _accentColor.withOpacity(0.4)),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.phone_android, color: _accentColor, size: 14),
-              const SizedBox(width: 6),
-              Text(
-                isFrench
-                    ? 'Ingénieure Mobile · Flutter & Android Natif'
-                    : 'Mobile Engineer · Flutter & Native Android',
-                style: GoogleFonts.poppins(
-                  color: _accentColor,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.5,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-      const SizedBox(height: 20),
-      FadeInUp(
-        duration: const Duration(milliseconds: 800),
-        child: ShaderMask(
-          shaderCallback: (bounds) => LinearGradient(
-            colors: [Colors.white, _accentColor.withOpacity(0.85)],
-          ).createShader(bounds),
-          child: Text(
-            'Abir Cherif',
-            style: GoogleFonts.playfairDisplay(
-              fontSize: isMobile ? 42 : 58,
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              height: 1.1,
-            ),
-            textAlign: isMobile ? TextAlign.center : TextAlign.left,
-          ),
-        ),
-      ),
-      const SizedBox(height: 12),
-      FadeInUp(
-        duration: const Duration(milliseconds: 850),
-        child: Text(
-          isFrench
-              ? 'Je construis des apps mobiles qui passent en production.'
-              : 'I build mobile apps that ship to production.',
-          style: GoogleFonts.poppins(
-            fontSize: isMobile ? 18 : 24,
-            color: Colors.white,
-            fontWeight: FontWeight.w600,
-            height: 1.3,
-          ),
-          textAlign: isMobile ? TextAlign.center : TextAlign.left,
-        ),
-      ),
-      const SizedBox(height: 10),
-      FadeInUp(
-        duration: const Duration(milliseconds: 900),
-        child: Text(
-          isFrench
-              ? 'Flutter · Android Natif (Kotlin + Jetpack Compose) · Plateformes White-Label\nMulti-Flavors · Clean Architecture · MVVM · CI/CD Fastlane'
-              : 'Flutter · Native Android (Kotlin + Jetpack Compose) · White-Label Platforms\nMulti-Flavor Builds · Clean Architecture · MVVM · CI/CD Fastlane',
-          style: GoogleFonts.poppins(
-            fontSize: isMobile ? 13 : 15,
-            color: Colors.white.withOpacity(0.75),
-            height: 1.7,
-          ),
-          textAlign: isMobile ? TextAlign.center : TextAlign.left,
-        ),
-      ),
-      const SizedBox(height: 16),
-      FadeInUp(
-        duration: const Duration(milliseconds: 950),
-        child: Row(
-          mainAxisAlignment: isMobile
-              ? MainAxisAlignment.center
-              : MainAxisAlignment.start,
-          children: [
-            const Icon(
-              Icons.location_on_rounded,
-              color: Colors.white60,
-              size: 15,
-            ),
-            const SizedBox(width: 5),
-            Text(
-              'Tunisia',
-              style: GoogleFonts.poppins(fontSize: 13, color: Colors.white60),
-            ),
-            const SizedBox(width: 16),
-            const Icon(Icons.business, color: Colors.white60, size: 15),
-            const SizedBox(width: 5),
-            Text(
-              'Continuous Net',
-              style: GoogleFonts.poppins(fontSize: 13, color: Colors.white60),
-            ),
-          ],
-        ),
-      ),
-      const SizedBox(height: 36),
-      FadeInUp(
-        duration: const Duration(milliseconds: 1000),
-        child: Wrap(
-          spacing: 12,
-          runSpacing: 12,
-          alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
-          children: [
-            _heroPrimaryBtn(
-              Icons.picture_as_pdf_rounded,
-              isFrench ? 'Portfolio PDF' : 'Portfolio PDF',
-              () => _launchUrl(portfolioUrl),
-            ),
-            _heroOutlineBtn(
-              Icons.download,
-              isFrench ? 'Télécharger CV' : 'Download CV',
-              _downloadCV,
-            ),
-            _heroOutlineBtn(
-              Icons.email,
-              'Contact',
-              () => _launchUrl('mailto:abircherif212@gmail.com'),
-            ),
-          ],
-        ),
-      ),
-      const SizedBox(height: 28),
-      FadeInUp(
-        duration: const Duration(milliseconds: 1100),
-        child: Row(
-          mainAxisAlignment: isMobile
-              ? MainAxisAlignment.center
-              : MainAxisAlignment.start,
-          children: [
-            _buildSocialButton(
-              Icons.code,
-              () => _launchUrl(githubUrl),
-              'GitHub',
-            ),
-            const SizedBox(width: 12),
-            _buildSocialButton(
-              Icons.work,
-              () => _launchUrl(linkedinUrl),
-              'LinkedIn',
-            ),
-          ],
-        ),
-      ),
-    ];
-  }
-
-  Widget _heroPrimaryBtn(IconData icon, String label, VoidCallback onPressed) {
-    return ElevatedButton.icon(
-      onPressed: onPressed,
-      icon: Icon(icon, size: 18),
-      label: Text(
-        label,
-        style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
-      ),
-      style: ElevatedButton.styleFrom(
-        backgroundColor: _primaryColor,
-        foregroundColor: Colors.white,
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-        elevation: 8,
-        shadowColor: _primaryColor.withOpacity(0.4),
-      ),
-    );
-  }
-
-  Widget _heroOutlineBtn(IconData icon, String label, VoidCallback onPressed) {
-    return OutlinedButton.icon(
-      onPressed: onPressed,
-      icon: Icon(icon, size: 18),
-      label: Text(
-        label,
-        style: GoogleFonts.poppins(fontWeight: FontWeight.w500),
-      ),
-      style: OutlinedButton.styleFrom(
-        foregroundColor: Colors.white,
-        side: BorderSide(color: Colors.white.withOpacity(0.45), width: 1.5),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-      ),
-    );
-  }
-
-  Widget _buildSocialButton(
-    IconData icon,
-    VoidCallback onPressed,
-    String tooltip,
-  ) {
-    return Tooltip(
-      message: tooltip,
-      child: InkWell(
-        onTap: onPressed,
-        borderRadius: BorderRadius.circular(50),
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(50),
-            border: Border.all(color: Colors.white.withOpacity(0.25)),
-          ),
-          child: Icon(icon, color: Colors.white, size: 22),
-        ),
-      ),
-    );
-  }
-
-  // ─── STATS ───────────────────────────────────────────────────────────────
-
-  Widget _buildStatsSection(bool isMobile) {
-    final stats = [
-      {
-        'value': '3',
-        'label': isFrench ? 'Apps en Production' : 'Production Apps',
-        'icon': Icons.phone_android,
-      },
-      {
-        'value': '11',
-        'label': isFrench ? 'Packages Flutter' : 'Flutter Packages',
-        'icon': Icons.extension_rounded,
-      },
-      {
-        'value': '1,950+',
-        'label': isFrench ? 'Utilisateurs Actifs' : 'Active Users',
-        'icon': Icons.people_rounded,
-      },
-      {
-        'value': '57%',
-        'label': isFrench ? 'Livraison Accélérée' : 'Faster Delivery',
-        'icon': Icons.speed_rounded,
-      },
-    ];
-    return FadeInUp(
-      duration: const Duration(milliseconds: 800),
-      child: Container(
-        width: double.infinity,
-        padding: EdgeInsets.symmetric(
-          horizontal: isMobile ? 24 : 48,
-          vertical: 32,
-        ),
-        decoration: BoxDecoration(
-          color: isDarkMode ? const Color(0xFF130F26) : const Color(0xFF6D28D9),
-          border: Border(
-            bottom: BorderSide(color: _primaryColor.withOpacity(0.2)),
-          ),
-        ),
-        child: Wrap(
-          alignment: WrapAlignment.spaceEvenly,
-          spacing: 24,
-          runSpacing: 24,
-          children: stats
-              .map(
-                (s) => _buildStatItem(
-                  s['value'] as String,
-                  s['label'] as String,
-                  s['icon'] as IconData,
-                  isMobile,
-                ),
-              )
-              .toList(),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildStatItem(
-    String value,
-    String label,
-    IconData icon,
-    bool isMobile,
-  ) {
-    return Column(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Icon(icon, color: Colors.white, size: 22),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          value,
-          style: GoogleFonts.poppins(
-            fontSize: isMobile ? 28 : 34,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
-        ),
-        Text(
-          label,
-          style: GoogleFonts.poppins(
-            fontSize: 12,
-            color: Colors.white70,
-            fontWeight: FontWeight.w500,
-          ),
-          textAlign: TextAlign.center,
-        ),
-      ],
-    );
-  }
-
-  // ─── SECTION HEADER ──────────────────────────────────────────────────────
-
-  Widget _buildSectionHeader(String title, IconData icon) {
-    return Row(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                _primaryColor.withOpacity(0.2),
-                _accentColor.withOpacity(0.1),
-              ],
-            ),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Icon(icon, color: _primaryColor, size: 22),
-        ),
-        const SizedBox(width: 14),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: GoogleFonts.poppins(
-                fontSize: 26,
-                fontWeight: FontWeight.bold,
-                color: _textColor,
-              ),
-            ),
-            Container(
-              height: 3,
-              width: 56,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(colors: [_primaryColor, _accentColor]),
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  // ─── ABOUT ───────────────────────────────────────────────────────────────
-
-  Widget _buildAboutSection() {
-    return FadeInLeft(
-      duration: const Duration(milliseconds: 800),
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-        padding: const EdgeInsets.all(32),
-        decoration: BoxDecoration(
-          color: _cardColor,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: _borderColor),
-          boxShadow: [
-            BoxShadow(
-              color: isDarkMode
-                  ? _primaryColor.withOpacity(0.05)
-                  : Colors.grey.withOpacity(0.08),
-              blurRadius: 30,
-              spreadRadius: 5,
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildSectionHeader(
-              isFrench ? 'À Propos' : 'About Me',
-              Icons.person,
-            ),
-            const SizedBox(height: 20),
-            Text(
-              isFrench
-                  ? 'Développeuse mobile avec plus de 3 ans d\'expérience dans la conception, le développement et le déploiement d\'applications Flutter en production sur Android et iOS. Responsable de l\'architecture d\'une plateforme mobile en marque blanche composée de 11 packages, déployée auprès de 4 marques du secteur du voyage, ayant permis de réduire de 57 % les délais de livraison grâce à la Clean Architecture, à une architecture modulaire et à l\'automatisation CI/CD. Maîtrise du cycle complet de développement mobile, de la conception de l\'architecture à l\'implémentation, jusqu\'à la publication sur l\'App Store et Google Play.'
-                  : 'Mobile Software Engineer with 3+ years of experience building and shipping production Flutter applications for Android and iOS. Responsible for architecting an 11-package, white-label mobile platform powering 4 travel brands, reducing delivery time by 57% through Clean Architecture, modular design, and CI/CD automation. Experienced in end-to-end mobile engineering, from architecture and implementation to App Store and Google Play releases.',
-              style: GoogleFonts.poppins(
-                fontSize: 15,
-                color: _subtextColor,
-                height: 1.7,
-              ),
-            ),
-            const SizedBox(height: 20),
-            Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children: [
-                _buildHighlightChip('Flutter & Native Android'),
-                _buildHighlightChip('Kotlin · Jetpack Compose'),
-                _buildHighlightChip('MVVM & Clean Architecture'),
-                _buildHighlightChip(
-                  isFrench
-                      ? 'Cycle de Release Complet'
-                      : 'Full Release Lifecycle',
-                ),
-                _buildHighlightChip('CI/CD · GitLab · Fastlane'),
-                _buildHighlightChip('Riverpod · GetX · Provider'),
-                _buildHighlightChip('Coroutines · StateFlow'),
-                _buildHighlightChip('White-label & SDK'),
-                _buildHighlightChip('Firebase Expert'),
-                _buildHighlightChip('Agile / Scrum'),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildHighlightChip(String label) {
+  Widget _infoPill(IconData icon, String label) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            _primaryColor.withOpacity(0.1),
-            _accentColor.withOpacity(0.05),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: _primaryColor.withOpacity(0.25)),
+        color: _surfaceSolid.withOpacity(isDarkMode ? 0.4 : 0.9),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: _border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.check_circle_rounded, color: _primaryColor, size: 14),
+          Icon(icon, size: 15, color: _primary),
           const SizedBox(width: 6),
-          Text(
-            label,
-            style: GoogleFonts.poppins(
-              fontSize: 12,
-              color: _textColor,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
+          Text(label, style: _ts(12.5, weight: FontWeight.w600, color: _sub)),
         ],
       ),
     );
   }
 
-  // ─── WHAT I DO ───────────────────────────────────────────────────────────
+  // ─── EXPERIENCE ────────────────────────────────────────────────────────────
 
-  Widget _buildWhatIDoSection(bool isMobile) {
-    final specialties = [
-      {
-        'icon': Icons.phone_android,
-        'title': isFrench
-            ? 'Flutter & Android Natif'
-            : 'Flutter & Native Android',
-        'desc': isFrench
-            ? 'Apps cross-platform avec Flutter et apps Android natives avec Kotlin + Jetpack Compose'
-            : 'Cross-platform apps with Flutter and native Android apps with Kotlin + Jetpack Compose',
-        'color': const Color(0xFF7C3AED),
-      },
-      {
-        'icon': Icons.architecture_rounded,
-        'title': isFrench ? 'Architecture' : 'App Architecture',
-        'desc': isFrench
-            ? 'MVVM, Clean Architecture, Design System et packages SDK modulaires réutilisables'
-            : 'MVVM, Clean Architecture, Design System & modular SDK packages',
-        'color': const Color(0xFF0EA5E9),
-      },
-      {
-        'icon': Icons.rocket_launch_rounded,
-        'title': 'CI/CD & DevOps',
-        'desc': isFrench
-            ? 'Pipelines GitLab/Fastlane, builds multi-flavor, tests automatisés et release stores'
-            : 'GitLab/Fastlane pipelines, multi-flavor builds, automated testing & store releases',
-        'color': const Color(0xFF10B981),
-      },
-      {
-        'icon': Icons.extension_rounded,
-        'title': 'White-label & SDK',
-        'desc': isFrench
-            ? 'Monorepo de 11 packages Flutter pour 4 marques, réduisant de 57 % les délais de livraison'
-            : '11-package Flutter monorepo powering 4 brands, cutting delivery time by 57%',
-        'color': const Color(0xFFF59E0B),
-      },
-    ];
-
-    return FadeInUp(
-      duration: const Duration(milliseconds: 800),
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildSectionHeader(
-              isFrench ? 'Ce Que Je Fais' : 'What I Do',
-              Icons.lightbulb_rounded,
+  List<_Exp> get _work => [
+        _Exp(
+          title: _tr('Mobile Software Engineer', 'Développeuse Mobile'),
+          company: 'Continuous Net',
+          location: _tr('Tunisia', 'Tunisie'),
+          period: _tr('Jul 2023 – Present', 'Juil. 2023 – Présent'),
+          current: true,
+          bullets: [
+            _tr(
+              'Architected an 11-package Flutter monorepo powering white-label travel applications across 4 brands and 5 backends, reducing per-brand delivery time by 57% through reusable modules, feature-driven Clean Architecture, shared design systems, dependency injection and per-brand feature flags with role-based access.',
+              "Conçu et piloté l'architecture d'un monorepo Flutter de 11 packages pour 4 marques et 5 backends, réduisant de 57 % les délais de livraison grâce à la Clean Architecture, aux modules réutilisables et aux feature flags.",
             ),
-            const SizedBox(height: 24),
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final isWide = constraints.maxWidth > 600;
-                return isWide
-                    ? Row(
-                        children: specialties.asMap().entries.map((e) {
-                          return Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.only(
-                                right: e.key < 3 ? 16 : 0,
-                              ),
-                              child: _buildSpecialtyCard(
-                                e.value['icon'] as IconData,
-                                e.value['title'] as String,
-                                e.value['desc'] as String,
-                                e.value['color'] as Color,
-                              ),
-                            ),
-                          );
-                        }).toList(),
-                      )
-                    : Column(
-                        children: specialties
-                            .map(
-                              (s) => Padding(
-                                padding: const EdgeInsets.only(bottom: 16),
-                                child: _buildSpecialtyCard(
-                                  s['icon'] as IconData,
-                                  s['title'] as String,
-                                  s['desc'] as String,
-                                  s['color'] as Color,
-                                ),
-                              ),
-                            )
-                            .toList(),
-                      );
-              },
+            _tr(
+              'Built end-to-end booking workflows for hotels, transfers and activities from backend API documentation, collaborating with backend engineers on API contracts, error handling and business rules.',
+              "Développé des parcours de réservation complets (hôtels, transferts et activités) à partir de la documentation API, en collaboration avec les équipes backend sur les contrats d'API, la gestion des erreurs et les règles métier.",
+            ),
+            _tr(
+              'Engineered a reusable payment package shared across multiple booking products, integrating in-app payment gateway pages with real-time transaction confirmation through Socket.IO and Firebase push notification events.',
+              'Conçu un package de paiement mutualisé entre plusieurs produits de réservation, intégrant des passerelles de paiement et la confirmation des transactions en temps réel via Socket.IO et les notifications push Firebase.',
+            ),
+            _tr(
+              "Designed and maintain the app's design system in both Figma and Flutter: tokens and variant-based components (states, sizes, roles) kept in sync with the code, accessibility rules (WCAG AA contrast) and handoff documentation for developers.",
+              "Conçu et maintiens le design system de l'application dans Figma et Flutter : tokens et composants à variantes (états, tailles, rôles) synchronisés avec le code, règles d'accessibilité (contraste WCAG AA) et documentation de handoff pour les développeurs.",
+            ),
+            _tr(
+              'Prototyped complete user journeys in Figma (for example, a 10-screen transfer booking flow) to agree on UX with the product and backend teams before development.',
+              "Prototypé des parcours utilisateurs complets dans Figma (par exemple un parcours de réservation de transfert de 10 écrans) afin de valider l'UX avec les équipes produit et backend avant le développement.",
+            ),
+            _tr(
+              'Implemented multi-brand build configurations (Android flavors, iOS schemes and per-brand Firebase configuration) and contributed to GitLab CI/CD automation, including Firebase App Distribution and Google Play internal releases.',
+              "Configuré les environnements multi-marques (Android Flavors, iOS Schemes, Firebase par marque) et contribué à l'automatisation CI/CD avec GitLab, Firebase App Distribution et les versions internes Google Play.",
+            ),
+            _tr(
+              'Developed a centralized EN/FR localization system merging translations across packages, with per-brand default language settings; implemented unit and widget tests for booking workflows and API integrations.',
+              "Conçu un système centralisé d'internationalisation EN/FR avec langue par défaut par marque, et mis en place des tests unitaires et de widgets pour les parcours de réservation et les intégrations API.",
+            ),
+            _tr(
+              'Owned the full release lifecycle for 3 production apps on iOS and Android (signing, TestFlight, Google Play tracks, store submissions, rejection fixes), and coordinated multi-repository releases with Git tags, maintenance branches and cherry-picked patches.',
+              'Piloté le cycle complet de publication de 3 applications en production sur iOS et Android (signatures, TestFlight, pistes Google Play, soumissions, corrections de rejets) et coordonné les livraisons multi-dépôts avec tags Git, branches de maintenance et cherry-picks.',
             ),
           ],
+          tech: const [
+            'Flutter',
+            'Riverpod',
+            'Clean Architecture',
+            'Figma',
+            'Design System',
+            'Socket.IO',
+            'Firebase',
+            'GitLab CI/CD',
+            'Fastlane',
+            'Dio',
+            'Hive',
+            'GoRouter',
+          ],
         ),
+      ];
+
+  List<_Exp> get _internships => [
+        _Exp(
+          title: _tr('Flutter Developer Intern', 'Développeuse Mobile Flutter Stagiaire'),
+          company: 'Continuous Net',
+          location: _tr('Tunisia', 'Tunisie'),
+          period: _tr('Feb 2023 – Jul 2023', 'Févr. 2023 – Juil. 2023'),
+          bullets: [
+            _tr(
+              'Developed a cross-platform Flutter application using Firebase Authentication and Firestore, implementing secure multi-provider authentication and role-based access control for 3 user roles.',
+              "Développement d'une application Flutter utilisant Firebase Authentication et Firestore, avec mise en œuvre d'une authentification sécurisée multi-fournisseurs et d'un contrôle d'accès basé sur les rôles pour 3 profils utilisateurs.",
+            ),
+            _tr(
+              'Built 15+ production-ready screens from Figma designs, ensuring responsive UI consistency across Android and iOS devices.',
+              'Création de +15 écrans prêts pour la production à partir de maquettes Figma, garantissant une cohérence UI responsive sur les appareils Android et iOS.',
+            ),
+          ],
+          tech: const ['Flutter', 'Riverpod', 'Firebase Auth', 'Firestore', 'Figma'],
+        ),
+        _Exp(
+          title: _tr('Web Developer Intern', 'Développeuse Web Stagiaire'),
+          company: _tr('DRÄXLMAIER Group', 'Groupe DRÄXLMAIER'),
+          location: _tr('Tunisia', 'Tunisie'),
+          period: _tr('Jun 2022 – Aug 2022', 'Juin 2022 – Août 2022'),
+          bullets: [
+            _tr(
+              'Built a PHP/Laravel document archiving system with role-based access control for 30+ internal users, supporting PDF, DOCX and image formats.',
+              "Développé un système d'archivage de documents PHP/Laravel avec contrôle d'accès basé sur les rôles pour 30+ utilisateurs internes.",
+            ),
+            _tr(
+              'Optimized database queries and frontend rendering, reducing page load time by 25%.',
+              'Optimisé les requêtes base de données et le rendu frontend, réduisant le temps de chargement de 25 %.',
+            ),
+          ],
+          tech: const ['PHP', 'Laravel', 'MySQL', 'Bootstrap'],
+        ),
+        _Exp(
+          title: _tr('Flutter Developer Intern', 'Développeuse Mobile Flutter Stagiaire'),
+          company: _tr('ENSI · Municipal Services App', 'ENSI · Services municipaux'),
+          location: _tr('Tunisia', 'Tunisie'),
+          period: _tr('Oct 2021 – Mar 2022', 'Oct. 2021 – Mars 2022'),
+          bullets: [
+            _tr(
+              'Created and customized Flutter apps (web and mobile) digitalizing municipal services (ticketing, appointments, real-time chat) using Provider and Hive for state management and local storage.',
+              "Création et personnalisation d'applications Flutter (web et mobile) pour la digitalisation des services municipaux (billetterie, rendez-vous, chat en temps réel), en utilisant Provider et Hive pour la gestion d'état et le stockage local.",
+            ),
+            _tr(
+              'Integrated Firebase (Authentication, FCM, Firestore) and Google Maps to build a role-based system, enabling real-time data sync, incident reporting and media uploads.',
+              'Intégration de Firebase (Auth, FCM, Firestore) et Google Maps afin de concevoir un système basé sur les rôles, permettant la synchronisation des données en temps réel et le partage de médias.',
+            ),
+          ],
+          tech: const ['Flutter', 'Provider', 'Hive', 'Firebase', 'Google Maps'],
+        ),
+      ];
+
+  Widget _buildExperience() {
+    return _section(
+      id: 'experience',
+      title: _tr('Experience', 'Expérience'),
+      subtitle: _tr("Where I've worked and what I've shipped.",
+          "Où j'ai travaillé et ce que j'ai livré."),
+      child: LayoutBuilder(builder: (context, c) {
+        final wide = c.maxWidth >= 820;
+        final rows = <Widget>[
+          _groupPill(_tr('Work', 'Emploi'), wide),
+          ..._work.asMap().entries.map((e) => _timelineRow(e.value, e.key, wide)),
+          _groupPill(_tr('Internships', 'Stages'), wide),
+          ..._internships
+              .asMap()
+              .entries
+              .map((e) => _timelineRow(e.value, e.key + 1, wide)),
+        ];
+        return Stack(
+          children: [
+            Positioned(
+              top: 0,
+              bottom: 0,
+              left: wide ? c.maxWidth / 2 - 1 : 13,
+              child: Container(
+                width: 2,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [_primary.withOpacity(0.5), _primary.withOpacity(0.05)],
+                  ),
+                ),
+              ),
+            ),
+            Column(children: rows),
+          ],
+        );
+      }),
+    );
+  }
+
+  Widget _groupPill(String label, bool wide) {
+    final pill = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      decoration: BoxDecoration(
+        color: _surfaceSolid,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: _primary.withOpacity(0.35)),
+      ),
+      child: Text(label, style: _ts(12, weight: FontWeight.w700, color: _primary)),
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 18),
+      child: wide
+          ? Center(child: pill)
+          : Align(alignment: Alignment.centerLeft, child: pill),
+    );
+  }
+
+  Widget _periodPill(String period) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+        decoration: BoxDecoration(
+          color: _accent.withOpacity(isDarkMode ? 0.14 : 0.08),
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Text(period, style: _ts(12, weight: FontWeight.w700, color: _accent)),
+      );
+
+  Widget _timelineDot(bool current) => Container(
+        width: 16,
+        height: 16,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: current ? _primary : _surfaceSolid,
+          border: Border.all(color: _primary, width: 3),
+          boxShadow: current
+              ? [BoxShadow(color: _primary.withOpacity(0.45), blurRadius: 10)]
+              : null,
+        ),
+      );
+
+  Widget _timelineRow(_Exp e, int index, bool wide) {
+    final card = Padding(
+      padding: const EdgeInsets.only(bottom: 28),
+      child: _HoverLift(child: _expCard(e)),
+    );
+    if (!wide) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 6, top: 4, right: 18),
+            child: _timelineDot(e.current),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [_periodPill(e.period), const SizedBox(height: 10), card],
+            ),
+          ),
+        ],
+      );
+    }
+    final cardLeft = index.isEven;
+    final date = Padding(
+      padding: const EdgeInsets.only(top: 20),
+      child: _periodPill(e.period),
+    );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: cardLeft
+              ? card
+              : Align(alignment: Alignment.topRight, child: date),
+        ),
+        SizedBox(
+          width: 56,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 24),
+            child: Center(child: _timelineDot(e.current)),
+          ),
+        ),
+        Expanded(
+          child: cardLeft
+              ? Align(alignment: Alignment.topLeft, child: date)
+              : card,
+        ),
+      ],
+    );
+  }
+
+  Widget _expCard(_Exp e) {
+    return _glass(
+      padding: const EdgeInsets.all(22),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (e.current) ...[
+            _chip(_tr('Current', 'Actuel'), color: _green),
+            const SizedBox(height: 12),
+          ],
+          Text(e.title, style: _ts(17, weight: FontWeight.w800)),
+          const SizedBox(height: 3),
+          Text(e.company, style: _ts(14, weight: FontWeight.w700, color: _primary)),
+          const SizedBox(height: 2),
+          Text(e.location, style: _ts(12, color: _muted)),
+          const SizedBox(height: 14),
+          ...e.bullets.map(
+            (b) => Padding(
+              padding: const EdgeInsets.only(bottom: 9),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Container(
+                      width: 5,
+                      height: 5,
+                      decoration: BoxDecoration(color: _primary, shape: BoxShape.circle),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(b, style: _ts(13.5, color: _sub, height: 1.6))),
+                ],
+              ),
+            ),
+          ),
+          if (e.tech.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            _chips(e.tech, color: _accent),
+          ],
+        ],
       ),
     );
   }
 
-  Widget _buildSpecialtyCard(
-    IconData icon,
-    String title,
-    String desc,
-    Color color,
-  ) {
+  // ─── SKILLS ────────────────────────────────────────────────────────────────
+
+  Widget _buildSkills() {
+    final groups = [
+      _SkillGroup(_tr('Languages', 'Langages'), Icons.code_rounded,
+          [ 'Dart', 'Kotlin', _tr('Swift (Basic)', 'Swift (Notions)')]),
+      _SkillGroup(_tr('Mobile Development', 'Développement Mobile'), Icons.phone_android_rounded,
+          ['Flutter', 'Android SDK', 'Jetpack Compose', 'Platform Channels', 'iOS']),
+      _SkillGroup('Architecture', Icons.account_tree_outlined, [
+        'Clean Architecture',
+        _tr('Modular Architecture', 'Architecture Modulaire'),
+        'MVVM',
+        'SOLID',
+        _tr('Dependency Injection', 'Injection de dépendances'),
+        'White-label',
+      ]),
+      _SkillGroup('Design & UI', Icons.palette_outlined, [
+        _tr('Figma (components, variants, prototyping)', 'Figma (composants, variantes, prototypage)'),
+        'Design Systems',
+        'Design Tokens',
+        _tr('UI/UX Principles', 'Principes UI/UX'),
+        _tr('Accessibility (WCAG AA)', 'Accessibilité (WCAG AA)'),
+      ]),
+      _SkillGroup(_tr('State Management', "Gestion d'état"), Icons.hub_outlined,
+          ['Riverpod', 'Provider', 'GetX', 'Flow / StateFlow', 'Coroutines']),
+      _SkillGroup('Networking', Icons.wifi_rounded,
+          ['REST APIs', 'WebSockets', 'Socket.IO', 'Dio', 'Retrofit', 'GraphQL']),
+      _SkillGroup(_tr('Database & Storage', 'Stockage & Caching'), Icons.storage_rounded,
+          ['Hive', 'SQLite', 'Room', 'SharedPreferences']),
+      _SkillGroup('Backend & Cloud', Icons.cloud_outlined, [
+        'Firebase Auth',
+        'Firestore',
+        'Cloud Messaging',
+        'App Distribution',
+        'OneSignal',
+      ]),
+      _SkillGroup(_tr('IoT & Hybrid', 'IoT & Hybride'), Icons.bluetooth_rounded, [
+        'Bluetooth LE',
+        'GATT',
+        'BroadcastReceiver',
+        'WebView + JS bridge',
+      ]),
+      _SkillGroup('CI/CD & DevOps', Icons.rocket_launch_outlined, [
+        'Git',
+        'GitLab CI/CD',
+        'GitHub Actions',
+        'Fastlane',
+        _tr('Multi-flavor builds', 'Builds multi-flavors'),
+        'Xcode',
+      ]),
+      _SkillGroup(_tr('Testing & Release', 'Tests & Publication'), Icons.verified_outlined, [
+        _tr('Unit tests', 'Tests unitaires'),
+        _tr('Widget tests', 'Tests de widgets'),
+        'Code Review',
+        'App Store Connect',
+        'TestFlight',
+        'Google Play Console',
+      ]),
+      _SkillGroup(_tr('Spoken Languages', 'Langues'), Icons.translate_rounded, [
+        _tr('Arabic (Native)', 'Arabe (maternelle)'),
+        _tr('French (Professional)', 'Français (professionnel)'),
+        _tr('English (Professional)', 'Anglais (professionnel)'),
+      ]),
+    ];
+
+    return _section(
+      id: 'skills',
+      title: _tr('Skills', 'Compétences'),
+      subtitle: _tr('Tools and technologies I use every day.',
+          "Les outils et technologies que j'utilise au quotidien."),
+      child: _grid(
+        groups
+            .map((g) => _HoverLift(
+                  child: _glass(
+                    padding: const EdgeInsets.all(22),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(g.icon, size: 20, color: _primary),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(g.title, style: _ts(15, weight: FontWeight.w700)),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 14),
+                        _chips(g.items),
+                      ],
+                    ),
+                  ),
+                ))
+            .toList(),
+      ),
+    );
+  }
+
+  // ─── PROJECTS ──────────────────────────────────────────────────────────────
+
+  List<_App> get _apps => [
+        _App(
+          title: 'Tunisie Promo',
+          description: _tr(
+            'Travel deals and booking app for the Tunisian market, shipped from the white-label monorepo with hotel, transfer and activity booking and in-app payments.',
+            'Application de bons plans et de réservation de voyages pour le marché tunisien, livrée depuis le monorepo white-label : hôtels, transferts, activités et paiement intégré.',
+          ),
+          image: 'assets/images/tunisie_promo.png',
+          tech: const ['Flutter', 'Riverpod', 'Firebase', 'Socket.IO', 'Hive', 'GoRouter'],
+          playStore:
+              'https://play.google.com/store/apps/details?id=com.zenifytrip.tunisiepromo.app&hl=en',
+          appStore: 'https://apps.apple.com/us/app/tunisie-promo-deals-voyage/id6758765132',
+          website: 'https://www.tunisiepromo.tn/',
+        ),
+        _App(
+          title: 'Sunshine Vacances',
+          description: _tr(
+            'Holiday booking app deployed from the same monorepo with its own brand flavor, theme, default language and feature flags.',
+            'Application de réservation de vacances déployée depuis le même monorepo, avec son propre flavor, thème, langue par défaut et feature flags.',
+          ),
+          image: 'assets/images/sunshine.png',
+          tech: const ['Flutter', 'Riverpod', 'Firebase', 'Clean Architecture', 'i18n'],
+          playStore: 'https://play.google.com/store/apps/developer?id=SunshineVacances.fr',
+          appStore: 'https://apps.apple.com/fr/app/sunshine-vacances/id6761716491',
+          website: 'https://www.sunshinevacances.fr/',
+        ),
+        _App(
+          title: 'ZenifyTrip',
+          description: _tr(
+            'Travel platform with activity discovery, in-app payments and real-time updates.',
+            "Plateforme de voyage avec découverte d'activités, paiements intégrés et mises à jour en temps réel.",
+          ),
+          image: 'assets/images/zenify_trip.png',
+          tech: const ['Flutter', 'GetX', 'WebSocket', 'Dio'],
+          website: 'https://zenifytrip.com/',
+        ),
+      ];
+
+  List<_Project> get _projects => [
+        _Project(
+          title: 'BLE Proximity Tracker',
+          description: _tr(
+            'Flutter + native Kotlin BLE proximity tracker via Platform Channels, with real-time RSSI-based distance estimation, sustained out-of-range detection (injectable-clock tested) and manufacturer-ID device resolution.',
+            "Tracker de proximité BLE (Flutter + Kotlin natif) via Platform Channels, avec estimation de distance en temps réel basée sur le RSSI, détection de sortie de portée soutenue (testée avec horloge injectable) et résolution des appareils par ID fabricant.",
+          ),
+          image: 'assets/images/ble_tracker.png',
+          github: 'https://github.com/abir739/ble-proximity-tracker',
+          tech: const ['Flutter', 'Kotlin', 'Platform Channels', 'BLE/GATT', 'Riverpod', 'Clean Architecture'],
+          bullets: [
+            _tr(
+              'Implemented real GATT connections for service discovery and device alerting, enforcing Clean Architecture across the platform boundary (Dart never touches Android BLE APIs directly).',
+              "Connexions GATT réelles pour la découverte de services et l'alerte des appareils, avec une Clean Architecture appliquée de part et d'autre du Platform Channel (le côté Dart n'accède jamais directement aux API BLE Android).",
+            ),
+            _tr('87% unit test coverage on the domain layer.',
+                '87 % de couverture de tests unitaires sur la couche domaine.'),
+          ],
+          featured: true,
+        ),
+        _Project(
+          title: 'KotlinPosApp',
+          description: _tr(
+            'Native Android point-of-sale app with real-time barcode scanning (CameraX + ML Kit), product lookup via a 3-API fallback chain and offline-first inventory with Room.',
+            'Application Android POS native avec lecture de codes-barres en temps réel (CameraX + ML Kit), recherche de produits via une chaîne de secours de 3 APIs et inventaire offline-first avec Room.',
+          ),
+          image: 'assets/images/kotlin-pos-app.png',
+          github: 'https://github.com/abir739/kotlin-pos-app',
+          tech: const ['Kotlin', 'Jetpack Compose', 'CameraX', 'ML Kit', 'Hilt', 'Room', 'Retrofit', 'Coroutines', 'MVVM'],
+          bullets: [
+            _tr(
+              'Scalable Clean Architecture / MVVM codebase with Hilt, Retrofit, Coroutines and StateFlow for reactive UI, with isolated, independently testable feature modules.',
+              "Codebase Clean Architecture / MVVM avec Hilt, Retrofit, Coroutines et StateFlow pour une UI réactive, et des modules de fonctionnalités isolés et testables indépendamment.",
+            ),
+          ],
+          featured: true,
+        ),
+        _Project(
+          title: 'ImageFlow',
+          description: _tr(
+            'Smart image processing and OCR app using Google ML Kit for face detection with B&W filtering, and document scanning with OCR and PDF export.',
+            "Application de traitement d'images et OCR utilisant Google ML Kit pour la détection de visages avec filtre N&B, et le scan de documents avec OCR et export PDF.",
+          ),
+          image: 'assets/images/imageflow.png',
+          github: 'https://github.com/abir739/imageflow_flutter',
+          tech: const ['Flutter', 'ML Kit', 'GetX', 'OCR', 'Clean Architecture'],
+          bullets: [
+            _tr(
+              'Searchable history with thumbnails and metadata; automated content detection and contrast enhancement for more accurate text extraction.',
+              "Historique consultable avec miniatures et métadonnées ; détection automatique de contenu et amélioration du contraste pour une extraction de texte plus précise.",
+            ),
+          ],
+          featured: true,
+        ),
+        _Project(
+          title: 'Instagram Clone',
+          description: _tr(
+            'Instagram clone with Flutter and Firebase: sign up, photo/video sharing, likes, comments and follow system.',
+            'Clone Instagram avec Flutter et Firebase : inscription, partage de photos/vidéos, likes, commentaires et abonnements.',
+          ),
+          image: 'assets/images/instagram_clone.png',
+          github: 'https://github.com/abir739/Instagram-Clone',
+          tech: const ['Flutter', 'Firebase', 'Firestore', 'Storage', 'GetX'],
+        ),
+        _Project(
+          title: 'Voyageur App',
+          description: _tr(
+            'Travel app for managing accommodations and transfers with real-time data and Firebase integration.',
+            "Application de voyage pour la gestion d'hébergements et de transferts avec données en temps réel et intégration Firebase.",
+          ),
+          image: 'assets/images/voyageur.png',
+          github: 'https://github.com/abir739/Voyageur_app',
+          tech: const ['Flutter', 'Firebase', 'Provider', 'REST APIs'],
+        ),
+        _Project(
+          title: 'Guide App',
+          description: _tr(
+            'Tourist guide app with user profiles, notifications and offline support.',
+            'Application de guide touristique avec profils utilisateurs, notifications et support hors ligne.',
+          ),
+          image: 'assets/images/guide_app.png',
+          github: 'https://github.com/abir739/Guide_app',
+          tech: const ['Flutter', 'Firebase', 'Google Maps', 'GetX'],
+        ),
+        _Project(
+          title: 'Habit Tracker',
+          description: _tr(
+            'Daily habit tracking app with Provider state management and Hive local storage.',
+            'Application de suivi des habitudes quotidiennes avec Provider et stockage local Hive.',
+          ),
+          image: 'assets/images/habit_tracker.png',
+          github: 'https://github.com/abir739/Habit-Tracker-Flutter-app',
+          tech: const ['Flutter', 'Provider', 'Hive'],
+        ),
+        _Project(
+          title: 'Quiz App',
+          description: _tr(
+            'Cross-platform quiz app with local storage, scoring and dynamic question loading.',
+            'Application quiz cross-platform avec stockage local, système de score et chargement dynamique des questions.',
+          ),
+          image: 'assets/images/quiz_app.png',
+          github: 'https://github.com/abir739/Quiz_App',
+          tech: const ['Flutter', 'Dart', 'Local Storage'],
+        ),
+      ];
+
+  Widget _subheading(String label) => Padding(
+        padding: const EdgeInsets.only(bottom: 18),
+        child: Row(
+          children: [
+            Text(label, style: _ts(18, weight: FontWeight.w800)),
+            const SizedBox(width: 14),
+            Expanded(child: Container(height: 1, color: _border)),
+          ],
+        ),
+      );
+
+  Widget _buildProjects() {
+    return _section(
+      id: 'projects',
+      title: _tr('Projects', 'Projets'),
+      subtitle: _tr('Apps in production and selected work I designed and built.',
+          "Applications en production et projets que j'ai conçus et développés."),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _subheading(_tr('Production apps', 'Applications en production')),
+          _grid(_apps.map((a) => _HoverLift(child: _appCard(a))).toList()),
+          const SizedBox(height: 44),
+          _subheading(_tr('Personal projects', 'Projets personnels')),
+          _grid(_projects.map((p) => _HoverLift(child: _projectCard(p))).toList()),
+        ],
+      ),
+    );
+  }
+
+  Widget _cardImage(String path, {Widget? badge}) {
+    return Stack(
+      children: [
+        Container(
+          height: 180,
+          width: double.infinity,
+          color: _primary.withOpacity(0.06),
+          child: Image.asset(path, fit: BoxFit.cover),
+        ),
+        if (badge != null) Positioned(top: 12, left: 12, child: badge),
+      ],
+    );
+  }
+
+  Widget _imageCard({required Widget image, required Widget body}) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: _cardColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withOpacity(0.2)),
+        color: _surface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: _border),
         boxShadow: [
           BoxShadow(
-            color: color.withOpacity(isDarkMode ? 0.07 : 0.04),
-            blurRadius: 20,
-            spreadRadius: 2,
+            color: isDarkMode
+                ? Colors.black.withOpacity(0.25)
+                : const Color(0xFF4C1D95).withOpacity(0.06),
+            blurRadius: 32,
+            offset: const Offset(0, 12),
           ),
         ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        children: [image, Padding(padding: const EdgeInsets.all(20), child: body)],
+      ),
+    );
+  }
+
+  Widget _appCard(_App a) {
+    final liveBadge = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: _green,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(_tr('Live', 'En ligne'),
+          style: _ts(11, weight: FontWeight.w800, color: Colors.white)),
+    );
+    return _imageCard(
+      image: _cardImage(a.image, badge: liveBadge),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(icon, color: color, size: 22),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            title,
-            style: GoogleFonts.poppins(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: _textColor,
-            ),
-          ),
+          Text(a.title, style: _ts(18, weight: FontWeight.w800)),
           const SizedBox(height: 8),
-          Text(
-            desc,
-            style: GoogleFonts.poppins(
-              fontSize: 12.5,
-              color: _subtextColor,
-              height: 1.5,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ─── EXPERIENCE ──────────────────────────────────────────────────────────
-
-  Widget _buildExperienceSection() {
-    return FadeInRight(
-      duration: const Duration(milliseconds: 800),
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildSectionHeader(
-              isFrench ? 'Expérience' : 'Experience',
-              Icons.work,
-            ),
-            const SizedBox(height: 24),
-            _buildTimelineCard(
-              title: isFrench
-                  ? 'Développeuse Mobile'
-                  : 'Mobile Software Engineer',
-              company: 'Continuous Net',
-              duration: isFrench ? 'Juil 2023 – Présent' : 'Jul 2023 – Present',
-              isCurrent: true,
-              points: [
-                isFrench
-                    ? 'Conçu et piloté l\'architecture d\'un monorepo Flutter de 11 packages pour 4 marques et 5 backends, réduisant de 57 % les délais de livraison grâce à la Clean Architecture, aux modules réutilisables et aux feature flags.'
-                    : 'Architected an 11-package Flutter monorepo powering white-label travel applications across 4 brands and 5 backends, reducing per-brand delivery time by 57% through reusable modules, feature-driven Clean Architecture, shared design systems, dependency injection and per-brand feature flags with role-based access.',
-                isFrench
-                    ? 'Développé des parcours complets de réservation (hôtels, transferts et activités), en collaboration avec les équipes backend sur les contrats d\'API, les règles métier et la gestion des erreurs.'
-                    : 'Built end-to-end booking workflows for hotels, transfers and activities from backend API documentation, collaborating with backend engineers on API contracts, error handling and business rules.',
-                isFrench
-                    ? 'Conçu un package de paiement mutualisé entre plusieurs produits de réservation, intégrant des passerelles de paiement et la confirmation des transactions en temps réel via Socket.IO et Firebase Cloud Messaging.'
-                    : 'Engineered a reusable payment package shared across multiple booking products, integrating in-app payment gateway pages with real-time transaction confirmation through Socket.IO and Firebase push notification events.',
-                isFrench
-                    ? 'Configuré les environnements multi-marques (Android Flavors, iOS Schemes et Firebase) et contribué à l\'automatisation CI/CD avec GitLab, Firebase App Distribution et Google Play.'
-                    : 'Implemented multi-brand build configurations (Android flavors, iOS schemes and per-brand Firebase configuration) and contributed to GitLab CI/CD automation, including Firebase App Distribution and Google Play internal releases.',
-                isFrench
-                    ? 'Coordonné les livraisons sur plusieurs dépôts Git : gestion des versions, branches de maintenance, dépendances et intégration de correctifs.'
-                    : 'Coordinated releases across multiple repositories through Git version tags, maintenance branches, dependency versioning and cherry-picked patches.',
-                isFrench
-                    ? 'Conçu un système centralisé d\'internationalisation EN/FR avec gestion des langues par marque et mis en place des tests unitaires et de widgets pour les parcours de réservation et les intégrations API.'
-                    : 'Developed a centralized EN/FR localization system merging translations across packages, with per-brand default language settings; implemented unit and widget tests for booking workflows and API integrations.',
-                isFrench
-                    ? 'Piloté le cycle complet de publication de 3 applications en production sur iOS et Android : certificats, profils de provisionnement, TestFlight, Google Play, soumissions et corrections des rejets.'
-                    : 'Owned the complete mobile release lifecycle for 3 production applications across iOS and Android, managing signing certificates, provisioning profiles, TestFlight, Google Play testing tracks, store submissions, review feedback and rejection fixes.',
-              ],
-              technologies: [
-                'Flutter',
-                'Riverpod',
-                'Clean Architecture',
-                'GitLab CI/CD',
-                'Fastlane',
-                'Dio',
-                'Hive',
-                'Firebase',
-                'Socket.IO',
-                'OneSignal',
-                'GoRouter',
-                'Provider',
-              ],
-            ),
-            _buildTimelineDivider(),
-            _buildTimelineCard(
-              title: isFrench
-                  ? 'Développeuse Mobile (Stagiaire)'
-                  : 'Mobile Developer (Intern)',
-              company: 'Continuous Net',
-              duration: isFrench
-                  ? 'Fév 2023 – Juil 2023'
-                  : 'Feb 2023 – Jul 2023',
-              isCurrent: false,
-              points: [
-                isFrench
-                    ? 'Développement d\'une application Flutter utilisant Firebase Authentication et Firestore, avec mise en œuvre d\'une authentification sécurisée multi fournisseurs et d\'un contrôle d\'accès basé sur les rôles pour 3 profils utilisateurs.'
-                    : 'Developed a cross-platform Flutter application using Firebase Authentication and Firestore, implementing secure multi-provider authentication and role-based access control for 3 user roles.',
-                isFrench
-                    ? 'Création de +15 écrans prêts pour la production à partir de maquettes Figma, garantissant une cohérence UI responsive sur les appareils Android et iOS.'
-                    : 'Built 15+ production-ready screens from Figma designs, ensuring responsive UI consistency across Android and iOS devices.',
-              ],
-              technologies: [
-                'Flutter',
-                'Riverpod',
-                'Firebase Auth',
-                'Firestore',
-                'Figma',
-              ],
-            ),
-            _buildTimelineDivider(),
-            _buildTimelineCard(
-              title: isFrench
-                  ? 'Développeuse Web (Stagiaire)'
-                  : 'Web Developer (Intern)',
-              company: isFrench ? 'Groupe DRÄXLMAIER' : 'DRÄXLMAIER Group',
-              duration: isFrench
-                  ? 'Juin 2022 – Aout 2022'
-                  : 'Jun 2022 – Aug 2022',
-              isCurrent: false,
-              points: [
-                isFrench
-                    ? 'Développé un système d\'archivage de documents PHP/Laravel avec contrôle d\'accès basé sur les rôles pour 30+ utilisateurs internes'
-                    : 'Built a PHP/Laravel document archiving system with role-based access control for 30+ internal users, supporting PDF, DOCX and image formats',
-                isFrench
-                    ? 'Optimisé les requêtes base de données et le rendu frontend, réduisant le temps de chargement de 25%'
-                    : 'Optimized database queries and frontend rendering, reducing page load time by 25%',
-              ],
-              technologies: [
-                'PHP',
-                'Laravel',
-                'MySQL',
-                'HTML5',
-                'CSS3',
-                'Bootstrap',
-              ],
-            ),
-            _buildTimelineDivider(),
-            _buildTimelineCard(
-              title: isFrench
-                  ? 'Développeuse Mobile (Stagiaire)'
-                  : 'Mobile Developer (Intern)',
-              company: isFrench
-                  ? 'ENSI · Services Municipaux'
-                  : 'ENSI · Municipal Services App',
-              duration: 'Oct 2021 – Mar 2022',
-              isCurrent: false,
-              points: [
-                isFrench
-                    ? 'Création et personnalisation d\'applications Flutter (web et mobile) pour la digitalisation des services municipaux (billetterie, rendez-vous, chat en temps réel), en utilisant Provider et Hive pour la gestion d\'état et le stockage local.'
-                    : 'Created and customized Flutter apps (web and mobile) digitalizing municipal services (ticketing, appointments, real-time chat) using Provider and Hive for state management and local storage.',
-                isFrench
-                    ? 'Intégration de Firebase (Auth, FCM, Firestore) et Google Maps afin de concevoir un système basé sur les rôles, permettant la synchronisation des données en temps réel et le partage de médias.'
-                    : 'Integrated Firebase (Authentication, FCM, Firestore) and Google Maps to build a role-based system (citizens, staff), enabling real-time data sync, incident reporting, and media uploads.',
-              ],
-              technologies: [
-                'Flutter',
-                'Provider',
-                'Hive',
-                'Firebase',
-                'Google Maps',
-                'WebSocket',
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTimelineDivider() {
-    return Padding(
-      padding: const EdgeInsets.only(left: 19, top: 6, bottom: 6),
-      child: Container(
-        width: 2,
-        height: 20,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              _primaryColor.withOpacity(0.5),
-              _primaryColor.withOpacity(0.1),
+          Text(a.description, style: _ts(13.5, color: _sub, height: 1.6)),
+          const SizedBox(height: 14),
+          _chips(a.tech),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (a.playStore != null)
+                _linkButton(Icons.shop_outlined, 'Google Play', a.playStore!),
+              if (a.appStore != null)
+                _linkButton(Icons.apple, 'App Store', a.appStore!),
+              if (a.website != null)
+                _linkButton(Icons.language_rounded, _tr('Website', 'Site web'), a.website!),
             ],
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTimelineCard({
-    required String title,
-    required String company,
-    required String duration,
-    required bool isCurrent,
-    required List<String> points,
-    List<String> technologies = const [],
-  }) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Column(
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: isCurrent
-                      ? [_primaryColor, _accentColor]
-                      : [
-                          _primaryColor.withOpacity(0.4),
-                          _primaryColor.withOpacity(0.2),
-                        ],
-                ),
-                shape: BoxShape.circle,
-                boxShadow: isCurrent
-                    ? [
-                        BoxShadow(
-                          color: _primaryColor.withOpacity(0.4),
-                          blurRadius: 8,
-                          spreadRadius: 2,
-                        ),
-                      ]
-                    : [],
-              ),
-              child: Icon(
-                isCurrent ? Icons.work : Icons.history_rounded,
-                color: Colors.white,
-                size: 18,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(width: 16),
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: _cardColor,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: isCurrent
-                    ? _primaryColor.withOpacity(0.4)
-                    : _borderColor,
-                width: isCurrent ? 1.5 : 1,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: isDarkMode
-                      ? (isCurrent
-                            ? _primaryColor.withOpacity(0.07)
-                            : Colors.black.withOpacity(0.2))
-                      : Colors.grey.withOpacity(0.07),
-                  blurRadius: 15,
-                  spreadRadius: 2,
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            title,
-                            style: GoogleFonts.poppins(
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold,
-                              color: _textColor,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            company,
-                            style: GoogleFonts.poppins(
-                              fontSize: 13,
-                              color: _primaryColor,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    if (isCurrent)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.green.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: Colors.green.withOpacity(0.5),
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 6,
-                              height: 6,
-                              decoration: const BoxDecoration(
-                                color: Colors.green,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                            const SizedBox(width: 5),
-                            Text(
-                              isFrench ? 'Actuel' : 'Current',
-                              style: GoogleFonts.poppins(
-                                fontSize: 11,
-                                color: Colors.green,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.access_time_rounded,
-                      size: 13,
-                      color: _subtextColor,
-                    ),
-                    const SizedBox(width: 5),
-                    Text(
-                      duration,
-                      style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        color: _subtextColor,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 14),
-                ...points.map(
-                  (point) => Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(top: 5),
-                          child: Container(
-                            width: 6,
-                            height: 6,
-                            decoration: BoxDecoration(
-                              color: _primaryColor,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            point,
-                            style: GoogleFonts.poppins(
-                              fontSize: 13,
-                              color: _subtextColor,
-                              height: 1.5,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                if (technologies.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: technologies
-                        .map(
-                          (tech) => Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: _accentColor.withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: _accentColor.withOpacity(0.25),
-                              ),
-                            ),
-                            child: Text(
-                              tech,
-                              style: GoogleFonts.poppins(
-                                fontSize: 11,
-                                color: _accentColor,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  // ─── PROJECTS ────────────────────────────────────────────────────────────
-
-  Widget _buildProjectsSection() {
-    return FadeInUp(
-      duration: const Duration(milliseconds: 800),
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildSectionHeader(
-              isFrench ? 'Projets & Applications' : 'Projects & Apps',
-              Icons.apps,
-            ),
-            const SizedBox(height: 24),
-            Text(
-              isFrench ? 'Applications Publiées' : 'Production Apps',
-              style: GoogleFonts.poppins(
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-                color: _primaryColor,
-              ),
-            ),
-            const SizedBox(height: 16),
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final isCompact = constraints.maxWidth < 650;
-                final promoCard = _buildReleasedAppCard(
-                  title: 'Tunisie Promo',
-                  description: isFrench
-                      ? 'Application de promotions et offres locales'
-                      : 'Local promotions and deals app for Tunisian consumers',
-                  appStoreUrl:
-                      'https://apps.apple.com/us/app/tunisie-promo-deals-voyage/id6758765132',
-                  playStoreUrl:
-                      'https://play.google.com/store/apps/details?id=com.zenifytrip.tunisiepromo.app&hl=en',
-                  websiteUrl: 'https://www.tunisiepromo.tn/',
-                  image: 'assets/images/tunisie_promo.png',
-                  technologies: [
-                    'Flutter',
-                    'Riverpod',
-                    'REST APIs',
-                    'Firebase',
-                    'Matrix SDK',
-                    'Hive',
-                    'Freezed',
-                    'GoRouter',
-                    'Retrofit',
-                    'i18n'
-                    'iOS schemes'
-              
-                  ],
-                );
-                final sunshineCard = _buildReleasedAppCard(
-                  title: 'Sunshine Vacances',
-                  description: isFrench
-                      ? 'Application de voyage et vacances avec réservation et gestion d\'itinéraires'
-                      : 'Travel and vacation app with booking and itinerary management',
-                  appStoreUrl:
-                      'https://apps.apple.com/fr/app/sunshine-vacances/id6761716491',
-                  playStoreUrl:
-                      'https://play.google.com/store/apps/developer?id=SunshineVacances.fr',
-                  websiteUrl: 'https://www.sunshinevacances.fr/',
-                  image: 'assets/images/sunshine.png',
-                  technologies: [
-                    'Flutter',
-                    'Riverpod',
-                    'REST APIs',
-                    'Firebase',
-                    'Matrix SDK',
-                    'Hive',
-                    'Freezed',
-                    'GoRouter',
-                    'Retrofit',
-                    'i18n'
-                    'iOS schemes'
-              
-                  ],
-                );
-                final zenifyCard = _buildReleasedAppCard(
-                  title: 'ZenifyTrip',
-                  description: isFrench
-                      ? 'Plateforme de voyage avec découverte d\'activités et paiements intégrés'
-                      : 'Full travel platform with activity discovery and in-app payments',
-                  websiteUrl: 'https://zenifytrip.com/',
-                  image: 'assets/images/zenify_trip.png',
-                  technologies: ['Flutter', 'GetX', 'WebSocket', 'Dio'],
-                );
-                return isCompact
-                    ? Column(
-                        children: [
-                          promoCard,
-                          const SizedBox(height: 16),
-                          sunshineCard,
-                          const SizedBox(height: 16),
-                          zenifyCard,
-                         
-                          
-                        ],
-                      )
-                    : Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(child: promoCard),
-                          const SizedBox(width: 16),
-                          Expanded(child: sunshineCard),
-                          const SizedBox(width: 16),
-                          Expanded(child: zenifyCard),
-                        
-                        
-                        ],
-                      );
-              },
-            ),
-            const SizedBox(height: 40),
-            Text(
-              isFrench ? 'Projets Personnels' : 'Personal Projects',
-              style: GoogleFonts.poppins(
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-                color: _primaryColor,
-              ),
-            ),
-            const SizedBox(height: 16),
-            _buildPersonalProjectCard(
-              title: isFrench
-                  ? 'BLE Proximity Tracker – Communication GATT Native'
-                  : 'BLE Proximity Tracker – Native GATT Communication',
-              description: isFrench
-                  ? 'Développement d\'un tracker de proximité BLE (Flutter + Kotlin natif) via Platform Channels, avec estimation de distance en temps réel basée sur le RSSI, détection de sortie de portée soutenue (testée avec horloge injectable), et résolution des appareils par ID fabricant.'
-                  : 'Built a Flutter + native Kotlin BLE proximity tracker via Platform Channels, with real-time RSSI-based distance estimation, sustained out-of-range detection (injectable-clock tested), and manufacturer-ID device resolution.',
-              githubUrl: 'https://github.com/abir739/ble-proximity-tracker',
-              imagePath: 'assets/images/ble_tracker.png',
-              technologies: [
-                'Flutter',
-                'Kotlin',
-                'Platform Channels',
-                'BLE',
-                'GATT',
-                'Riverpod',
-                'Clean Architecture',
-              ],
-              bullets: [
-                isFrench
-                    ? 'Implémentation de connexions GATT réelles pour la découverte de services et l\'alerte des appareils, avec une Clean Architecture appliquée de part et d\'autre du Platform Channel (le côté Dart n\'accède jamais directement aux API BLE Android), atteignant 87 % de couverture de tests unitaires sur la couche domaine.'
-                    : 'Implemented real GATT connections for service discovery and device alerting, enforcing Clean Architecture across the platform boundary (Dart never touches Android BLE APIs directly), achieving 87% unit test coverage on the domain layer.',
-              ],
-            ),
-            const SizedBox(height: 16),
-            _buildPersonalProjectCard(
-              title: isFrench
-                  ? 'KotlinPosApp – Système POS Android Natif'
-                  : 'KotlinPosApp – Native Android POS System',
-              description: isFrench
-                  ? 'Application Android POS complète avec lecture de codes-barres en temps réel (CameraX + ML Kit), recherche automatique de produits via une chaîne de secours de 3 APIs, et stockage local offline-first avec Room. Codebase propre et testable suivant MVVM et la Clean Architecture, avec Hilt pour l\'injection de dépendances et StateFlow pour une UI réactive.'
-                  : 'Native Android POS application with real-time barcode scanning (CameraX + ML Kit), intelligent product lookup via a 3-API fallback chain, and offline-first inventory management using Room. Scalable Clean Architecture/MVVM codebase with Hilt, Retrofit, Coroutines, and StateFlow for reactive UI, enabling isolated, independently testable feature modules.',
-              githubUrl: 'https://github.com/abir739/kotlin-pos-app',
-              imagePath: 'assets/images/kotlin-pos-app.png',
-              technologies: [
-                'Kotlin',
-                'Jetpack Compose',
-                'CameraX',
-                'ML Kit',
-                'Hilt',
-                'Room',
-                'Retrofit',
-                'Coroutines',
-                'MVVM',
-                'Clean Architecture',
-              ],
-            ),
-            const SizedBox(height: 16),
-            _buildPersonalProjectCard(
-              title: 'ImageFlow – Smart Image Processing & OCR',
-              description: isFrench
-                  ? 'Application Flutter intelligente intégrant Google ML Kit pour la détection de visages avec filtrage N&B, la numérisation de documents avec OCR et export PDF.'
-                  : 'Intelligent Flutter app integrating Google ML Kit for face detection with B&W filtering, document scanning with OCR text extraction, and PDF export.',
-              githubUrl: 'https://github.com/abir739/imageflow_flutter',
-              imagePath: 'assets/images/imageflow.png',
-              technologies: [
-                'Flutter',
-                'ML Kit',
-                'GetX',
-                'OCR',
-                'Clean Architecture',
-              ],
-            ),
-            const SizedBox(height: 16),
-            _buildPersonalProjectCard(
-              title: 'Instagram Clone',
-              description: isFrench
-                  ? 'Clone Instagram avec Flutter et Firebase : inscription, partage de photos/vidéos, likes, commentaires et abonnements.'
-                  : 'Full Instagram clone with Flutter and Firebase: sign up, photo/video sharing, likes, comments, and follow system.',
-              githubUrl: 'https://github.com/abir739/Instagram-Clone',
-              imagePath: 'assets/images/instagram_clone.png',
-              technologies: [
-                'Flutter',
-                'Firebase',
-                'Firestore',
-                'Storage',
-                'GetX',
-              ],
-            ),
-            const SizedBox(height: 16),
-            _buildPersonalProjectCard(
-              title: 'Voyageur App',
-              description: isFrench
-                  ? 'Application de voyage pour la gestion d\'hébergements et de transferts avec données en temps réel et intégration Firebase.'
-                  : 'Travel app for managing accommodations and transfers with real-time data and Firebase integration.',
-              githubUrl: 'https://github.com/abir739/Voyageur_app',
-              imagePath: 'assets/images/voyageur.png',
-              technologies: ['Flutter', 'Firebase', 'Provider', 'REST APIs'],
-            ),
-            const SizedBox(height: 16),
-            _buildPersonalProjectCard(
-              title: 'Habit Tracker',
-              description: isFrench
-                  ? 'Application Flutter de suivi des habitudes quotidiennes avec Provider et stockage local Hive.'
-                  : 'Flutter app for tracking daily habits with Provider state management and Hive local storage.',
-              githubUrl: 'https://github.com/abir739/Habit-Tracker-Flutter-app',
-              imagePath: 'assets/images/habit_tracker.png',
-              technologies: ['Flutter', 'Provider', 'Hive', 'Local Storage'],
-            ),
-            const SizedBox(height: 16),
-            _buildPersonalProjectCard(
-              title: 'Guide App',
-              description: isFrench
-                  ? 'Application de guide touristique avec profils utilisateurs, notifications et support hors ligne.'
-                  : 'Tourist guide app with user profiles, notifications, and offline support.',
-              githubUrl: 'https://github.com/abir739/Guide_app',
-              imagePath: 'assets/images/guide_app.png',
-              technologies: ['Flutter', 'Firebase', 'Google Maps', 'GetX'],
-            ),
-            const SizedBox(height: 16),
-            _buildPersonalProjectCard(
-              title: 'Quiz App',
-              description: isFrench
-                  ? 'Application quiz cross-platform avec stockage local, système de score et chargement dynamique des questions.'
-                  : 'Cross-platform quiz app with local storage, scoring system, and dynamic question loading.',
-              githubUrl: 'https://github.com/abir739/Quiz_App',
-              imagePath: 'assets/images/quiz_app.png',
-              technologies: ['Flutter', 'Dart', 'Local Storage'],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildReleasedAppCard({
-    required String title,
-    required String description,
-    String? playStoreUrl,
-    String? appStoreUrl,
-    String? websiteUrl,
-    String? image,
-    List<String> technologies = const [],
-  }) {
-    return Container(
-      decoration: BoxDecoration(
-        color: _cardColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: _borderColor),
-        boxShadow: [
-          BoxShadow(
-            color: _primaryColor.withOpacity(isDarkMode ? 0.06 : 0.04),
-            blurRadius: 15,
-            spreadRadius: 2,
-          ),
-        ],
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (image != null)
-            Stack(
-              children: [
-                SizedBox(
-                  height: 140,
-                  width: double.infinity,
-                  child: Image.asset(image, fit: BoxFit.cover),
-                ),
-                Positioned(
-                  top: 8,
-                  right: 8,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.green.withOpacity(0.9),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(
-                      isFrench ? 'Publié' : 'Live',
-                      style: GoogleFonts.poppins(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 15,
-                    color: _textColor,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  description,
-                  style: GoogleFonts.poppins(
-                    fontSize: 12,
-                    color: _subtextColor,
-                    height: 1.4,
-                  ),
-                ),
-                if (technologies.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 5,
-                    runSpacing: 5,
-                    children: technologies
-                        .map(
-                          (tech) => Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: _primaryColor.withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              tech,
-                              style: GoogleFonts.poppins(
-                                fontSize: 10,
-                                color: _primaryColor,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ],
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    if (playStoreUrl != null)
-                      _buildStoreButton(
-                        Icons.android,
-                        'Play Store',
-                        playStoreUrl,
-                        Colors.green.shade600,
-                      ),
-                    if (appStoreUrl != null)
-                      _buildStoreButton(
-                        Icons.phone_iphone,
-                        'App Store',
-                        appStoreUrl,
-                        Colors.blueGrey.shade700,
-                      ),
-                    if (websiteUrl != null)
-                      _buildStoreButton(
-                        Icons.language_rounded,
-                        isFrench ? 'Site Web' : 'Website',
-                        websiteUrl,
-                        _primaryColor,
-                      ),
-                  ],
-                ),
-              ],
-            ),
-          ),
         ],
       ),
     );
   }
 
-  Widget _buildStoreButton(
-    IconData icon,
-    String label,
-    String url,
-    Color color,
-  ) {
+  Widget _linkButton(IconData icon, String label, String url) {
     return InkWell(
       onTap: () => _launchUrl(url),
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(999),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: color.withOpacity(0.3)),
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: _border, width: 1.2),
+          color: _surfaceSolid.withOpacity(isDarkMode ? 0.3 : 0.8),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: color, size: 14),
-            const SizedBox(width: 5),
-            Text(
-              label,
-              style: GoogleFonts.poppins(
-                color: color,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+            Icon(icon, size: 15, color: _text),
+            const SizedBox(width: 6),
+            Text(label, style: _ts(12.5, weight: FontWeight.w700)),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildPersonalProjectCard({
-    required String title,
-    required String description,
-    required String githubUrl,
-    String? imagePath,
-    List<String> technologies = const [],
-    List<String> bullets = const [],
-  }) {
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: Container(
-        decoration: BoxDecoration(
-          color: _cardColor,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: _borderColor),
-          boxShadow: [
-            BoxShadow(
-              color: isDarkMode
-                  ? _primaryColor.withOpacity(0.04)
-                  : Colors.grey.withOpacity(0.07),
-              blurRadius: 20,
-              spreadRadius: 3,
+  Widget _projectCard(_Project p) {
+    final featured = p.featured
+        ? Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: _primary,
+              borderRadius: BorderRadius.circular(999),
             ),
-          ],
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: MediaQuery.of(context).size.width < 800
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (imagePath != null)
-                    SizedBox(
-                      height: 200,
-                      width: double.infinity,
-                      child: Image.asset(imagePath, fit: BoxFit.cover),
-                    ),
-                  Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: _projectCardContent(
-                        title: title,
-                        description: description,
-                        githubUrl: githubUrl,
-                        technologies: technologies,
-                        bullets: bullets,
-                      ),
-                    ),
-                  ),
-                ],
-              )
-            : Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (imagePath != null)
-                    ClipRRect(
-                      borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(20),
-                        bottomLeft: Radius.circular(20),
-                      ),
-                      child: Image.asset(
-                        imagePath,
-                        width: 260,
-                        height: 260,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: _projectCardContent(
-                          title: title,
-                          description: description,
-                          githubUrl: githubUrl,
-                          technologies: technologies,
-                          bullets: bullets,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-      ),
-    );
-  }
-
-  List<Widget> _projectCardContent({
-    required String title,
-    required String description,
-    required String githubUrl,
-    List<String> technologies = const [],
-    List<String> bullets = const [],
-  }) {
-    return [
-      Text(
-        title,
-        style: GoogleFonts.poppins(
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-          color: _textColor,
-        ),
-      ),
-      const SizedBox(height: 10),
-      Text(
-        description,
-        style: GoogleFonts.poppins(
-          fontSize: 14,
-          color: _subtextColor,
-          height: 1.6,
-        ),
-      ),
-      if (bullets.isNotEmpty) ...[
-        const SizedBox(height: 10),
-        ...bullets.map(
-          (b) => Padding(
-            padding: const EdgeInsets.only(bottom: 6),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('• ', style: GoogleFonts.poppins(fontSize: 14, color: _primaryColor, height: 1.6)),
-                Expanded(
-                  child: Text(
-                    b,
-                    style: GoogleFonts.poppins(fontSize: 14, color: _subtextColor, height: 1.6),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
-      if (technologies.isNotEmpty) ...[
-        const SizedBox(height: 14),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: technologies
-              .map(
-                (tech) => Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        _primaryColor.withOpacity(0.12),
-                        _accentColor.withOpacity(0.06),
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: _primaryColor.withOpacity(0.2)),
-                  ),
-                  child: Text(
-                    tech,
-                    style: GoogleFonts.poppins(
-                      fontSize: 12,
-                      color: _primaryColor,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-              )
-              .toList(),
-        ),
-      ],
-      const SizedBox(height: 18),
-      InkWell(
-        onTap: () => _launchUrl(githubUrl),
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(colors: [_primaryColor, _accentColor]),
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: _primaryColor.withOpacity(0.3),
-                blurRadius: 8,
-                spreadRadius: 1,
-              ),
-            ],
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.code, color: Colors.white, size: 16),
-              const SizedBox(width: 8),
-              Text(
-                isFrench ? 'Voir sur GitHub' : 'View on GitHub',
-                style: GoogleFonts.poppins(
-                  color: Colors.white,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    ];
-  }
-
-  // ─── SKILLS ──────────────────────────────────────────────────────────────
-
-  Widget _buildSkillsSection(bool isMobile) {
-    return FadeInUp(
-      duration: const Duration(milliseconds: 800),
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildSectionHeader(
-              isFrench ? 'Compétences' : 'Skills',
-              Icons.star,
-            ),
-            const SizedBox(height: 24),
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final isWide = constraints.maxWidth > 700;
-                final col1 = [
-                  _buildSkillCategoryCard(
-                    isFrench ? 'Langages' : 'Languages',
-                    Icons.code,
-                    ['Dart', 'Kotlin', 'Swift (Basic)'],
-                    const Color(0xFF7C3AED),
-                  ),
-                  const SizedBox(height: 16),
-                  _buildSkillCategoryCard(
-                    isFrench ? 'Développement Mobile' : 'Mobile Dev',
-                    Icons.phone_android,
-                    [
-                      'Flutter',
-                      'Kotlin',
-                      'Jetpack Compose',
-                      'Android SDK',
-                      'Firebase',
-                      'iOS',
-                    ],
-                    const Color(0xFF0EA5E9),
-                  ),
-                  const SizedBox(height: 16),
-                  _buildSkillCategoryCard(
-                    isFrench ? 'IoT & Connectivité' : 'IoT & Connectivity',
-                    Icons.bluetooth,
-                    [
-                      'Bluetooth LE (BLE)',
-                      'GATT',
-                      'Platform Channels',
-                      'BroadcastReceiver',
-                    ],
-                    const Color(0xFF0D9488),
-                  ),
-                  const SizedBox(height: 16),
-                  _buildSkillCategoryCard(
-                    isFrench ? 'Intégration Hybride' : 'Hybrid Integration',
-                    Icons.web_rounded,
-                    [
-                      'WebView (WKWebView / Android WebView)',
-                      'JavaScript-Flutter Bridge',
-                      'Cookie & Session Sharing',
-                    ],
-                    const Color(0xFF6366F1),
-                  ),
-                ];
-                final col2 = [
-                  _buildSkillCategoryCard(
-                    isFrench ? 'Gestion d\'État' : 'State Management',
-                    Icons.hub_rounded,
-                    [
-                      'Riverpod',
-                      'Provider',
-                      'GetX',
-                      'Coroutines',
-                      'Flow/StateFlow',
-                    ],
-                    const Color(0xFF10B981),
-                  ),
-                  const SizedBox(height: 16),
-                  _buildSkillCategoryCard('Networking', Icons.wifi_rounded, [
-                    'REST APIs',
-                    'GraphQL',
-                    'Dio',
-                    'Retrofit',
-                    'WebSockets',
-                    'Socket.IO',
-                  ], const Color(0xFFF59E0B)),
-                  const SizedBox(height: 16),
-                  _buildSkillCategoryCard(
-                    isFrench ? 'Base de Données & Stockage' : 'Database & Local Storage',
-                    Icons.storage_rounded,
-                    ['Hive', 'SQLite', 'Room', 'SharedPreferences'],
-                    const Color(0xFF0D9488),
-                  ),
-                ];
-                final col3 = [
-                  _buildSkillCategoryCard(
-                    'CI/CD & Tools',
-                    Icons.rocket_launch_rounded,
-                    ['Git', 'GitLab CI/CD', 'GitHub Actions', 'Fastlane', 'Multi-flavor Builds', 'Xcode'],
-                    const Color(0xFFEC4899),
-                  ),
-                  const SizedBox(height: 16),
-                  _buildSkillCategoryCard(
-                    isFrench ? 'Tests & Publication' : 'Testing & Release',
-                    Icons.verified_rounded,
-                    [
-                      'Unit Testing',
-                      'Widget Testing',
-                      'Manual QA',
-                      'Code Review',
-                      'App Store Connect',
-                      'TestFlight',
-                      'Google Play Console',
-                    ],
-                    const Color(0xFF10B981),
-                  ),
-                  const SizedBox(height: 16),
-                  _buildSkillCategoryCard(
-                    isFrench ? 'Architecture' : 'Architecture & Design',
-                    Icons.architecture_rounded,
-                    [
-                      'MVVM',
-                      'Clean Architecture',
-                      'Modular Architecture',
-                      'SOLID',
-                      'Dependency Injection',
-                      'Design System',
-                      'Agile/Scrum',
-                    ],
-                    const Color(0xFF6366F1),
-                  ),
-                ];
-                return isWide
-                    ? Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(child: Column(children: col1)),
-                          const SizedBox(width: 16),
-                          Expanded(child: Column(children: col2)),
-                          const SizedBox(width: 16),
-                          Expanded(child: Column(children: col3)),
-                        ],
-                      )
-                    : Column(
-                        children: [
-                          ...col1,
-                          const SizedBox(height: 16),
-                          ...col2,
-                          const SizedBox(height: 16),
-                          ...col3,
-                        ],
-                      );
-              },
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSkillCategoryCard(
-    String category,
-    IconData icon,
-    List<String> skills,
-    Color color,
-  ) {
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: _cardColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withOpacity(0.2)),
-        boxShadow: [
-          BoxShadow(
-            color: color.withOpacity(isDarkMode ? 0.05 : 0.03),
-            blurRadius: 15,
-            spreadRadius: 2,
-          ),
-        ],
-      ),
-      child: Column(
+            child: Text(_tr('Featured', 'À la une'),
+                style: _ts(11, weight: FontWeight.w800, color: Colors.white)),
+          )
+        : null;
+    return _imageCard(
+      image: _cardImage(p.image, badge: featured),
+      body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Text(p.title, style: _ts(18, weight: FontWeight.w800)),
+          const SizedBox(height: 8),
+          Text(
+            p.description,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: _ts(13.5, color: _sub, height: 1.6),
+          ),
+          const SizedBox(height: 14),
+          _chips(p.tech.take(4).toList()),
+          const SizedBox(height: 14),
           Row(
             children: [
-              Container(
-                padding: const EdgeInsets.all(7),
-                decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(icon, color: color, size: 16),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  category,
-                  style: GoogleFonts.poppins(
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                    color: _textColor,
+              InkWell(
+                onTap: () => _showProject(p),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(
+                    children: [
+                      Text(_tr('View details', 'Voir les détails'),
+                          style: _ts(13, weight: FontWeight.w700, color: _primary)),
+                      const SizedBox(width: 4),
+                      Icon(Icons.arrow_forward_rounded, size: 16, color: _primary),
+                    ],
                   ),
                 ),
+              ),
+              const Spacer(),
+              IconButton(
+                tooltip: 'GitHub',
+                onPressed: () => _launchUrl(p.github),
+                icon: Icon(Icons.code_rounded, color: _sub, size: 20),
               ),
             ],
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 7,
-            runSpacing: 7,
-            children: skills
-                .map(
-                  (skill) => Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: color.withOpacity(0.08),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: color.withOpacity(0.2)),
-                    ),
-                    child: Text(
-                      skill,
-                      style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        color: _textColor,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                )
-                .toList(),
           ),
         ],
       ),
     );
   }
 
-  // ─── EDUCATION ───────────────────────────────────────────────────────────
-
-  Widget _buildEducationSection() {
-    return FadeInLeft(
-      duration: const Duration(milliseconds: 800),
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildSectionHeader(
-              isFrench ? 'Formation' : 'Education',
-              Icons.school,
+  void _showProject(_Project p) {
+    showDialog(
+      context: context,
+      barrierColor: Colors.black.withOpacity(0.45),
+      builder: (ctx) => Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: const EdgeInsets.all(20),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 640),
+          child: Container(
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              color: _surfaceSolid,
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: _border),
             ),
-            const SizedBox(height: 24),
-            _buildEducationCard(
-              title: isFrench
-                  ? 'Diplôme National d\'Ingénieur en Informatique (Niveau 7 CEC)'
-                  : 'Engineering Degree in Computer Science (EQF Level 7)',
-              school: isFrench
-                  ? 'École Nationale des Sciences de l\'Informatique – ENSI'
-                  : 'National Engineering School of Computer Science – ENSI',
-              duration: '09/2020 – 07/2023',
-              icon: Icons.computer_rounded,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Stack(
+                    children: [
+                      SizedBox(
+                        height: 240,
+                        width: double.infinity,
+                        child: Image.asset(p.image, fit: BoxFit.cover),
+                      ),
+                      Positioned(
+                        top: 10,
+                        right: 10,
+                        child: Material(
+                          color: Colors.black.withOpacity(0.45),
+                          shape: const CircleBorder(),
+                          child: IconButton(
+                            icon: const Icon(Icons.close_rounded, color: Colors.white),
+                            onPressed: () => Navigator.pop(ctx),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(26),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(p.title, style: _ts(24, weight: FontWeight.w800)),
+                        const SizedBox(height: 12),
+                        Text(p.description, style: _ts(14.5, color: _sub, height: 1.7)),
+                        if (p.bullets.isNotEmpty) ...[
+                          const SizedBox(height: 14),
+                          ...p.bullets.map(
+                            (b) => Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 3),
+                                    child: Icon(Icons.check_circle_rounded,
+                                        size: 16, color: _primary),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Text(b,
+                                        style: _ts(14, color: _sub, height: 1.6)),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 16),
+                        _chips(p.tech),
+                        const SizedBox(height: 22),
+                        _filledButton(
+                          _tr('View on GitHub', 'Voir sur GitHub'),
+                          Icons.code_rounded,
+                          () => _launchUrl(p.github),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 16),
-            _buildEducationCard(
-              title: isFrench
-                  ? 'Licence en Mathématiques et Applications'
-                  : 'Bachelor\'s Degree in Mathematics and Applications',
-              school: isFrench
-                  ? 'Institut Supérieur d\'Informatique et de Mathématiques – ISIMM'
-                  : 'Higher Institute of Computer Science and Mathematics – ISIMM',
-              duration: '09/2017 – 07/2020',
-              icon: Icons.calculate_rounded,
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildEducationCard({
-    required String title,
-    required String school,
-    required String duration,
-    required IconData icon,
-  }) {
-    return Container(
-      padding: const EdgeInsets.all(22),
-      decoration: BoxDecoration(
-        color: _cardColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: _borderColor),
-        boxShadow: [
-          BoxShadow(
-            color: isDarkMode
-                ? Colors.black.withOpacity(0.2)
-                : Colors.grey.withOpacity(0.06),
-            blurRadius: 15,
-            spreadRadius: 2,
-          ),
-        ],
+  // ─── EDUCATION ─────────────────────────────────────────────────────────────
+
+  Widget _buildEducation() {
+    final items = [
+      (
+        Icons.school_outlined,
+        _tr('National Engineering Diploma in Computer Science',
+            "Diplôme d'Ingénieur en Informatique"),
+        _tr('EUR-ACE® certified', 'Équivalent Master 2 · Certifié EUR-ACE®'),
+        _tr('National Engineering School of Computer Science – ENSI',
+            "École Nationale des Sciences de l'Informatique – ENSI"),
+        '2020 – 2023',
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  _primaryColor.withOpacity(0.2),
-                  _accentColor.withOpacity(0.1),
-                ],
-              ),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(icon, color: _primaryColor, size: 24),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: GoogleFonts.poppins(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: _textColor,
+      (
+        Icons.calculate_outlined,
+        _tr("Bachelor's Degree in Mathematics and Applications",
+            'Licence en Mathématiques et Applications'),
+        null,
+        _tr('Higher Institute of Computer Science and Mathematics – ISIMM',
+            "Institut Supérieur d'Informatique et de Mathématiques – ISIMM"),
+        '2017 – 2020',
+      ),
+    ];
+    return _section(
+      id: 'education',
+      title: _tr('Education', 'Formation'),
+      child: _grid(
+        items
+            .map((e) => _HoverLift(
+                  child: _glass(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: _primary.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Icon(e.$1, color: _primary),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _periodPill(e.$5),
+                              const SizedBox(height: 10),
+                              Text(e.$2, style: _ts(16, weight: FontWeight.w800, height: 1.35)),
+                              if (e.$3 != null) ...[
+                                const SizedBox(height: 4),
+                                Text(e.$3!, style: _ts(12.5, weight: FontWeight.w700, color: _accent)),
+                              ],
+                              const SizedBox(height: 6),
+                              Text(e.$4, style: _ts(13, color: _sub, height: 1.5)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
+                ))
+            .toList(),
+        minItemWidth: 420,
+        maxCols: 2,
+      ),
+    );
+  }
+
+  // ─── CONTACT ───────────────────────────────────────────────────────────────
+
+  Widget _buildContact() {
+    return _section(
+      id: 'contact',
+      title: _tr('Get in touch', 'Contact'),
+      subtitle: _tr(
+        'Open to full-time and freelance Flutter & Android roles. Send me a message.',
+        'Ouverte aux postes Flutter & Android en CDI ou freelance. Écrivez-moi.',
+      ),
+      child: _glass(
+        padding: const EdgeInsets.all(28),
+        radius: 26,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _grid(
+              [
+                _contactTile(
+                  Icons.mail_outline_rounded,
+                  'Email',
+                  email,
+                  [
+                    _linkButton(Icons.send_rounded, _tr('Email me', 'M’écrire'),
+                        'mailto:$email'),
+                  ],
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  school,
-                  style: GoogleFonts.poppins(
-                    fontSize: 13,
-                    color: _primaryColor,
-                    fontWeight: FontWeight.w500,
-                  ),
+                _contactTile(
+                  Icons.person_outline_rounded,
+                  _tr('Profiles', 'Profils'),
+                  'LinkedIn · GitHub',
+                  [
+                    _linkButton(Icons.work_outline_rounded, 'LinkedIn', linkedinUrl),
+                    _linkButton(Icons.code_rounded, 'GitHub', githubUrl),
+                  ],
                 ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.access_time_rounded,
-                      size: 13,
-                      color: _subtextColor,
-                    ),
-                    const SizedBox(width: 5),
-                    Text(
-                      duration,
-                      style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        color: _subtextColor,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Icon(
-                      Icons.location_on_rounded,
-                      size: 13,
-                      color: _subtextColor,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      'Tunisia',
-                      style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        color: _subtextColor,
-                      ),
-                    ),
+                _contactTile(
+                  Icons.location_on_outlined,
+                  _tr('Location', 'Localisation'),
+                  _tr('Tunisia · Open to relocation', 'Tunisie · Mobilité possible'),
+                  [
+                    _linkButton(Icons.download_rounded, _tr('Download CV', 'Télécharger le CV'),
+                        isFrench ? cvFrenchUrl : cvEnglishUrl),
                   ],
                 ),
               ],
+              minItemWidth: 260,
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ─── CONTACT ─────────────────────────────────────────────────────────────
-
-  Widget _buildContactSection(bool isMobile) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 24 : 80,
-        vertical: 60,
-      ),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: isDarkMode
-              ? [const Color(0xFF0D0B1A), const Color(0xFF1A0F2E), const Color(0xFF0F172A)]
-              : [const Color(0xFF5B21B6), const Color(0xFF4F46E5), const Color(0xFF0284C7)],
-        ),
-      ),
-      child: FadeInUp(
-        duration: const Duration(milliseconds: 800),
-        child: Column(
-          children: [
-            // Header
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Colors.white.withOpacity(0.2)),
-              ),
-              child: Text(
-                isFrench ? 'Travaillons Ensemble' : 'Let\'s Work Together',
-                style: GoogleFonts.poppins(fontSize: 13, color: Colors.white70, fontWeight: FontWeight.w500),
-              ),
-            ),
+            const SizedBox(height: 28),
+            Text(_tr('Send a message', 'Envoyer un message'),
+                style: _ts(17, weight: FontWeight.w800)),
             const SizedBox(height: 16),
-            Text(
-              isFrench ? 'Contactez-moi' : 'Get in Touch',
-              style: GoogleFonts.playfairDisplay(fontSize: isMobile ? 32 : 42, color: Colors.white, fontWeight: FontWeight.bold),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              isFrench
-                  ? 'Disponible pour des opportunités Mobile Engineering (Flutter & Android)'
-                  : 'Available for Mobile Engineering opportunities (Flutter & Android)',
-              style: GoogleFonts.poppins(fontSize: 15, color: Colors.white70),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 40),
-            // Main card
-            Container(
-              constraints: const BoxConstraints(maxWidth: 1000),
-              decoration: BoxDecoration(
-                color: isDarkMode ? const Color(0xFF1E1A3A) : Colors.white,
-                borderRadius: BorderRadius.circular(24),
-                boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 40, spreadRadius: 5)],
-              ),
-              child: isMobile
-                  ? Column(
-                      children: [
-                        _buildContactInfo(isMobile),
-                        const Divider(height: 1),
-                        _buildContactForm(isMobile),
-                      ],
-                    )
-                  : IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Expanded(flex: 4, child: _buildContactInfo(isMobile)),
-                          VerticalDivider(width: 1, color: _borderColor),
-                          Expanded(flex: 6, child: _buildContactForm(isMobile)),
-                        ],
-                      ),
-                    ),
-            ),
+            _buildContactForm(),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildContactInfo(bool isMobile) {
+  Widget _contactTile(IconData icon, String label, String value, List<Widget> actions) {
     return Container(
-      padding: const EdgeInsets.all(32),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [_primaryColor.withOpacity(0.15), _accentColor.withOpacity(0.08)],
-        ),
-        borderRadius: isMobile
-            ? const BorderRadius.vertical(top: Radius.circular(24))
-            : const BorderRadius.horizontal(left: Radius.circular(24)),
+        color: _surfaceSolid.withOpacity(isDarkMode ? 0.35 : 0.85),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: _border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            isFrench ? 'Informations de contact' : 'Contact Information',
-            style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.bold, color: _textColor),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            isFrench
-                ? 'Remplissez le formulaire et je vous répondrai dans les 24h.'
-                : 'Fill out the form and I\'ll get back to you within 24h.',
-            style: GoogleFonts.poppins(fontSize: 13, color: _subtextColor, height: 1.6),
-          ),
-          const SizedBox(height: 28),
-          _contactInfoRow(Icons.email_rounded, 'Email', 'abircherif212@gmail.com', 'mailto:abircherif212@gmail.com'),
-          const SizedBox(height: 16),
-          _contactInfoRow(Icons.code, 'GitHub', 'github.com/abir739', githubUrl),
-          const SizedBox(height: 16),
-          _contactInfoRow(Icons.work_rounded, 'LinkedIn', 'Abir Cherif', linkedinUrl),
-          const SizedBox(height: 16),
-          _contactInfoRow(Icons.location_on_rounded, isFrench ? 'Localisation' : 'Location', 'Tunisia · Open to Relocation', ''),
-          const SizedBox(height: 32),
           Container(
-            padding: const EdgeInsets.all(16),
+            width: 44,
+            height: 44,
             decoration: BoxDecoration(
-              color: _primaryColor.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: _primaryColor.withOpacity(0.2)),
+              shape: BoxShape.circle,
+              gradient: LinearGradient(colors: [_primary, _accent]),
             ),
-            child: Text(
-              isFrench
-                  ? 'Ouverte aux opportunités full-time et freelance en développement mobile Flutter & Android.'
-                  : 'Open to full-time and freelance opportunities in Flutter & Android mobile development.',
-              style: GoogleFonts.poppins(fontSize: 12, color: _subtextColor, height: 1.6),
-            ),
+            child: Icon(icon, color: Colors.white, size: 21),
           ),
+          const SizedBox(height: 14),
+          Text(label, style: _ts(12, color: _muted, weight: FontWeight.w600)),
+          const SizedBox(height: 2),
+          Text(value, style: _ts(14, weight: FontWeight.w700)),
+          const SizedBox(height: 14),
+          Wrap(spacing: 8, runSpacing: 8, children: actions),
         ],
       ),
     );
   }
 
-  Widget _contactInfoRow(IconData icon, String label, String value, String url) {
-    return InkWell(
-      onTap: url.isEmpty ? null : () => _launchUrl(url),
-      borderRadius: BorderRadius.circular(8),
-      child: Row(
-        children: [
-          Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              color: _primaryColor.withOpacity(0.12),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(icon, color: _primaryColor, size: 18),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(label, style: GoogleFonts.poppins(fontSize: 11, color: _subtextColor, fontWeight: FontWeight.w500)),
-                Text(value, style: GoogleFonts.poppins(fontSize: 13, color: _textColor, fontWeight: FontWeight.w600)),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildContactForm(bool isMobile) {
-    final inputDecoration = InputDecoration(
+  Widget _buildContactForm() {
+    final deco = InputDecoration(
       filled: true,
-      fillColor: isDarkMode ? const Color(0xFF2D2750) : const Color(0xFFF9F7FF),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: _borderColor)),
-      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: _borderColor)),
-      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: _primaryColor, width: 2)),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      hintStyle: GoogleFonts.poppins(fontSize: 13, color: _subtextColor),
-      labelStyle: GoogleFonts.poppins(fontSize: 13, color: _subtextColor),
+      fillColor: _surfaceSolid.withOpacity(isDarkMode ? 0.5 : 0.9),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(color: _border),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(color: _border),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(color: _primary, width: 1.6),
+      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+      hintStyle: _ts(13.5, color: _muted),
     );
 
-    return Padding(
-      padding: const EdgeInsets.all(32),
-      child: Column(
+    Widget field(String hint, TextEditingController c,
+            {TextInputType? type, int lines = 1}) =>
+        TextField(
+          controller: c,
+          keyboardType: type,
+          maxLines: lines,
+          style: _ts(14),
+          decoration: deco.copyWith(hintText: hint),
+        );
+
+    return LayoutBuilder(builder: (context, c) {
+      final wide = c.maxWidth > 560;
+      final name = field(_tr('Your name', 'Votre nom'), _nameController);
+      final mail = field(_tr('Your email', 'Votre email'), _emailController,
+          type: TextInputType.emailAddress);
+      return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            isFrench ? 'Envoyer un message' : 'Send a Message',
-            style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.bold, color: _textColor),
-          ),
-          const SizedBox(height: 24),
-          if (isMobile) ...[
-            _formField(isFrench ? 'Votre nom' : 'Your name', _nameController, inputDecoration),
-            const SizedBox(height: 16),
-            _formField(isFrench ? 'Votre email' : 'Your email', _emailController, inputDecoration, keyboardType: TextInputType.emailAddress),
-          ] else
-            Row(
-              children: [
-                Expanded(child: _formField(isFrench ? 'Votre nom' : 'Your name', _nameController, inputDecoration)),
-                const SizedBox(width: 16),
-                Expanded(child: _formField(isFrench ? 'Votre email' : 'Your email', _emailController, inputDecoration, keyboardType: TextInputType.emailAddress)),
-              ],
-            ),
-          const SizedBox(height: 16),
-          _formField(isFrench ? 'Sujet' : 'Subject', _subjectController, inputDecoration),
-          const SizedBox(height: 16),
-          TextField(
-            controller: _messageController,
-            maxLines: 5,
-            style: GoogleFonts.poppins(fontSize: 13, color: _textColor),
-            decoration: inputDecoration.copyWith(hintText: isFrench ? 'Votre message…' : 'Your message…', alignLabelWithHint: true),
-          ),
-          const SizedBox(height: 24),
+          if (wide)
+            Row(children: [
+              Expanded(child: name),
+              const SizedBox(width: 14),
+              Expanded(child: mail),
+            ])
+          else ...[
+            name,
+            const SizedBox(height: 14),
+            mail,
+          ],
+          const SizedBox(height: 14),
+          field(_tr('Subject', 'Sujet'), _subjectController),
+          const SizedBox(height: 14),
+          field(_tr('Your message…', 'Votre message…'), _messageController, lines: 5),
+          const SizedBox(height: 18),
           if (_sentSuccess)
-            Container(
-              padding: const EdgeInsets.all(12),
-              margin: const EdgeInsets.only(bottom: 16),
-              decoration: BoxDecoration(color: Colors.green.withOpacity(0.1), borderRadius: BorderRadius.circular(10), border: Border.all(color: Colors.green.withOpacity(0.3))),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 14),
               child: Row(
                 children: [
-                  const Icon(Icons.check_circle_rounded, color: Colors.green, size: 18),
+                  const Icon(Icons.check_circle_rounded, color: _green, size: 18),
                   const SizedBox(width: 8),
-                  Text(isFrench ? 'Message prêt à envoyer !' : 'Message ready to send!', style: GoogleFonts.poppins(color: Colors.green, fontSize: 13, fontWeight: FontWeight.w500)),
+                  Text(
+                    _tr('Your email app opened with the message ready to send.',
+                        'Votre messagerie s’est ouverte avec le message prêt à envoyer.'),
+                    style: _ts(13, weight: FontWeight.w600, color: _green),
+                  ),
                 ],
               ),
             ),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: _isSending ? null : _sendMessage,
-              icon: _isSending
-                  ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                  : const Icon(Icons.send_rounded, size: 18),
-              label: Text(
-                _isSending ? (isFrench ? 'Envoi…' : 'Sending…') : (isFrench ? 'Envoyer le message' : 'Send Message'),
-                style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600),
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: _primaryColor,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                elevation: 0,
-              ),
-            ),
-          ),
+          _isSending
+              ? SizedBox(
+                  height: 48,
+                  child: Center(
+                    child: CircularProgressIndicator(strokeWidth: 2, color: _primary),
+                  ),
+                )
+              : _filledButton(
+                  _tr('Send message', 'Envoyer le message'),
+                  Icons.send_rounded,
+                  _sendMessage,
+                ),
         ],
-      ),
-    );
+      );
+    });
   }
 
-  Widget _formField(String hint, TextEditingController controller, InputDecoration base, {TextInputType? keyboardType}) {
-    return TextField(
-      controller: controller,
-      keyboardType: keyboardType,
-      style: GoogleFonts.poppins(fontSize: 13, color: _textColor),
-      decoration: base.copyWith(hintText: hint),
-    );
-  }
-
-  // ─── FOOTER ──────────────────────────────────────────────────────────────
+  // ─── FOOTER ────────────────────────────────────────────────────────────────
 
   Widget _buildFooter() {
     return Container(
-      padding: const EdgeInsets.all(24),
-      color: isDarkMode ? const Color(0xFF0A0818) : const Color(0xFF1E1B4B),
-      child: Column(
-        children: [
-          Text(
-            '© 2026 Abir Cherif · Mobile Engineer | Flutter & Android',
-            style: GoogleFonts.poppins(fontSize: 13, color: Colors.white54),
-            textAlign: TextAlign.center,
+      margin: const EdgeInsets.only(top: 64),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      decoration: BoxDecoration(border: Border(top: BorderSide(color: _border))),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1080),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text('© 2026 Abir Cherif',
+                    style: _ts(13, color: _muted, weight: FontWeight.w600)),
+              ),
+              Flexible(
+                child: Text(
+                  _tr('Built with Flutter · Hosted on GitHub Pages',
+                      'Développé avec Flutter · Hébergé sur GitHub Pages'),
+                  textAlign: TextAlign.end,
+                  style: _ts(13, color: _muted),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 6),
-          Text(
-            isFrench
-                ? 'Développé avec Flutter · Déployé sur GitHub Pages'
-                : 'Built with Flutter · Deployed on GitHub Pages',
-            style: GoogleFonts.poppins(fontSize: 11, color: Colors.white38),
-            textAlign: TextAlign.center,
-          ),
-        ],
+        ),
+      ),
+    );
+  }
+}
+
+// ─── HOVER LIFT ──────────────────────────────────────────────────────────────
+
+class _HoverLift extends StatefulWidget {
+  final Widget child;
+  const _HoverLift({required this.child});
+
+  @override
+  State<_HoverLift> createState() => _HoverLiftState();
+}
+
+class _HoverLiftState extends State<_HoverLift> {
+  bool _hover = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOut,
+        transform: Matrix4.translationValues(0, _hover ? -4 : 0, 0),
+        child: widget.child,
       ),
     );
   }
