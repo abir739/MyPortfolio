@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../utils/file_download.dart';
+
 // ─── DATA MODELS ─────────────────────────────────────────────────────────────
 
 class _Exp {
@@ -36,6 +38,7 @@ class _App {
   final String? appStore;
   final String? website;
   final bool whiteLabel;
+  final bool integratedPartner;
   const _App({
     required this.title,
     required this.description,
@@ -45,6 +48,7 @@ class _App {
     this.appStore,
     this.website,
     this.whiteLabel = false,
+    this.integratedPartner = false,
   });
 }
 
@@ -91,10 +95,10 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
   static const String githubUrl = 'https://github.com/abir739';
   static const String linkedinUrl =
       'https://www.linkedin.com/in/abir-cherif-931770202/';
-  static const String cvEnglishUrl =
-      'https://abir739.github.io/MyPortfolio/assets/assets/pdf/Abir-Cherif-Mobile-Engineer.pdf';
-  static const String cvFrenchUrl =
-      'https://abir739.github.io/MyPortfolio/assets/assets/pdf/Abir_Cherif_Développeuse_Mobile.pdf';
+  // CV files live in assets/pdf/ (served by Flutter web under assets/assets/pdf/).
+  static const String cvEnglishFile = 'Abir_Cherif_Mobile_Engineer_CV.pdf';
+  static const String cvFrenchFile = 'Abir_Cherif_Développeuse_Mobile_CV.pdf';
+  static const String _siteUrl = 'https://abir739.github.io/MyPortfolio/';
   static const String portfolioUrl =
       'https://abir739.github.io/MyPortfolio/portfolio.html';
 
@@ -146,6 +150,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
   Color get _muted =>
       isDarkMode ? const Color(0xFF6B7891) : const Color(0xFF94A3B8);
   static const Color _green = Color(0xFF10B981);
+  static const Color _partnerColor = Color(0xFFD97706);
 
   TextStyle _ts(
     double size, {
@@ -248,7 +253,21 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
     }
   }
 
-  void _downloadCV() => _launchUrl(isFrench ? cvFrenchUrl : cvEnglishUrl);
+  String get _cvFile => isFrench ? cvFrenchFile : cvEnglishFile;
+
+  /// Same-origin URL on web (needed for downloads), the live site elsewhere.
+  String get _cvUrl {
+    final path = Uri.encodeFull('assets/assets/pdf/$_cvFile');
+    return kIsWeb ? Uri.base.resolve(path).toString() : '$_siteUrl$path';
+  }
+
+  /// Opens the CV in a new browser tab so it can be read without saving it.
+  void _viewCV() => _launchUrl(_cvUrl);
+
+  /// Saves the CV to the visitor's device (falls back to opening it).
+  void _downloadCV() {
+    if (!downloadFile(_cvUrl, _cvFile)) _launchUrl(_cvUrl);
+  }
 
   Future<void> _sendMessage() async {
     final name = _nameController.text.trim();
@@ -624,6 +643,12 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
             ),
             const SizedBox(height: 20),
             _filledButton(
+              _tr('View CV', 'Voir le CV'),
+              Icons.visibility_outlined,
+              _viewCV,
+            ),
+            const SizedBox(height: 10),
+            _outlineButton(
               _tr('Download CV', 'Télécharger le CV'),
               Icons.download_rounded,
               _downloadCV,
@@ -906,6 +931,11 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                 () => _scrollTo('projects'),
               ),
               _outlineButton(
+                _tr('View CV', 'Voir le CV'),
+                Icons.visibility_outlined,
+                _viewCV,
+              ),
+              _outlineButton(
                 _tr('Download CV', 'Télécharger le CV'),
                 Icons.download_rounded,
                 _downloadCV,
@@ -929,7 +959,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
               _stat('3+', _tr('Years of experience', "Années d'expérience")),
               _stat('3', _tr('Production apps', 'Apps en production')),
               _stat('11', _tr('Flutter packages', 'Packages Flutter')),
-              _stat('57%', _tr('Faster delivery', 'Livraison accélérée')),
+              _stat('~67%', _tr('Less duplicated code', 'Code dupliqué en moins')),
             ],
           ),
         ),
@@ -1111,8 +1141,8 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
               children: [
                 Text(
                   _tr(
-                    'Mobile Software Engineer with 3+ years of experience building and shipping production Flutter applications for Android and iOS. I architected an 11-package, white-label mobile platform powering 4 travel brands, reducing delivery time by 57% through Clean Architecture, modular design, reusable design systems and CI/CD automation.',
-                    "Développeuse mobile avec plus de 3 ans d'expérience dans le développement et la publication d'applications Flutter en production sur Android et iOS. Architecte d'une plateforme mobile en marque blanche de 11 packages, déployée auprès de 4 marques du secteur du voyage, qui a réduit de 57 % les délais de livraison grâce à la Clean Architecture, à la conception modulaire, aux design systems réutilisables et à l'automatisation CI/CD.",
+                    'Mobile Software Engineer with 3+ years of experience building and shipping production Flutter applications for Android and iOS. I architected an 11-package white-label platform powering 3 travel brands from a single codebase, eliminating ~67% of duplicated implementation and reducing new-brand setup to ~1–2 days.',
+                    "Développeuse mobile avec plus de 3 ans d'expérience dans la publication d'applications Flutter en production sur Android et iOS. Architecte d'une plateforme en marque blanche de 11 packages alimentant 3 marques de voyage depuis une base de code unique, éliminant ~67 % de code dupliqué et réduisant le lancement d'une marque à 1–2 jours.",
                   ),
                   style: _ts(16, color: _sub, height: 1.75),
                 ),
@@ -1131,7 +1161,6 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                   children: [
                     _infoPill(Icons.location_on_outlined,
                         _tr('Tunisia · Open to relocation', 'Tunisie · Mobilité possible')),
-                    _infoPill(Icons.business_center_outlined, 'Continuous Net'),
                     _infoPill(Icons.translate_rounded,
                         _tr('Arabic · French · English', 'Arabe · Français · Anglais')),
                   ],
@@ -1203,8 +1232,8 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
           current: true,
           bullets: [
             _tr(
-              'Architected an 11-package Flutter monorepo powering white-label travel applications across 4 brands and 5 backends, reducing per-brand delivery time by 57% through reusable modules, feature-driven Clean Architecture, shared design systems, dependency injection and per-brand feature flags with role-based access.',
-              "Conçu et piloté l'architecture d'un monorepo Flutter de 11 packages pour 4 marques et 5 backends, réduisant de 57 % les délais de livraison grâce à la Clean Architecture, aux modules réutilisables et aux feature flags.",
+              'Architected an 11-package Flutter monorepo for 3 white-label travel brands and 4 backend environments, eliminating ~67% of duplicated implementation via Clean Architecture, SOLID principles, and per-brand feature flags.',
+              "Conçu l'architecture d'un monorepo Flutter de 11 packages pour 3 marques de voyage et 4 environnements backend, éliminant ~67 % de code dupliqué grâce à la Clean Architecture, SOLID et aux feature flags.",
             ),
             _tr(
               'Built end-to-end booking workflows for hotels, transfers and activities from backend API documentation, collaborating with backend engineers on API contracts, error handling and business rules.',
@@ -1223,8 +1252,8 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
               "Prototypé des parcours utilisateurs complets dans Figma (par exemple un parcours de réservation de transfert de 10 écrans) afin de valider l'UX avec les équipes produit et backend avant le développement.",
             ),
             _tr(
-              'Implemented multi-brand build configurations (Android flavors, iOS schemes and per-brand Firebase configuration) and contributed to GitLab CI/CD automation, including Firebase App Distribution and Google Play internal releases.',
-              "Configuré les environnements multi-marques (Android Flavors, iOS Schemes, Firebase par marque) et contribué à l'automatisation CI/CD avec GitLab, Firebase App Distribution et les versions internes Google Play.",
+              'Built the multi-brand build system (Android flavors, iOS schemes, per-brand Firebase config) and automated new-brand onboarding, reducing a brand launch to ~1–2 days of engineering.',
+              "Mis en place le système de build multi-marques (Android flavors, iOS schemes, Firebase par marque) et automatisé l'intégration de nouvelles marques, réduisant le lancement d'une marque à 1–2 jours d'ingénierie.",
             ),
             _tr(
               'Developed a centralized EN/FR localization system merging translations across packages, with per-brand default language settings; implemented unit and widget tests for booking workflows and API integrations.',
@@ -1633,13 +1662,13 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
         _App(
           title: 'CityGo',
           description: _tr(
-            'Car rental and transfers brand (rental, chauffeur service, airport transfers, long-term leasing) running on the white-label platform.',
-            'Marque de location de voitures et de transferts (location, chauffeur, transferts aéroport, LLD) basée sur la plateforme white-label.',
+            'Transfer and car rental partner integrated as a feature inside the Tunisie Promo app: transfer booking is live, and car rental is in progress.',
+            "Partenaire de transferts et de location de voitures intégré comme fonctionnalité dans l'application Tunisie Promo : la réservation de transferts est en ligne et la location de voitures est en cours.",
           ),
           image: 'assets/images/citygo.png',
-          tech: const ['Flutter', 'White-label', 'Transfers', 'Multi-flavor'],
+          tech: const ['Flutter', 'Partner API', 'Transfers', 'Car rental'],
           website: 'https://www.citygo.tn/',
-          whiteLabel: true,
+          integratedPartner: true,
         ),
       ];
 
@@ -1821,13 +1850,17 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
     final liveBadge = Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: a.whiteLabel ? _accent : _green,
+        color: a.integratedPartner
+            ? _partnerColor
+            : (a.whiteLabel ? _accent : _green),
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
-          a.whiteLabel
-              ? _tr('White-label brand', 'Marque white-label')
-              : _tr('Live', 'En ligne'),
+          a.integratedPartner
+              ? _tr('Integrated partner', 'Partenaire intégré')
+              : a.whiteLabel
+                  ? _tr('White-label brand', 'Marque white-label')
+                  : _tr('Live', 'En ligne'),
           style: _ts(11, weight: FontWeight.w800, color: Colors.white)),
     );
     return _imageCard(
@@ -1858,9 +1891,12 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
     );
   }
 
-  Widget _linkButton(IconData icon, String label, String url) {
+  Widget _linkButton(IconData icon, String label, String url) =>
+      _chipButton(icon, label, () => _launchUrl(url));
+
+  Widget _chipButton(IconData icon, String label, VoidCallback onTap) {
     return InkWell(
-      onTap: () => _launchUrl(url),
+      onTap: onTap,
       borderRadius: BorderRadius.circular(999),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
@@ -2140,8 +2176,9 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                   _tr('Location', 'Localisation'),
                   _tr('Tunisia · Open to relocation', 'Tunisie · Mobilité possible'),
                   [
-                    _linkButton(Icons.download_rounded, _tr('Download CV', 'Télécharger le CV'),
-                        isFrench ? cvFrenchUrl : cvEnglishUrl),
+                    _chipButton(Icons.visibility_outlined, _tr('View CV', 'Voir le CV'), _viewCV),
+                    _chipButton(Icons.download_rounded,
+                        _tr('Download CV', 'Télécharger le CV'), _downloadCV),
                   ],
                 ),
               ],
