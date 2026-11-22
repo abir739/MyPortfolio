@@ -1542,7 +1542,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
       _SkillGroup('Networking', Icons.wifi_rounded,
           ['REST APIs', 'WebSockets', 'Socket.IO', 'Dio', 'Retrofit', 'GraphQL']),
       _SkillGroup(_tr('Database & Storage', 'Stockage & Caching'), Icons.storage_rounded,
-          ['PostgreSQL', 'Hive', 'SQLite', 'Room', 'SharedPreferences']),
+          ['PostgreSQL', 'Hive', 'SQLite', 'Drift', 'Room', 'SharedPreferences', 'Offline-first sync (outbox)']),
       _SkillGroup('Backend & Cloud', Icons.cloud_outlined, [
         'Supabase',
         'Edge Functions (Deno)',
@@ -1709,6 +1709,31 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
             _tr(
               'Job search in two steps: a job API (JSearch) returns real open ads, then the AI ranks them, so it never invents postings. CI/CD with GitHub Actions deploys to GitHub Pages.',
               "Recherche d'offres en deux étapes : une API d'emploi (JSearch) renvoie de vraies offres, puis l'IA les classe, sans jamais inventer d'annonces. CI/CD GitHub Actions avec déploiement sur GitHub Pages.",
+            ),
+          ],
+          featured: true,
+        ),
+        _Project(
+          title: 'FieldPilot',
+          description: _tr(
+            "Offline-first Flutter app for field inspections: scan an asset's QR code, fill in a checklist, take photos and add a note, with or without internet. Everything is saved on the phone first and synced with Supabase when a connection is available.",
+            "Application Flutter offline-first pour les inspections terrain : scan du QR code d'un équipement, checklist, photos et note, avec ou sans internet. Tout est d'abord enregistré sur le téléphone puis synchronisé avec Supabase dès qu'une connexion est disponible.",
+          ),
+          image: 'assets/images/fieldpilot.png',
+          github: 'https://github.com/abir739/fieldpilot',
+          tech: const ['Flutter', 'Riverpod', 'Drift (SQLite)', 'Supabase', 'PostgreSQL', 'Row Level Security'],
+          bullets: [
+            _tr(
+              'Transactional outbox: every edit writes the row and its sync entry in one local transaction, so no change can be saved without being queued.',
+              "Outbox transactionnelle : chaque modification écrit la ligne et son entrée de synchronisation dans une seule transaction locale, donc aucun changement ne peut être perdu.",
+            ),
+            _tr(
+              'Idempotent push through a Postgres function (operation ids), optimistic versioning with a "server wins" conflict banner, retries with exponential backoff and incremental pull with per-table cursors.',
+              "Push idempotent via une fonction Postgres (identifiants d'opération), versionnement optimiste avec bannière de conflit « le serveur gagne », reprises avec backoff exponentiel et pull incrémental par curseur de table.",
+            ),
+            _tr(
+              'Tested with fake_async, in-memory Drift and fake servers; Supabase Auth with Row Level Security so each user only sees their own data.',
+              "Testé avec fake_async, Drift en mémoire et faux serveurs ; Supabase Auth avec Row Level Security pour que chaque utilisateur ne voie que ses propres données.",
             ),
           ],
           featured: true,
