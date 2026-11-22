@@ -57,6 +57,7 @@ class _Project {
   final String description;
   final String image;
   final String github;
+  final String? demo;
   final List<String> tech;
   final List<String> bullets;
   final bool featured;
@@ -65,6 +66,7 @@ class _Project {
     required this.description,
     required this.image,
     required this.github,
+    this.demo,
     required this.tech,
     this.bullets = const [],
     this.featured = false,
@@ -1517,9 +1519,9 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
   Widget _buildSkills() {
     final groups = [
       _SkillGroup(_tr('Languages', 'Langages'), Icons.code_rounded,
-          [ 'Dart', 'Kotlin', _tr('Swift (Basic)', 'Swift (Notions)')]),
+          [ 'Dart', 'Kotlin', 'TypeScript', _tr('Swift (Basic)', 'Swift (Notions)')]),
       _SkillGroup(_tr('Mobile Development', 'Développement Mobile'), Icons.phone_android_rounded,
-          ['Flutter', 'Android SDK', 'Jetpack Compose', 'Platform Channels', 'iOS']),
+          ['Flutter', 'Flutter Web', 'Android SDK', 'Jetpack Compose', 'Platform Channels', 'iOS']),
       _SkillGroup('Architecture', Icons.account_tree_outlined, [
         'Clean Architecture',
         _tr('Modular Architecture', 'Architecture Modulaire'),
@@ -1540,13 +1542,23 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
       _SkillGroup('Networking', Icons.wifi_rounded,
           ['REST APIs', 'WebSockets', 'Socket.IO', 'Dio', 'Retrofit', 'GraphQL']),
       _SkillGroup(_tr('Database & Storage', 'Stockage & Caching'), Icons.storage_rounded,
-          ['Hive', 'SQLite', 'Room', 'SharedPreferences']),
+          ['PostgreSQL', 'Hive', 'SQLite', 'Room', 'SharedPreferences']),
       _SkillGroup('Backend & Cloud', Icons.cloud_outlined, [
+        'Supabase',
+        'Edge Functions (Deno)',
+        'Row Level Security',
         'Firebase Auth',
         'Firestore',
         'Cloud Messaging',
         'App Distribution',
         'OneSignal',
+      ]),
+      _SkillGroup(_tr('AI Integration', 'Intégration IA'), Icons.auto_awesome_outlined, [
+        'Gemini API',
+        _tr('LLM integration', 'Intégration de LLM'),
+        _tr('Structured JSON output', 'Sorties JSON structurées'),
+        'Prompt engineering',
+        _tr('AI-assisted dev (Claude Code, Cursor)', 'Dév. assisté par IA (Claude Code, Cursor)'),
       ]),
       _SkillGroup(_tr('IoT & Hybrid', 'IoT & Hybride'), Icons.bluetooth_rounded, [
         'Bluetooth LE',
@@ -1558,6 +1570,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
         'Git',
         'GitLab CI/CD',
         'GitHub Actions',
+        'GitHub Pages',
         'Fastlane',
         _tr('Multi-flavor builds', 'Builds multi-flavors'),
         'Xcode',
@@ -1565,6 +1578,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
       _SkillGroup(_tr('Testing & Release', 'Tests & Publication'), Icons.verified_outlined, [
         _tr('Unit tests', 'Tests unitaires'),
         _tr('Widget tests', 'Tests de widgets'),
+        _tr('HTTP mocking (MockClient)', 'Mock HTTP (MockClient)'),
         'Code Review',
         'App Store Connect',
         'TestFlight',
@@ -1673,6 +1687,31 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
       ];
 
   List<_Project> get _projects => [
+        _Project(
+          title: 'Job Fit',
+          description: _tr(
+            'AI job-fit assistant: paste a job description and get a match score, an APPLY / SKIP verdict, matched and missing skills, CV tips and a cover letter. It also finds open jobs that fit and tracks applications.',
+            "Assistant IA d'adéquation aux offres : on colle une offre et on obtient un score de correspondance, un verdict POSTULER / PASSER, les compétences présentes et manquantes, des conseils CV et une lettre de motivation. Il trouve aussi des offres adaptées et suit les candidatures.",
+          ),
+          image: 'assets/images/job_fit.png',
+          github: 'https://github.com/abir739/job-fit',
+          tech: const ['Flutter Web', 'Riverpod', 'Supabase', 'Gemini API', 'TypeScript', 'PostgreSQL', 'GitHub Actions'],
+          bullets: [
+            _tr(
+              'The AI only extracts facts as schema-validated JSON; the score and verdict are computed by unit-tested pure Dart rules, so the same job always gets the same answer.',
+              "L'IA extrait uniquement des faits en JSON validé par un schéma ; le score et le verdict sont calculés par des règles Dart pures testées unitairement, donc une même offre obtient toujours la même réponse.",
+            ),
+            _tr(
+              'Supabase Edge Function (Deno/TypeScript) keeps the AI key and CV server-side behind Postgres Row Level Security, with model fallback and hedged requests for fast, resilient AI calls.',
+              "Edge Function Supabase (Deno/TypeScript) qui garde la clé IA et le CV côté serveur, protégés par le Row Level Security de Postgres, avec repli entre modèles et requêtes « hedged » pour des appels IA rapides et fiables.",
+            ),
+            _tr(
+              'Job search in two steps: a job API (JSearch) returns real open ads, then the AI ranks them, so it never invents postings. CI/CD with GitHub Actions deploys to GitHub Pages.',
+              "Recherche d'offres en deux étapes : une API d'emploi (JSearch) renvoie de vraies offres, puis l'IA les classe, sans jamais inventer d'annonces. CI/CD GitHub Actions avec déploiement sur GitHub Pages.",
+            ),
+          ],
+          featured: true,
+        ),
         _Project(
           title: 'BLE Proximity Tracker',
           description: _tr(
@@ -1962,6 +2001,12 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                 ),
               ),
               const Spacer(),
+              if (p.demo != null)
+                IconButton(
+                  tooltip: _tr('Live demo', 'Démo en ligne'),
+                  onPressed: () => _launchUrl(p.demo!),
+                  icon: Icon(Icons.open_in_new_rounded, color: _sub, size: 20),
+                ),
               IconButton(
                 tooltip: 'GitHub',
                 onPressed: () => _launchUrl(p.github),
@@ -2049,10 +2094,22 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                         const SizedBox(height: 16),
                         _chips(p.tech),
                         const SizedBox(height: 22),
-                        _filledButton(
-                          _tr('View on GitHub', 'Voir sur GitHub'),
-                          Icons.code_rounded,
-                          () => _launchUrl(p.github),
+                        Wrap(
+                          spacing: 10,
+                          runSpacing: 10,
+                          children: [
+                            if (p.demo != null)
+                              _filledButton(
+                                _tr('Live demo', 'Démo en ligne'),
+                                Icons.open_in_new_rounded,
+                                () => _launchUrl(p.demo!),
+                              ),
+                            _filledButton(
+                              _tr('View on GitHub', 'Voir sur GitHub'),
+                              Icons.code_rounded,
+                              () => _launchUrl(p.github),
+                            ),
+                          ],
                         ),
                       ],
                     ),
