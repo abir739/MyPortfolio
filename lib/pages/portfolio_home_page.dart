@@ -1695,6 +1695,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
           ),
           image: 'assets/images/job_fit.png',
           github: 'https://github.com/abir739/job-fit',
+          demo: 'https://abir739.github.io/job-fit/',
           tech: const ['Flutter Web', 'Riverpod', 'Supabase', 'Gemini API', 'TypeScript', 'PostgreSQL', 'GitHub Actions'],
           bullets: [
             _tr(
