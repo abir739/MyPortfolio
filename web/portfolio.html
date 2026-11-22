@@ -689,6 +689,18 @@
 
           <div class="project-card">
             <div class="project-header">
+              <div class="project-title">FieldPilot – Offline-First Field Inspections</div>
+              <a href="https://github.com/abir739/fieldpilot" class="github-link" target="_blank">GitHub →</a>
+            </div>
+            <div class="project-desc">Flutter app for field inspections: QR scan of an asset, checklist, photos and a note, fully usable offline; saved on the phone first (Drift/SQLite) and synced with Supabase when a connection is available.</div>
+            <div class="project-bullet">Transactional outbox, idempotent push through a Postgres function, optimistic versioning with a "server wins" conflict banner, retries with exponential backoff and incremental pull. Tested with fake_async, in-memory Drift and fake servers.</div>
+            <div class="chips" style="margin-top: 8px;">
+              <span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">Drift (SQLite)</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-header">
               <div class="project-title">BLE Proximity Tracker – Native GATT Communication</div>
               <a href="https://github.com/abir739/ble-proximity-tracker" class="github-link" target="_blank">GitHub →</a>
             </div>
@@ -822,7 +834,8 @@
           <div class="skill-group-title">Backend, Data &amp; AI</div>
           <div class="skill-item">Supabase · Edge Functions (Deno, TypeScript)</div>
           <div class="skill-item">PostgreSQL · Row Level Security</div>
-          <div class="skill-item">Firebase · Hive · SQLite · Room</div>
+          <div class="skill-item">Firebase · Hive · SQLite · Drift · Room</div>
+          <div class="skill-item">Offline-first sync (outbox, idempotent push)</div>
           <div class="skill-item">Gemini API · Structured JSON output</div>
           <div class="skill-item">Prompt engineering · LLM integration</div>
         </div>
