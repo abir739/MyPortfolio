@@ -58,6 +58,9 @@ class _Project {
   final String image;
   final String github;
   final String? demo;
+  // A recorded demo (GIF asset) for apps that can't run in a browser,
+  // e.g. native Bluetooth. Shown in a dialog as "Watch demo".
+  final String? demoGif;
   final List<String> tech;
   final List<String> bullets;
   final bool featured;
@@ -67,6 +70,7 @@ class _Project {
     required this.image,
     required this.github,
     this.demo,
+    this.demoGif,
     required this.tech,
     this.bullets = const [],
     this.featured = false,
@@ -958,7 +962,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
             runSpacing: 18,
             alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
             children: [
-              _stat('3+', _tr('Years of experience', "Années d'expérience")),
+              _stat('3.5+', _tr('Years of experience', "Années d'expérience")),
               _stat('3', _tr('Production apps', 'Apps en production')),
               _stat('11', _tr('Flutter packages', 'Packages Flutter')),
               _stat('~67%', _tr('Less duplicated code', 'Code dupliqué en moins')),
@@ -1143,8 +1147,8 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
               children: [
                 Text(
                   _tr(
-                    'Mobile Software Engineer with 3+ years of experience building and shipping production Flutter applications for Android and iOS. I architected an 11-package white-label platform powering 3 travel brands from a single codebase, eliminating ~67% of duplicated implementation and reducing new-brand setup to ~1–2 days.',
-                    "Développeuse mobile avec plus de 3 ans d'expérience dans la publication d'applications Flutter en production sur Android et iOS. Architecte d'une plateforme en marque blanche de 11 packages alimentant 3 marques de voyage depuis une base de code unique, éliminant ~67 % de code dupliqué et réduisant le lancement d'une marque à 1–2 jours.",
+                    'Mobile Software Engineer with 3.5+ years of experience building and shipping production Flutter applications for Android and iOS. I architected an 11-package white-label platform powering 3 travel brands from a single codebase, eliminating ~67% of duplicated implementation and reducing new-brand setup to ~1–2 days.',
+                    "Développeuse mobile avec plus de 3,5 ans d'expérience dans la publication d'applications Flutter en production sur Android et iOS. Architecte d'une plateforme en marque blanche de 11 packages alimentant 3 marques de voyage depuis une base de code unique, éliminant ~67 % de code dupliqué et réduisant le lancement d'une marque à 1–2 jours.",
                   ),
                   style: _ts(16, color: _sub, height: 1.75),
                 ),
@@ -1714,6 +1718,30 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
           featured: true,
         ),
         _Project(
+          title: 'BLE Proximity Tracker',
+          description: _tr(
+            'Flutter + native Kotlin Bluetooth app via Platform Channels: live BLE scan with a proximity radar, a "hot / cold" finder with distance-paced vibration, device-type detection from raw advertisements, and a Classic Bluetooth search that finds headphones and TVs by their real names.',
+            "Application Bluetooth Flutter + Kotlin natif via Platform Channels : scan BLE en direct avec radar de proximité, mode « chaud / froid » avec vibrations rythmées par la distance, détection du type d'appareil à partir des annonces brutes, et recherche Bluetooth Classic qui trouve casques et TV par leur vrai nom.",
+          ),
+          image: 'assets/images/ble_tracker.png',
+          github: 'https://github.com/abir739/ble-proximity-tracker',
+          demoGif: 'assets/images/ble_demo.gif',
+          tech: const ['Flutter', 'Kotlin', 'Platform Channels', 'BLE/GATT', 'Bluetooth Classic', 'Riverpod', 'Clean Architecture'],
+          bullets: [
+            _tr(
+              'Implemented real GATT connections for service discovery and device alerting, enforcing Clean Architecture across the platform boundary (Dart never touches Android BLE APIs directly).',
+              "Connexions GATT réelles pour la découverte de services et l'alerte des appareils, avec une Clean Architecture appliquée de part et d'autre du Platform Channel (le côté Dart n'accède jamais directement aux API BLE Android).",
+            ),
+            _tr(
+              'Diagnosed from logcat a Samsung-specific issue where long BLE scans silently stopped after 5 minutes, and fixed it by restarting the scan before the limit.',
+              "Diagnostic via logcat d'un problème propre à Samsung où les scans BLE longs s'arrêtaient silencieusement après 5 minutes, corrigé en relançant le scan avant la limite.",
+            ),
+            _tr('117 unit tests; 83% line coverage on the domain layer.',
+                '117 tests unitaires ; 83 % de couverture de lignes sur la couche domaine.'),
+          ],
+          featured: true,
+        ),
+        _Project(
           title: 'FieldPilot',
           description: _tr(
             "Offline-first Flutter app for field inspections: scan an asset's QR code, fill in a checklist, take photos and add a note, with or without internet. Everything is saved on the phone first and synced with Supabase when a connection is available.",
@@ -1735,25 +1763,6 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
               'Tested with fake_async, in-memory Drift and fake servers; Supabase Auth with Row Level Security so each user only sees their own data.',
               "Testé avec fake_async, Drift en mémoire et faux serveurs ; Supabase Auth avec Row Level Security pour que chaque utilisateur ne voie que ses propres données.",
             ),
-          ],
-          featured: true,
-        ),
-        _Project(
-          title: 'BLE Proximity Tracker',
-          description: _tr(
-            'Flutter + native Kotlin BLE proximity tracker via Platform Channels, with real-time RSSI-based distance estimation, sustained out-of-range detection (injectable-clock tested) and manufacturer-ID device resolution.',
-            "Tracker de proximité BLE (Flutter + Kotlin natif) via Platform Channels, avec estimation de distance en temps réel basée sur le RSSI, détection de sortie de portée soutenue (testée avec horloge injectable) et résolution des appareils par ID fabricant.",
-          ),
-          image: 'assets/images/ble_tracker.png',
-          github: 'https://github.com/abir739/ble-proximity-tracker',
-          tech: const ['Flutter', 'Kotlin', 'Platform Channels', 'BLE/GATT', 'Riverpod', 'Clean Architecture'],
-          bullets: [
-            _tr(
-              'Implemented real GATT connections for service discovery and device alerting, enforcing Clean Architecture across the platform boundary (Dart never touches Android BLE APIs directly).',
-              "Connexions GATT réelles pour la découverte de services et l'alerte des appareils, avec une Clean Architecture appliquée de part et d'autre du Platform Channel (le côté Dart n'accède jamais directement aux API BLE Android).",
-            ),
-            _tr('87% unit test coverage on the domain layer.',
-                '87 % de couverture de tests unitaires sur la couche domaine.'),
           ],
           featured: true,
         ),
@@ -2033,6 +2042,12 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                   onPressed: () => _launchUrl(p.demo!),
                   icon: Icon(Icons.open_in_new_rounded, color: _sub, size: 20),
                 ),
+              if (p.demoGif != null)
+                IconButton(
+                  tooltip: _tr('Watch demo', 'Voir la démo'),
+                  onPressed: () => _showDemo(p),
+                  icon: Icon(Icons.play_circle_outline_rounded, color: _sub, size: 20),
+                ),
               IconButton(
                 tooltip: 'GitHub',
                 onPressed: () => _launchUrl(p.github),
@@ -2041,6 +2056,51 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  // Plays the recorded demo GIF in a phone-shaped dialog.
+  void _showDemo(_Project p) {
+    showDialog(
+      context: context,
+      barrierColor: Colors.black.withOpacity(0.7),
+      builder: (ctx) => Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: const EdgeInsets.all(20),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 360),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: Material(
+                  color: Colors.black.withOpacity(0.45),
+                  shape: const CircleBorder(),
+                  child: IconButton(
+                    tooltip: _tr('Close', 'Fermer'),
+                    icon: const Icon(Icons.close_rounded, color: Colors.white),
+                    onPressed: () => Navigator.pop(ctx),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Flexible(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: Image.asset(p.demoGif!, fit: BoxFit.contain),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                _tr('Recorded on a real Android phone',
+                    'Enregistré sur un vrai téléphone Android'),
+                style: _ts(12.5, color: Colors.white70),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -2129,6 +2189,12 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                                 _tr('Live demo', 'Démo en ligne'),
                                 Icons.open_in_new_rounded,
                                 () => _launchUrl(p.demo!),
+                              ),
+                            if (p.demoGif != null)
+                              _filledButton(
+                                _tr('Watch demo', 'Voir la démo'),
+                                Icons.play_circle_outline_rounded,
+                                () => _showDemo(p),
                               ),
                             _filledButton(
                               _tr('View on GitHub', 'Voir sur GitHub'),
