@@ -1655,7 +1655,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
             'Holiday booking app deployed from the same monorepo with its own brand flavor, theme, default language and feature flags.',
             'Application de réservation de vacances déployée depuis le même monorepo, avec son propre flavor, thème, langue par défaut et feature flags.',
           ),
-          image: 'assets/images/sunshine.png',
+          image: 'assets/images/sunshine_vacances.png',
           tech: const ['Flutter', 'Riverpod', 'Firebase', 'Clean Architecture', 'i18n'],
           playStore:
               'https://play.google.com/store/apps/details?id=com.zenifytrip.sunshinevacances.app',
