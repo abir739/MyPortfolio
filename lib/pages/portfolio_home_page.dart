@@ -1738,6 +1738,32 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
           featured: true,
         ),
         _Project(
+          title: 'ImageFlow',
+          description: _tr(
+            'Flutter app that looks at a photo and opens the right tool: a privacy editor that blurs, pixelates or greys out faces and removes location data, or a document scanner that finds the page, flattens it and saves several pages as one PDF with searchable text. Everything runs on the phone.',
+            "Application Flutter qui analyse une photo et ouvre le bon outil : un éditeur de confidentialité qui floute, pixellise ou passe en N&B les visages et supprime la localisation, ou un scanner de documents qui trouve la page, la redresse et enregistre plusieurs pages dans un seul PDF avec texte consultable. Tout reste sur le téléphone.",
+          ),
+          image: 'assets/images/imageflow.png',
+          github: 'https://github.com/abir739/imageflow_flutter',
+          demoGif: 'assets/images/imageflow_demo.gif',
+          tech: const ['Flutter', 'OpenCV', 'ML Kit', 'OCR', 'GetX', 'Hive', 'Isolates', 'Clean Architecture'],
+          bullets: [
+            _tr(
+              'Own OpenCV page detection (edges, then paper contrast, then text area), scoring each outline by edge contrast so wood grain or a table edge is not taken for the page; perspective correction, draggable corners with a magnifier, 4 looks and multi-page PDF.',
+              "Détection de page OpenCV maison (contours, puis contraste papier, puis zone de texte), chaque contour étant noté selon son contraste pour ne pas confondre le grain du bois ou le bord d'une table avec la page ; correction de perspective, coins déplaçables avec loupe, 4 rendus et PDF multipage.",
+            ),
+            _tr(
+              'Faces are masked in their real shape from ML Kit contours with blur, pixelate or B&W; tap a face to include or exclude it, undo/redo, and EXIF/GPS data is removed. One ML pass decides photo or document by comparing text area with face area.',
+              "Les visages sont masqués selon leur forme réelle (contours ML Kit) avec flou, pixellisation ou N&B ; un appui inclut ou exclut un visage, annuler/rétablir, et les données EXIF/GPS sont supprimées. Une seule analyse ML choisit photo ou document en comparant la surface du texte à celle des visages.",
+            ),
+            _tr(
+              'Every OpenCV job runs in a background isolate, so the UI stays smooth and a photo is analysed in under 2 s on a mid-range Android phone; 73 automated tests cover the domain rules, the image processing and the screens.',
+              "Chaque traitement OpenCV s'exécute dans un isolate en arrière-plan : l'interface reste fluide et une photo est analysée en moins de 2 s sur un téléphone Android milieu de gamme ; 73 tests automatisés couvrent les règles métier, le traitement d'image et les écrans.",
+            ),
+          ],
+          featured: true,
+        ),
+        _Project(
           title: 'FieldPilot',
           description: _tr(
             "Offline-first Flutter app for field inspections: scan an asset's QR code, fill in a checklist, take photos and add a note, with or without internet. Everything is saved on the phone first and synced with Supabase when a connection is available.",
@@ -1775,23 +1801,6 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
             _tr(
               'Scalable Clean Architecture / MVVM codebase with Hilt, Retrofit, Coroutines and StateFlow for reactive UI, with isolated, independently testable feature modules.',
               "Codebase Clean Architecture / MVVM avec Hilt, Retrofit, Coroutines et StateFlow pour une UI réactive, et des modules de fonctionnalités isolés et testables indépendamment.",
-            ),
-          ],
-          featured: true,
-        ),
-        _Project(
-          title: 'ImageFlow',
-          description: _tr(
-            'Smart image processing and OCR app using Google ML Kit for face detection with B&W filtering, and document scanning with OCR and PDF export.',
-            "Application de traitement d'images et OCR utilisant Google ML Kit pour la détection de visages avec filtre N&B, et le scan de documents avec OCR et export PDF.",
-          ),
-          image: 'assets/images/imageflow.png',
-          github: 'https://github.com/abir739/imageflow_flutter',
-          tech: const ['Flutter', 'ML Kit', 'GetX', 'OCR', 'Clean Architecture'],
-          bullets: [
-            _tr(
-              'Searchable history with thumbnails and metadata; automated content detection and contrast enhancement for more accurate text extraction.',
-              "Historique consultable avec miniatures et métadonnées ; détection automatique de contenu et amélioration du contraste pour une extraction de texte plus précise.",
             ),
           ],
           featured: true,
