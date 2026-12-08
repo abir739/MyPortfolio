@@ -2091,10 +2091,41 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                 ),
               ),
               const SizedBox(height: 8),
+              // The phone-shaped space is kept while the GIF downloads, with a
+              // spinner, so the dialog never looks empty.
               Flexible(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: Image.asset(p.demoGif!, fit: BoxFit.contain),
+                child: AspectRatio(
+                  aspectRatio: 320 / 624,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(24),
+                    child: ColoredBox(
+                      color: const Color(0xFF0B0B14),
+                      child: Image.asset(
+                        p.demoGif!,
+                        fit: BoxFit.contain,
+                        frameBuilder: (_, child, frame, wasSyncLoaded) =>
+                            wasSyncLoaded || frame != null
+                                ? child
+                                : const Center(
+                                    child: CircularProgressIndicator(
+                                      color: Colors.white70,
+                                      strokeWidth: 2.5,
+                                    ),
+                                  ),
+                        errorBuilder: (_, __, ___) => Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Text(
+                              _tr('The demo could not be loaded. Please try again.',
+                                  "La démo n'a pas pu être chargée. Veuillez réessayer."),
+                              textAlign: TextAlign.center,
+                              style: _ts(13, color: Colors.white70),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(height: 10),
