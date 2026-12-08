@@ -102,8 +102,8 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
   static const String linkedinUrl =
       'https://www.linkedin.com/in/abir-cherif-931770202/';
   // CV files live in assets/pdf/ (served by Flutter web under assets/assets/pdf/).
-  static const String cvEnglishFile = 'Abir_Cherif_Mobile_Engineer_CV.pdf';
-  static const String cvFrenchFile = 'Abir_Cherif_Développeuse_Mobile_CV.pdf';
+  static const String cvEnglishFile = 'Abir_Cherif_Mobile_Engineer_EN.pdf';
+  static const String cvFrenchFile = 'Abir_Cherif_Developpeuse_Mobile_FR.pdf';
   static const String _siteUrl = 'https://abir739.github.io/MyPortfolio/';
   static const String portfolioUrl =
       'https://abir739.github.io/MyPortfolio/portfolio.html';
@@ -902,8 +902,8 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
         FadeInUp(
           duration: const Duration(milliseconds: 800),
           child: Text(
-            _tr('Mobile Software Engineer · Flutter & Native Android',
-                'Développeuse Mobile · Flutter & Android Natif'),
+            _tr('Mobile Software Engineer · Flutter (iOS & Android) · Kotlin',
+                'Développeuse Mobile · Flutter (iOS & Android) · Kotlin'),
             textAlign: isMobile ? TextAlign.center : TextAlign.start,
             style: _ts(isMobile ? 18 : 21, weight: FontWeight.w700),
           ),
@@ -915,8 +915,8 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
             constraints: const BoxConstraints(maxWidth: 560),
             child: Text(
               _tr(
-                'I build production mobile apps for iOS and Android: from architecture and Figma prototypes to App Store and Google Play releases.',
-                "Je conçois et livre des applications mobiles en production pour iOS et Android : de l'architecture et des prototypes Figma jusqu'à la publication sur l'App Store et Google Play.",
+                'I ship live travel-booking apps on the App Store and Google Play, and own delivery end to end: design system, booking and payment flows, testing and CI/CD releases.',
+                "Je publie des applications de réservation de voyage sur l'App Store et Google Play, et je gère la livraison de bout en bout : design system, parcours de réservation et de paiement, tests et publications CI/CD.",
               ),
               textAlign: isMobile ? TextAlign.center : TextAlign.start,
               style: _ts(16, color: _sub, height: 1.65),
@@ -965,7 +965,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
               _stat('3.5+', _tr('Years of experience', "Années d'expérience")),
               _stat('3', _tr('Production apps', 'Apps en production')),
               _stat('11', _tr('Flutter packages', 'Packages Flutter')),
-              _stat('~67%', _tr('Less duplicated code', 'Code dupliqué en moins')),
+              _stat('<1%', _tr('Brand-specific code', 'Code propre à chaque marque')),
             ],
           ),
         ),
@@ -1115,22 +1115,22 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
       (
         Icons.account_tree_outlined,
         _tr('Architecture', 'Architecture'),
-        _tr('11-package white-label monorepo: Clean Architecture, modular packages, DI and feature flags.',
-            'Monorepo white-label de 11 packages : Clean Architecture, packages modulaires, DI et feature flags.'),
+        _tr('11-package white-label monorepo (Clean Architecture, Riverpod): 3 brands, one codebase, under 1% brand-specific code.',
+            'Monorepo white-label de 11 packages (Clean Architecture, Riverpod) : 3 marques, une seule base de code, moins de 1 % de code propre à chaque marque.'),
         const Color(0xFF0284C7),
       ),
       (
         Icons.palette_outlined,
         _tr('Design Systems & Figma', 'Design System & Figma'),
-        _tr('Tokens and variant-based components kept in sync between Figma and Flutter, WCAG AA contrast.',
-            'Tokens et composants à variantes synchronisés entre Figma et Flutter, contraste WCAG AA.'),
+        _tr('In-house design system of 53 components, from Figma to production: a full rebrand is a theme swap with no screen changes.',
+            "Design system interne de 53 composants, de Figma à la production : un rebranding complet se fait par simple changement de thème."),
         const Color(0xFFEC4899),
       ),
       (
         Icons.rocket_launch_outlined,
         _tr('CI/CD & Releases', 'CI/CD & Publication'),
-        _tr('GitLab CI/CD, multi-flavor builds, TestFlight and Google Play tracks through to store approval.',
-            "GitLab CI/CD, builds multi-flavors, TestFlight et pistes Google Play jusqu'à la validation des stores."),
+        _tr('GitLab CI/CD with Fastlane and Firebase App Distribution, multi-flavor builds, App Store and Google Play releases.',
+            'GitLab CI/CD avec Fastlane et Firebase App Distribution, builds multi-flavors, publications App Store et Google Play.'),
         const Color(0xFF10B981),
       ),
     ];
@@ -1147,16 +1147,16 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
               children: [
                 Text(
                   _tr(
-                    'Mobile Software Engineer with 3.5+ years of experience building and shipping production Flutter applications for Android and iOS. I architected an 11-package white-label platform powering 3 travel brands from a single codebase, eliminating ~67% of duplicated implementation and reducing new-brand setup to ~1–2 days.',
-                    "Développeuse mobile avec plus de 3,5 ans d'expérience dans la publication d'applications Flutter en production sur Android et iOS. Architecte d'une plateforme en marque blanche de 11 packages alimentant 3 marques de voyage depuis une base de code unique, éliminant ~67 % de code dupliqué et réduisant le lancement d'une marque à 1–2 jours.",
+                    'Mobile Software Engineer with 3.5+ years of Flutter experience, shipping live travel-booking apps on the App Store and Google Play. Lead developer on an 11-package white-label platform that runs 3 travel brands from one codebase with under 1% brand-specific Dart code, reducing new-brand setup to ~1–2 days.',
+                    "Développeuse mobile avec plus de 3,5 ans d'expérience Flutter et des applications de voyage publiées sur l'App Store et Google Play. Responsable du développement d'une plateforme en marque blanche de 11 packages : 3 marques, une seule base de code, moins de 1 % de code Dart propre à chaque marque et un lancement en 1 à 2 jours.",
                   ),
                   style: _ts(16, color: _sub, height: 1.75),
                 ),
                 const SizedBox(height: 14),
                 Text(
                   _tr(
-                    'I work across the full mobile cycle, from Figma prototyping and UI implementation to testing and App Store and Google Play releases, and I am hands-on with BLE/GATT and Kotlin Platform Channels.',
-                    "Je maîtrise le cycle mobile complet, du prototypage Figma et de l'implémentation UI aux tests, jusqu'à la publication sur l'App Store et Google Play, et je suis à l'aise avec le BLE/GATT et les Platform Channels Kotlin.",
+                    'I own delivery end to end: design system, booking and payment flows, testing, and CI/CD releases. I also build native Android with Kotlin and Jetpack Compose, and I am hands-on with BLE/GATT and Platform Channels.',
+                    "Je gère la livraison de bout en bout : design system, parcours de réservation et de paiement, tests et publications CI/CD. Je développe aussi en Android natif (Kotlin, Jetpack Compose) et je suis à l'aise avec le BLE/GATT et les Platform Channels.",
                   ),
                   style: _ts(16, color: _sub, height: 1.75),
                 ),
@@ -1166,7 +1166,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                   runSpacing: 10,
                   children: [
                     _infoPill(Icons.location_on_outlined,
-                        _tr('Tunisia · Open to relocation', 'Tunisie · Mobilité possible')),
+                        _tr('Tunisia · Open to relocation & remote', 'Tunisie · Relocalisation et télétravail')),
                     _infoPill(Icons.translate_rounded,
                         _tr('Arabic · French · English', 'Arabe · Français · Anglais')),
                   ],
@@ -1238,36 +1238,36 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
           current: true,
           bullets: [
             _tr(
-              'Architected an 11-package Flutter monorepo for 3 white-label travel brands and 4 backend environments, eliminating ~67% of duplicated implementation via Clean Architecture, SOLID principles, and per-brand feature flags.',
-              "Conçu l'architecture d'un monorepo Flutter de 11 packages pour 3 marques de voyage et 4 environnements backend, éliminant ~67 % de code dupliqué grâce à la Clean Architecture, SOLID et aux feature flags.",
+              'Lead mobile developer on an 11-package Flutter monorepo (Clean Architecture, Riverpod) powering 3 white-label travel brands from one codebase, with under 1% brand-specific Dart code.',
+              'Responsable du développement mobile sur un monorepo Flutter de 11 packages (Clean Architecture, Riverpod) : 3 marques de voyage, une seule base de code, moins de 1 % de code Dart propre à chaque marque.',
             ),
             _tr(
-              'Built end-to-end booking workflows for hotels, transfers and activities from backend API documentation, collaborating with backend engineers on API contracts, error handling and business rules.',
-              "Développé des parcours de réservation complets (hôtels, transferts et activités) à partir de la documentation API, en collaboration avec les équipes backend sur les contrats d'API, la gestion des erreurs et les règles métier.",
+              'Cut new brand launches to ~1–2 days by building the multi-brand build system: Android flavors, iOS schemes, per-brand Firebase config, and a script that automates adding a brand.',
+              "Réduit le lancement d'une nouvelle marque à 1 à 2 jours en concevant le système de build multi-marques : Android flavors, iOS schemes, configuration Firebase par marque et script d'ajout automatique de marque.",
             ),
             _tr(
-              'Engineered a reusable payment package shared across multiple booking products, integrating in-app payment gateway pages with real-time transaction confirmation through Socket.IO and Firebase push notification events.',
-              'Conçu un package de paiement mutualisé entre plusieurs produits de réservation, intégrant des passerelles de paiement et la confirmation des transactions en temps réel via Socket.IO et les notifications push Firebase.',
+              'Owned the full release cycle for 3 production apps on iOS and Android: signing, App Store and Google Play submissions, GitLab CI/CD with Fastlane and Firebase App Distribution, and Git-tag versioning across 11 packages.',
+              'Assuré le cycle complet de publication de 3 applications en production sur iOS et Android : signature, soumissions aux stores, CI/CD GitLab avec Fastlane et Firebase App Distribution, versioning par tags Git.',
             ),
             _tr(
-              "Designed and maintain the app's design system in both Figma and Flutter: tokens and variant-based components (states, sizes, roles) kept in sync with the code, accessibility rules (WCAG AA contrast) and handoff documentation for developers.",
-              "Conçu et maintiens le design system de l'application dans Figma et Flutter : tokens et composants à variantes (états, tailles, rôles) synchronisés avec le code, règles d'accessibilité (contraste WCAG AA) et documentation de handoff pour les développeurs.",
+              'Delivered end-to-end booking for hotels, transfers and activities, plus loyalty and in-app chat, working closely with backend engineers on API contracts, error handling and business rules.',
+              "Développé les parcours de réservation (hôtels, transferts, activités), la fidélité et le chat intégré, en lien étroit avec le backend sur les contrats d'API, les erreurs et les règles métier.",
+            ),
+            _tr(
+              'Designed and built the payment package used by every booking product, with in-app checkout and real-time payment confirmation via Socket.IO and push notifications.',
+              "Conçu et développé le package de paiement utilisé par tous les produits de réservation, avec paiement intégré à l'application et confirmation en temps réel via Socket.IO et notifications push.",
+            ),
+            _tr(
+              'Led the in-house design system (53 components) from Figma to production, turning a full brand redesign into a simple theme swap with no screen changes.',
+              'Piloté le design system interne (53 composants), de Figma à la production, permettant un rebranding complet par simple changement de thème, sans modifier les écrans.',
             ),
             _tr(
               'Prototyped complete user journeys in Figma (for example, a 10-screen transfer booking flow) to agree on UX with the product and backend teams before development.',
               "Prototypé des parcours utilisateurs complets dans Figma (par exemple un parcours de réservation de transfert de 10 écrans) afin de valider l'UX avec les équipes produit et backend avant le développement.",
             ),
             _tr(
-              'Built the multi-brand build system (Android flavors, iOS schemes, per-brand Firebase config) and automated new-brand onboarding, reducing a brand launch to ~1–2 days of engineering.',
-              "Mis en place le système de build multi-marques (Android flavors, iOS schemes, Firebase par marque) et automatisé l'intégration de nouvelles marques, réduisant le lancement d'une marque à 1–2 jours d'ingénierie.",
-            ),
-            _tr(
-              'Developed a centralized EN/FR localization system merging translations across packages, with per-brand default language settings; implemented unit and widget tests for booking workflows and API integrations.',
-              "Conçu un système centralisé d'internationalisation EN/FR avec langue par défaut par marque, et mis en place des tests unitaires et de widgets pour les parcours de réservation et les intégrations API.",
-            ),
-            _tr(
-              'Owned the full release lifecycle for 3 production apps on iOS and Android (signing, TestFlight, Google Play tracks, store submissions, rejection fixes), and coordinated multi-repository releases with Git tags, maintenance branches and cherry-picked patches.',
-              'Piloté le cycle complet de publication de 3 applications en production sur iOS et Android (signatures, TestFlight, pistes Google Play, soumissions, corrections de rejets) et coordonné les livraisons multi-dépôts avec tags Git, branches de maintenance et cherry-picks.',
+              'Implemented EN/FR localization across all packages with a per-brand default language, and contributed to a suite of ~1,800 unit and widget tests.',
+              "Implémenté la localisation EN/FR dans tous les packages avec une langue par défaut par marque, et contribué à une suite d'environ 1 800 tests unitaires et de widgets.",
             ),
           ],
           tech: const [
@@ -1280,6 +1280,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
             'Firebase',
             'GitLab CI/CD',
             'Fastlane',
+            'Firebase App Distribution',
             'Dio',
             'Hive',
             'GoRouter',
@@ -1323,18 +1324,19 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
           tech: const ['PHP', 'Laravel', 'MySQL', 'Bootstrap'],
         ),
         _Exp(
-          title: _tr('Flutter Developer Intern', 'Développeuse Mobile Flutter Stagiaire'),
+          title: _tr('Flutter Developer (Academic Project)',
+              'Développeuse Mobile Flutter (Projet académique)'),
           company: _tr('ENSI · Municipal Services App', 'ENSI · Services municipaux'),
           location: _tr('Tunisia', 'Tunisie'),
           period: _tr('Oct 2021 – Mar 2022', 'Oct. 2021 – Mars 2022'),
           bullets: [
             _tr(
-              'Created and customized Flutter apps (web and mobile) digitalizing municipal services (ticketing, appointments, real-time chat) using Provider and Hive for state management and local storage.',
-              "Création et personnalisation d'applications Flutter (web et mobile) pour la digitalisation des services municipaux (billetterie, rendez-vous, chat en temps réel), en utilisant Provider et Hive pour la gestion d'état et le stockage local.",
+              'Delivered Flutter web and mobile apps digitalizing municipal services (ticketing, appointments, real-time chat) using Provider and Hive for state management and local storage.',
+              "Livré des applications Flutter web et mobile pour la digitalisation des services municipaux (billetterie, rendez-vous, chat en temps réel), avec Provider et Hive pour la gestion d'état et le stockage local.",
             ),
             _tr(
               'Integrated Firebase (Authentication, FCM, Firestore) and Google Maps to build a role-based system, enabling real-time data sync, incident reporting and media uploads.',
-              'Intégration de Firebase (Auth, FCM, Firestore) et Google Maps afin de concevoir un système basé sur les rôles, permettant la synchronisation des données en temps réel et le partage de médias.',
+              'Intégré Firebase (Authentication, FCM, Firestore) et Google Maps pour concevoir un système basé sur les rôles, permettant la synchronisation en temps réel, le signalement d’incidents et le partage de médias.',
             ),
           ],
           tech: const ['Flutter', 'Provider', 'Hive', 'Firebase', 'Google Maps'],
@@ -1352,7 +1354,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
         final rows = <Widget>[
           _groupPill(_tr('Work', 'Emploi'), wide),
           ..._work.asMap().entries.map((e) => _timelineRow(e.value, e.key, wide)),
-          _groupPill(_tr('Internships', 'Stages'), wide),
+          _groupPill(_tr('Internships & academic', 'Stages & projet académique'), wide),
           ..._internships
               .asMap()
               .entries
@@ -1525,13 +1527,15 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
       _SkillGroup(_tr('Languages', 'Langages'), Icons.code_rounded,
           [ 'Dart', 'Kotlin', 'TypeScript', _tr('Swift (Basic)', 'Swift (Notions)')]),
       _SkillGroup(_tr('Mobile Development', 'Développement Mobile'), Icons.phone_android_rounded,
-          ['Flutter', 'Flutter Web', 'Android SDK', 'Jetpack Compose', 'Platform Channels', 'iOS']),
+          ['Flutter', 'Flutter Web', 'Android SDK', 'Jetpack Compose', 'Platform Channels', 'iOS', 'Google Maps', _tr('Localization (EN/FR)', 'Localisation (EN/FR)')]),
       _SkillGroup('Architecture', Icons.account_tree_outlined, [
         'Clean Architecture',
         _tr('Modular Architecture', 'Architecture Modulaire'),
         'MVVM',
         'SOLID',
         _tr('Dependency Injection', 'Injection de dépendances'),
+        'Hilt',
+        'GoRouter',
         'White-label',
       ]),
       _SkillGroup('Design & UI', Icons.palette_outlined, [
@@ -1554,11 +1558,12 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
         'Firebase Auth',
         'Firestore',
         'Cloud Messaging',
-        'App Distribution',
+        'Firebase App Distribution',
         'OneSignal',
       ]),
       _SkillGroup(_tr('AI Integration', 'Intégration IA'), Icons.auto_awesome_outlined, [
         'Gemini API',
+        'ML Kit',
         _tr('LLM integration', 'Intégration de LLM'),
         _tr('Structured JSON output', 'Sorties JSON structurées'),
         'Prompt engineering',
@@ -1652,9 +1657,21 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
           ),
           image: 'assets/images/sunshine.png',
           tech: const ['Flutter', 'Riverpod', 'Firebase', 'Clean Architecture', 'i18n'],
-          playStore: 'https://play.google.com/store/apps/developer?id=SunshineVacances.fr',
+          playStore:
+              'https://play.google.com/store/apps/details?id=com.zenifytrip.sunshinevacances.app',
           appStore: 'https://apps.apple.com/fr/app/sunshine-vacances/id6761716491',
           website: 'https://www.sunshinevacances.fr/',
+        ),
+        _App(
+          title: 'Sunshine Holiday Group',
+          description: _tr(
+            'Third brand shipped from the white-label monorepo: holiday booking with its own flavor, theme and Firebase config, sharing the booking, payment and design-system packages.',
+            'Troisième marque livrée depuis le monorepo white-label : réservation de vacances avec son propre flavor, thème et configuration Firebase, en partageant les packages de réservation, de paiement et le design system.',
+          ),
+          image: 'assets/images/sunshine.png',
+          tech: const ['Flutter', 'Riverpod', 'Firebase', 'White-label', 'Multi-flavor'],
+          playStore:
+              'https://play.google.com/store/apps/details?id=com.zenify_client_app&hl=fr',
         ),
         _App(
           title: 'ZenifyTrip',
@@ -2323,7 +2340,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                 _contactTile(
                   Icons.location_on_outlined,
                   _tr('Location', 'Localisation'),
-                  _tr('Tunisia · Open to relocation', 'Tunisie · Mobilité possible'),
+                  _tr('Tunisia · Open to relocation & remote', 'Tunisie · Relocalisation et télétravail'),
                   [
                     _chipButton(Icons.visibility_outlined, _tr('View CV', 'Voir le CV'), _viewCV),
                     _chipButton(Icons.download_rounded,
