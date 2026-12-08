@@ -1684,17 +1684,6 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
           website: 'https://zenifytrip.com/',
         ),
         _App(
-          title: 'Tunisie Booking',
-          description: _tr(
-            'Travel agency brand (hotels in Tunisia, organised trips, flights, Omra) running on the white-label platform, with its own flavor, theme and feature set.',
-            "Marque d'agence de voyage (hôtels en Tunisie, voyages organisés, vols, Omra) basée sur la plateforme white-label, avec son propre flavor, thème et fonctionnalités.",
-          ),
-          image: 'assets/images/tunisie_booking.png',
-          tech: const ['Flutter', 'White-label', 'Feature flags', 'Multi-flavor'],
-          website: 'https://tn.tunisiebooking.com/',
-          whiteLabel: true,
-        ),
-        _App(
           title: 'CityGo',
           description: _tr(
             'Transfer and car rental partner integrated as a feature inside the Tunisie Promo app: transfer booking is live, and car rental is in progress.',
