@@ -1674,16 +1674,6 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
               'https://play.google.com/store/apps/details?id=com.zenify_client_app&hl=fr',
         ),
         _App(
-          title: 'ZenifyTrip',
-          description: _tr(
-            'Travel platform with activity discovery, in-app payments and real-time updates.',
-            "Plateforme de voyage avec découverte d'activités, paiements intégrés et mises à jour en temps réel.",
-          ),
-          image: 'assets/images/zenify_trip.png',
-          tech: const ['Flutter', 'GetX', 'WebSocket', 'Dio'],
-          website: 'https://zenifytrip.com/',
-        ),
-        _App(
           title: 'CityGo',
           description: _tr(
             'Transfer and car rental partner integrated as a feature inside the Tunisie Promo app: transfer booking is live, and car rental is in progress.',
