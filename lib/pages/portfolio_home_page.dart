@@ -1551,7 +1551,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
       _SkillGroup(_tr('State & Navigation', "Gestion d'état & Navigation"), Icons.hub_outlined,
           ['Riverpod', 'Bloc', 'Provider', 'GetX', 'StateFlow', 'GoRouter']),
       _SkillGroup('Networking', Icons.wifi_rounded,
-          ['REST APIs', 'WebSockets', 'Socket.IO', 'Dio', 'Retrofit', 'Coroutines', 'Freezed', 'json_serializable', 'GraphQL']),
+          ['REST APIs', 'WebSockets', 'Socket.IO', 'Dio', 'Retrofit', 'Coroutines', 'GraphQL']),
       _SkillGroup(_tr('Database & Storage', 'Stockage & Caching'), Icons.storage_rounded,
           ['PostgreSQL', 'Hive', 'SQLite', 'Drift', 'Room', 'Secure Storage', 'SharedPreferences', 'Offline-first sync (outbox)']),
       _SkillGroup('Backend & Cloud', Icons.cloud_outlined, [
@@ -1568,7 +1568,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
       _SkillGroup(_tr('AI Integration', 'Intégration IA'), Icons.auto_awesome_outlined, [
         'Gemini API',
         'ML Kit',
-        _tr('LLM pipelines', 'Pipelines LLM'),
+        _tr('LLM pipelines (structured output, streaming, function calling, evals)', 'Pipelines LLM (sortie structurée, streaming, function calling, evals)'),
         _tr('Structured JSON output', 'Sorties JSON structurées'),
         'Prompt engineering',
         _tr('AI agents (Claude Code skills, evals)', 'Agents IA (skills Claude Code, evals)'),
@@ -1592,6 +1592,9 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
       _SkillGroup(_tr('Testing & Release', 'Tests & Publication'), Icons.verified_outlined, [
         _tr('Unit tests', 'Tests unitaires'),
         _tr('Widget tests', 'Tests de widgets'),
+        _tr('Integration (E2E) tests', "Tests d'intégration (E2E)"),
+        _tr('Golden tests', 'Tests golden'),
+        'Sentry',
         _tr('HTTP mocking (MockClient)', 'Mock HTTP (MockClient)'),
         'Code Review',
         'App Store Connect',
@@ -1718,8 +1721,8 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
               "Recherche d'offres avec function calling encadré : l'IA choisit jusqu'à 4 recherches, le code vérifie chaque appel et interroge l'API d'emploi, et le classement final ne peut choisir que de vraies offres récupérées. L'app affiche les recherches lancées.",
             ),
             _tr(
-              'Tested end to end in Chrome and on an Android emulator in CI, plus golden tests, coverage gates and a 20-case eval suite; the Android APK is built and signed by GitHub Actions.',
-              "Testée de bout en bout dans Chrome et sur un émulateur Android en CI, avec tests golden, seuils de couverture et une suite d'évaluation de 20 cas ; l'APK Android est compilé et signé par GitHub Actions.",
+              'CI quality gates on 180+ tests (85%+ Dart and 95%+ server coverage): end to end in Chrome and on an Android emulator, golden tests and a 20-case LLM eval suite, with Sentry monitoring; the Android APK is built and signed by GitHub Actions.',
+              "Contrôles qualité en CI sur 180+ tests (couverture 85 %+ Dart et 95 %+ serveur) : end-to-end dans Chrome et sur un émulateur Android, tests golden et une suite d'evals LLM de 20 cas, avec suivi Sentry ; l'APK Android est compilé et signé par GitHub Actions.",
             ),
           ],
           featured: true,

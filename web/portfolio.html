@@ -668,7 +668,7 @@
             </div>
             <div class="project-desc">Full-stack job-matching app for web and Android: scores a CV against a job ad (0–100% match, APPLY / CAUTION / SKIP verdict, skill gaps), streams tailored cover letters, finds and ranks real job ads, and tracks applications. <a href="https://abir739.github.io/job-fit/" target="_blank">Live demo</a></div>
             <div class="project-bullet">The AI (Gemini) only extracts facts as schema-validated JSON, checked again on the server; the score and verdict come from unit-tested pure Dart rules. A Supabase Edge Function (Deno/TypeScript) keeps the AI key and CV server-side behind Postgres Row Level Security, with rate limits, model fallback and hedged requests.</div>
-            <div class="project-bullet">Job search uses bounded function calling: the AI picks the searches inside a loop that code controls, and can only rank real ads that were fetched. Tested end to end in Chrome and on an Android emulator in CI, with a 20-case eval suite.</div>
+            <div class="project-bullet">Job search uses bounded function calling: the AI picks the searches inside a loop that code controls, and can only rank real ads that were fetched. CI quality gates on 180+ tests (85%+ Dart and 95%+ server coverage, end-to-end on Chrome and Android, golden tests, LLM evals), with Sentry monitoring and Postgres rate limiting.</div>
             <div class="chips" style="margin-top: 8px;">
               <span class="chip">Flutter (Web &amp; Android)</span><span class="chip">Riverpod</span><span class="chip">Supabase</span><span class="chip">Gemini API</span><span class="chip">TypeScript/Deno</span><span class="chip">GitHub Actions</span><span class="chip">Sentry</span>
             </div>
@@ -807,7 +807,7 @@
         </div>
         <div class="skill-group">
           <div class="skill-group-title">Testing, CI/CD &amp; Release</div>
-          <div class="skill-item">Unit &amp; Widget Testing</div>
+          <div class="skill-item">Unit, Widget, Integration (E2E) &amp; Golden Testing · Sentry</div>
           <div class="skill-item">GitLab CI/CD · GitHub Actions · Pages</div>
           <div class="skill-item">Fastlane · Multi-flavor builds</div>
           <div class="skill-item">App Store Connect · TestFlight · Play Console</div>
@@ -815,7 +815,7 @@
         </div>
         <div class="skill-group">
           <div class="skill-group-title">Networking &amp; IoT</div>
-          <div class="skill-item">REST APIs · Dio · Retrofit · Freezed · json_serializable</div>
+          <div class="skill-item">REST APIs · Dio · Retrofit</div>
           <div class="skill-item">WebSockets · Socket.IO</div>
           <div class="skill-item">Bluetooth LE / GATT</div>
           <div class="skill-item">Platform Channels</div>
@@ -836,7 +836,7 @@
           <div class="skill-item">Firebase (Auth, Firestore, FCM) · Hive · SQLite · Drift · Room · Secure Storage</div>
           <div class="skill-item">Offline-first sync (outbox, idempotent push)</div>
           <div class="skill-item">Gemini API · Structured JSON output</div>
-          <div class="skill-item">LLM pipelines · AI agents (Claude Code skills, evals) · Cursor</div>
+          <div class="skill-item">LLM pipelines (structured output, streaming, function calling, evals) · AI agents (Claude Code skills, evals) · Cursor</div>
         </div>
       </div>
     </div>
