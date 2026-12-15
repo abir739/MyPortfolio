@@ -1166,7 +1166,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                   runSpacing: 10,
                   children: [
                     _infoPill(Icons.location_on_outlined,
-                        _tr('Monastir, Tunisia · Open to relocation & remote', 'Monastir, Tunisie · Mobilité internationale et télétravail')),
+                        _tr('Monastir, Tunisia', 'Monastir, Tunisie')),
                     _infoPill(Icons.translate_rounded,
                         _tr('Arabic · French · English', 'Arabe · Français · Anglais')),
                   ],
@@ -1697,25 +1697,29 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
         _Project(
           title: 'Job Fit',
           description: _tr(
-            'Full-stack job-matching app: scores a CV against a job ad (0–100% match, APPLY / CAUTION / SKIP verdict, skill gaps), writes tailored cover letters and ranks real job ads from the JSearch API. It also tracks applications.',
-            "App full-stack qui compare un CV à une offre (score 0–100 %, verdict APPLY / CAUTION / SKIP, compétences manquantes), rédige des lettres de motivation et classe de vraies offres (API JSearch). Elle suit aussi les candidatures.",
+            'Full-stack job-matching app for web and Android: scores a CV against a job ad (0–100% match, APPLY / CAUTION / SKIP verdict, skill gaps), streams tailored cover letters, finds and ranks real job ads, and tracks applications.',
+            "App full-stack web et Android qui compare un CV à une offre (score 0–100 %, verdict APPLY / CAUTION / SKIP, compétences manquantes), rédige des lettres de motivation affichées en direct, trouve et classe de vraies offres, et suit les candidatures.",
           ),
           image: 'assets/images/job_fit.png',
           github: 'https://github.com/abir739/job-fit',
           demo: 'https://abir739.github.io/job-fit/',
-          tech: const ['Flutter Web', 'Riverpod', 'Supabase', 'Gemini API', 'TypeScript', 'PostgreSQL', 'JSearch API', 'GitHub Actions'],
+          tech: const ['Flutter (Web & Android)', 'Riverpod', 'Supabase', 'Gemini API', 'TypeScript/Deno', 'PostgreSQL', 'GitHub Actions', 'Sentry'],
           bullets: [
             _tr(
-              'The AI only extracts facts as schema-validated JSON; the score and verdict are computed by unit-tested pure Dart rules, so the same job always gets the same answer.',
-              "L'IA extrait uniquement des faits en JSON validé par un schéma ; le score et le verdict sont calculés par des règles Dart pures testées unitairement, donc une même offre obtient toujours la même réponse.",
+              'The AI only extracts facts as schema-validated JSON, checked again on the server; the score and verdict come from unit-tested pure Dart rules, so the same facts always give the same verdict.',
+              "L'IA extrait uniquement des faits en JSON validé par un schéma, puis revérifié côté serveur ; le score et le verdict viennent de règles Dart pures testées unitairement, donc les mêmes faits donnent toujours le même verdict.",
             ),
             _tr(
-              'Supabase Edge Function (Deno/TypeScript) keeps the AI key and CV server-side behind Postgres Row Level Security, with model fallback and hedged requests for fast, resilient AI calls.',
-              "Edge Function Supabase (Deno/TypeScript) qui garde la clé IA et le CV côté serveur, protégés par le Row Level Security de Postgres, avec repli entre modèles et requêtes « hedged » pour des appels IA rapides et fiables.",
+              'A Supabase Edge Function keeps the AI key and the CV server-side behind Row Level Security, with rate limits in Postgres, a CORS allowlist, model fallback, hedged requests, and cover letters streamed word by word with a Stop button.',
+              "Une Edge Function Supabase garde la clé IA et le CV côté serveur derrière le Row Level Security, avec limites de débit dans Postgres, liste blanche CORS, repli entre modèles, requêtes « hedged » et lettres de motivation affichées mot à mot avec un bouton Stop.",
             ),
             _tr(
-              'Job search in two steps: a job API (JSearch) returns real open ads, then the AI ranks them, so it never invents postings. CI/CD with GitHub Actions deploys to GitHub Pages.',
-              "Recherche d'offres en deux étapes : une API d'emploi (JSearch) renvoie de vraies offres, puis l'IA les classe, sans jamais inventer d'annonces. CI/CD GitHub Actions avec déploiement sur GitHub Pages.",
+              'Job search with bounded function calling: the AI chooses up to 4 searches, code checks every call and runs the job API, and the final ranking can only pick real ads that were fetched. The app shows which searches ran.',
+              "Recherche d'offres avec function calling encadré : l'IA choisit jusqu'à 4 recherches, le code vérifie chaque appel et interroge l'API d'emploi, et le classement final ne peut choisir que de vraies offres récupérées. L'app affiche les recherches lancées.",
+            ),
+            _tr(
+              'Tested end to end in Chrome and on an Android emulator in CI, plus golden tests, coverage gates and a 20-case eval suite; the Android APK is built and signed by GitHub Actions.',
+              "Testée de bout en bout dans Chrome et sur un émulateur Android en CI, avec tests golden, seuils de couverture et une suite d'évaluation de 20 cas ; l'APK Android est compilé et signé par GitHub Actions.",
             ),
           ],
           featured: true,
@@ -2366,7 +2370,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                 _contactTile(
                   Icons.location_on_outlined,
                   _tr('Location', 'Localisation'),
-                  _tr('Monastir, Tunisia · Open to relocation & remote', 'Monastir, Tunisie · Mobilité internationale et télétravail'),
+                  _tr('Monastir, Tunisia', 'Monastir, Tunisie'),
                   [
                     _chipButton(Icons.visibility_outlined, _tr('View CV', 'Voir le CV'), _viewCV),
                     _chipButton(Icons.download_rounded,
