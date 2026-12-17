@@ -10895,7 +10895,7 @@ break
 case 4:s=l.a
 s===$&&A.a()
 s=A.bh(s,200)
-r=A.bh(A.a_l(l,B.oH,B.I6),24)
+r=A.bh(A.a_l(l,B.oH,B.I5),24)
 q=A.bh(A.a_l(l,B.oH,B.IM),32)
 p=A.bh(l.a,10)
 o=A.bh(l.a,12)
@@ -29753,7 +29753,7 @@ if(e.b){q=t.f
 d=q.a(q.a(B.c6.fT(a2)).h(0,"data"))
 c=A.cF(d.h(0,"message"))
 if(c!=null&&c.length!==0){b=A.aqU(d,"assertiveness")
-e.a.T1(c,B.I3[b==null?0:b])}}a.eG(a3,B.c6.bW(!0))
+e.a.T1(c,B.I2[b==null?0:b])}}a.eG(a3,B.c6.bW(!0))
 return
 case"flutter/navigation":q=a.gcM().b
 p=t.e8
@@ -34043,7 +34043,7 @@ m=A.fE(s.h(0,"fontWeightIndex"))
 l=m!=null?A.asw(m):"normal"
 r=A.as6(s.h(0,"fontSize"))
 if(r==null)r=null
-p=new A.ad8(new A.a05(r,l,A.cF(s.h(0,"fontFamily")),B.I1[o],B.kt[n]))
+p=new A.ad8(new A.a05(r,l,A.cF(s.h(0,"fontFamily")),B.I0[o],B.kt[n]))
 break
 case"TextInput.clearClient":p=B.Ce
 break
@@ -41855,7 +41855,7 @@ h=r[4]
 g=r[5]
 f=r[6]
 e=r[7]
-for(d=l,q=0;q<64;++q,e=f,f=g,g=h,h=b,i=j,j=k,k=d,d=a){c=(e+(((h>>>6|h<<26)^(h>>>11|h<<21)^(h>>>25|h<<7))>>>0)>>>0)+(((h&g^~h&f)>>>0)+(B.Ic[q]+s[q]>>>0)>>>0)>>>0
+for(d=l,q=0;q<64;++q,e=f,f=g,g=h,h=b,i=j,j=k,k=d,d=a){c=(e+(((h>>>6|h<<26)^(h>>>11|h<<21)^(h>>>25|h<<7))>>>0)>>>0)+(((h&g^~h&f)>>>0)+(B.Ib[q]+s[q]>>>0)>>>0)>>>0
 b=i+c>>>0
 a=c+((((d>>>2|d<<30)^(d>>>13|d<<19)^(d>>>22|d<<10))>>>0)+((d&k^d&j^k&j)>>>0)>>>0)>>>0}r.$flags&2&&A.aj(r)
 r[0]=d+l>>>0
@@ -49547,7 +49547,7 @@ A.akZ.prototype={
 $0(){return A.b([],t.q1)},
 $S:210}
 A.Px.prototype={
-gKg(){return B.Ig},
+gKg(){return B.If},
 TB(a){var s,r=this
 switch(a.a){case 0:s=r.d.ax
 break
@@ -68887,7 +68887,7 @@ q.b7()
 q.c7$.E(0,s.gabR())
 s.e=q}return q},
 gOI(){var s=this.f
-return s===$?this.f=new A.agQ(1,B.I0,B.bF):s},
+return s===$?this.f=new A.agQ(1,B.I_,B.bF):s},
 gh8(){var s=this.z
 s=s==null?null:$.bP().d===s
 return s===!0},
@@ -84434,7 +84434,7 @@ r=a0?"Application de r\xe9servation de vacances d\xe9ploy\xe9e depuis le m\xeame
 q=a0?"Application de r\xe9servation de voyages et troisi\xe8me marque livr\xe9e depuis le monorepo white-label, avec son propre flavor, th\xe8me et configuration Firebase, en partageant les packages de r\xe9servation, de paiement et le design system.":"Travel booking app and the third brand shipped from the white-label monorepo, with its own flavor, theme and Firebase config, sharing the booking, payment and design-system packages."
 a0=a0?"Partenaire de transferts et de location de voitures int\xe9gr\xe9 comme fonctionnalit\xe9 dans l'application Tunisie Promo : la r\xe9servation de transferts est en ligne et la location de voitures est en cours.":"Transfer and car rental partner integrated as a feature inside the Tunisie Promo app: transfer booking is live, and car rental is in progress."
 p=t.XG
-a0=A.Y(new A.Z(A.b([new A.jB("Tunisie Promo",s,"assets/images/tunisie_promo.png",B.Ih,"https://play.google.com/store/apps/details?id=com.zenifytrip.tunisiepromo.app&hl=en","https://apps.apple.com/us/app/tunisie-promo-deals-voyage/id6758765132","https://www.tunisiepromo.tn/",!1),new A.jB("Sunshine Vacances",r,"assets/images/sunshine_vacances.png",B.Iy,"https://play.google.com/store/apps/details?id=com.zenifytrip.sunshinevacances.app","https://apps.apple.com/us/app/sunshine-vacances/id6761716491","https://www.sunshinevacances.fr/",!1),new A.jB("ZenifyTrip",q,"assets/images/zenify_trip.png",B.Hc,"https://play.google.com/store/apps/details?id=com.zenify_client_app","https://apps.apple.com/us/app/zenify-trip-app/id6751573931","https://zenifytrip.com/",!1),new A.jB("CityGo",a0,"assets/images/citygo.png",B.Jw,a,a,"https://www.citygo.tn/",!0)],t.Bd),new A.ak8(b),p),p.i("ao.E"))
+a0=A.Y(new A.Z(A.b([new A.jB("Tunisie Promo",s,"assets/images/tunisie_promo.png",B.Ig,"https://play.google.com/store/apps/details?id=com.zenifytrip.tunisiepromo.app&hl=en","https://apps.apple.com/us/app/tunisie-promo-deals-voyage/id6758765132","https://www.tunisiepromo.tn/",!1),new A.jB("Sunshine Vacances",r,"assets/images/sunshine_vacances.png",B.Iy,"https://play.google.com/store/apps/details?id=com.zenifytrip.sunshinevacances.app","https://apps.apple.com/us/app/sunshine-vacances/id6761716491","https://www.sunshinevacances.fr/",!1),new A.jB("ZenifyTrip",q,"assets/images/zenify_trip.png",B.Hc,"https://play.google.com/store/apps/details?id=com.zenify_client_app","https://apps.apple.com/us/app/zenify-trip-app/id6751573931","https://zenifytrip.com/",!1),new A.jB("CityGo",a0,"assets/images/citygo.png",B.Jw,a,a,"https://www.citygo.tn/",!0)],t.Bd),new A.ak8(b),p),p.i("ao.E"))
 a0=b.Dk(a0)
 s=b.R9(b.d?"Projets personnels":"Personal projects")
 r=b.d
@@ -84454,7 +84454,8 @@ p=b.d
 l=p?"Application Flutter qui analyse une photo et ouvre le bon outil : un \xe9diteur de confidentialit\xe9 qui floute, pixellise ou passe en N&B les visages et supprime la localisation, ou un scanner de documents qui trouve la page, la redresse et enregistre plusieurs pages dans un seul PDF avec texte consultable. Tout reste sur le t\xe9l\xe9phone.":"Flutter app that looks at a photo and opens the right tool: a privacy editor that blurs, pixelates or greys out faces and removes location data, or a document scanner that finds the page, flattens it and saves several pages as one PDF with searchable text. Everything runs on the phone."
 k=p?"D\xe9tection de page OpenCV maison (contours, puis contraste papier, puis zone de texte), chaque contour \xe9tant not\xe9 selon son contraste pour ne pas confondre le grain du bois ou le bord d'une table avec la page ; correction de perspective, coins d\xe9pla\xe7ables avec loupe, 4 rendus et PDF multipage.":"Own OpenCV page detection (edges, then paper contrast, then text area), scoring each outline by edge contrast so wood grain or a table edge is not taken for the page; perspective correction, draggable corners with a magnifier, 4 looks and multi-page PDF."
 j=p?"Les visages sont masqu\xe9s selon leur forme r\xe9elle (contours ML Kit) avec flou, pixellisation ou N&B ; un appui inclut ou exclut un visage, annuler/r\xe9tablir, et les donn\xe9es EXIF/GPS sont supprim\xe9es. Une seule analyse ML choisit photo ou document en comparant la surface du texte \xe0 celle des visages.":"Faces are masked in their real shape from ML Kit contours with blur, pixelate or B&W; tap a face to include or exclude it, undo/redo, and EXIF/GPS data is removed. One ML pass decides photo or document by comparing text area with face area."
-k=A.b([k,j,p?"Chaque traitement OpenCV s'ex\xe9cute dans un isolate en arri\xe8re-plan : l'interface reste fluide et une photo est analys\xe9e en moins de 2 s sur un t\xe9l\xe9phone Android milieu de gamme ; 73 tests automatis\xe9s couvrent les r\xe8gles m\xe9tier, le traitement d'image et les \xe9crans.":"Every OpenCV job runs in a background isolate, so the UI stays smooth and a photo is analysed in under 2 s on a mid-range Android phone; 73 automated tests cover the domain rules, the image processing and the screens."],m)
+i=p?"Chaque traitement OpenCV s'ex\xe9cute dans un isolate en arri\xe8re-plan : l'interface reste fluide et une photo est analys\xe9e en moins de 2 s sur un t\xe9l\xe9phone Android milieu de gamme.":"Every OpenCV job runs in a background isolate, so the UI stays smooth and a photo is analysed in under 2 s on a mid-range Android phone."
+k=A.b([k,j,i,p?"Migration de GetX vers Bloc/Cubit, go_router et get_it, un \xe9cran par commit, sans modifier les couches domain et data ; la suite est pass\xe9e de 73 \xe0 157 tests automatis\xe9s couvrant les r\xe8gles m\xe9tier, le traitement d'image, chaque Bloc et Cubit, et les \xe9crans.":"Migrated from GetX to Bloc/Cubit, go_router and get_it, one screen per commit, with no change to the domain and data layers; the test suite grew from 73 to 157 automated tests covering the domain rules, the image processing, every Bloc and Cubit, and the screens."],m)
 p=b.d
 j=p?"Application Flutter offline-first pour les inspections terrain : scan du QR code d'un \xe9quipement, checklist, photos et note, avec ou sans internet. Tout est d'abord enregistr\xe9 sur le t\xe9l\xe9phone puis synchronis\xe9 avec Supabase d\xe8s qu'une connexion est disponible.":"Offline-first Flutter app for field inspections: scan an asset's QR code, fill in a checklist, take photos and add a note, with or without internet. Everything is saved on the phone first and synced with Supabase when a connection is available."
 i=p?"Outbox transactionnelle : chaque modification \xe9crit la ligne et son entr\xe9e de synchronisation dans une seule transaction locale, donc aucun changement ne peut \xeatre perdu.":"Transactional outbox: every edit writes the row and its sync entry in one local transaction, so no change can be saved without being queued."
@@ -84470,7 +84471,7 @@ e=p?"Application de guide touristique avec profils utilisateurs, notifications e
 d=p?"Application de suivi des habitudes quotidiennes avec Provider et stockage local Hive.":"Daily habit tracking app with Provider state management and Hive local storage."
 p=p?"Application quiz cross-platform avec stockage local, syst\xe8me de score et chargement dynamique des questions.":"Cross-platform quiz app with local storage, scoring and dynamic question loading."
 c=t.uo
-r=A.Y(new A.Z(A.b([new A.eR("Job Fit",q,"assets/images/job_fit.png","https://github.com/abir739/job-fit","https://abir739.github.io/job-fit/",a,B.Ip,r,!0),new A.eR("BLE Proximity Tracker",o,"assets/images/ble_tracker.png","https://github.com/abir739/ble-proximity-tracker",a,"assets/images/ble_demo.gif",B.Jd,n,!0),new A.eR("ImageFlow",l,"assets/images/imageflow.png","https://github.com/abir739/imageflow_flutter",a,"assets/images/imageflow_demo.gif",B.HS,k,!0),new A.eR("FieldPilot",j,"assets/images/fieldpilot.png","https://github.com/abir739/fieldpilot",a,a,B.J8,i,!0),new A.eR("KotlinPosApp",h,"assets/images/kotlin-pos-app.png","https://github.com/abir739/kotlin-pos-app",a,a,B.Ib,m,!0),new A.eR("Instagram Clone",g,"assets/images/instagram_clone.png","https://github.com/abir739/Instagram-Clone",a,a,B.HU,B.by,!1),new A.eR("Voyageur App",f,"assets/images/voyageur.png","https://github.com/abir739/Voyageur_app",a,a,B.He,B.by,!1),new A.eR("Guide App",e,"assets/images/guide_app.png","https://github.com/abir739/Guide_app",a,a,B.IQ,B.by,!1),new A.eR("Habit Tracker",d,"assets/images/habit_tracker.png","https://github.com/abir739/Habit-Tracker-Flutter-app",a,a,B.Ia,B.by,!1),new A.eR("Quiz App",p,"assets/images/quiz_app.png","https://github.com/abir739/Quiz_App",a,a,B.Jm,B.by,!1)],t.Xj),new A.ak9(b),c),c.i("ao.E"))
+r=A.Y(new A.Z(A.b([new A.eR("Job Fit",q,"assets/images/job_fit.png","https://github.com/abir739/job-fit","https://abir739.github.io/job-fit/",a,B.Io,r,!0),new A.eR("BLE Proximity Tracker",o,"assets/images/ble_tracker.png","https://github.com/abir739/ble-proximity-tracker",a,"assets/images/ble_demo.gif",B.Jd,n,!0),new A.eR("ImageFlow",l,"assets/images/imageflow.png","https://github.com/abir739/imageflow_flutter",a,"assets/images/imageflow_demo.gif",B.Iq,k,!0),new A.eR("FieldPilot",j,"assets/images/fieldpilot.png","https://github.com/abir739/fieldpilot",a,a,B.J8,i,!0),new A.eR("KotlinPosApp",h,"assets/images/kotlin-pos-app.png","https://github.com/abir739/kotlin-pos-app",a,a,B.Ia,m,!0),new A.eR("Instagram Clone",g,"assets/images/instagram_clone.png","https://github.com/abir739/Instagram-Clone",a,a,B.HT,B.by,!1),new A.eR("Voyageur App",f,"assets/images/voyageur.png","https://github.com/abir739/Voyageur_app",a,a,B.He,B.by,!1),new A.eR("Guide App",e,"assets/images/guide_app.png","https://github.com/abir739/Guide_app",a,a,B.IQ,B.by,!1),new A.eR("Habit Tracker",d,"assets/images/habit_tracker.png","https://github.com/abir739/Habit-Tracker-Flutter-app",a,a,B.I9,B.by,!1),new A.eR("Quiz App",p,"assets/images/quiz_app.png","https://github.com/abir739/Quiz_App",a,a,B.Jm,B.by,!1)],t.Xj),new A.ak9(b),c),c.i("ao.E"))
 return b.rU(A.cB(A.b([a3,a0,B.Qn,s,b.Dk(r)],t.p),B.W,B.A),"projects",a2,a1)},
 LN(a,b){var s=null,r=this.e?B.E:B.m
 r=A.V(15,r.m()>>>16&255,r.m()>>>8&255,r.m()&255)
@@ -84683,7 +84684,7 @@ o=b?"ENSI \xb7 Services municipaux":"ENSI \xb7 Municipal Services App"
 n=b?h:i
 m=b?"Oct. 2021 \u2013 Mars 2022":"Oct 2021 \u2013 Mar 2022"
 l=b?"Livr\xe9 des applications Flutter web et mobile pour la digitalisation des services municipaux (billetterie, rendez-vous, chat en temps r\xe9el), avec Provider et Hive pour la gestion d'\xe9tat et le stockage local.":"Delivered Flutter web and mobile apps digitalizing municipal services (ticketing, appointments, real-time chat) using Provider and Hive for state management and local storage."
-B.b.P(c,new A.rO(A.b([new A.jE(a,j,a0,a1,!1,a2,B.IH),new A.jE(a3,a4,a5,a6,!1,a7,B.Iq),new A.jE(a8,o,n,m,!1,A.b([l,b?"Int\xe9gr\xe9 Firebase (Authentication, FCM, Firestore) et Google Maps pour concevoir un syst\xe8me bas\xe9 sur les r\xf4les, permettant la synchronisation en temps r\xe9el, le signalement d\u2019incidents et le partage de m\xe9dias.":"Integrated Firebase (Authentication, FCM, Firestore) and Google Maps to build a role-based system, enabling real-time data sync, incident reporting and media uploads."],s),B.IP)],r),q).ghg().fX(0,new A.ajR(e,f),p))
+B.b.P(c,new A.rO(A.b([new A.jE(a,j,a0,a1,!1,a2,B.IH),new A.jE(a3,a4,a5,a6,!1,a7,B.Ip),new A.jE(a8,o,n,m,!1,A.b([l,b?"Int\xe9gr\xe9 Firebase (Authentication, FCM, Firestore) et Google Maps pour concevoir un syst\xe8me bas\xe9 sur les r\xf4les, permettant la synchronisation en temps r\xe9el, le signalement d\u2019incidents et le partage de m\xe9dias.":"Integrated Firebase (Authentication, FCM, Firestore) and Google Maps to build a role-based system, enabling real-time data sync, incident reporting and media uploads."],s),B.IP)],r),q).ghg().fX(0,new A.ajR(e,f),p))
 g=f?g/2-1:13
 b=e.e?B.E:B.m
 b=A.V(B.c.aw(127.5),b.m()>>>16&255,b.m()>>>8&255,b.m()&255)
@@ -88910,8 +88911,8 @@ B.Hg=s([255,216,255],t.Z)
 B.Gq=new A.lT(2,"jpeg")
 B.GB=new A.j3(B.Gq,!1,3,"jpeg")
 B.Go=new A.ko(B.Hg,B.GB,3,"jpeg")
-B.I_=s([82,73,70,70,null,null,null,null,87,69,66,80],t.Z)
-B.Gk=new A.ko(B.I_,B.ot,4,"webp")
+B.HZ=s([82,73,70,70,null,null,null,null,87,69,66,80],t.Z)
+B.Gk=new A.ko(B.HZ,B.ot,4,"webp")
 B.HR=s([66,77],t.Z)
 B.Gr=new A.lT(4,"bmp")
 B.Gz=new A.j3(B.Gr,!1,6,"bmp")
@@ -88921,12 +88922,11 @@ B.m5=new A.Em(0,"named")
 B.Ay=new A.Em(1,"anonymous")
 B.HO=s([B.m5,B.Ay],A.ar("z<Em>"))
 B.Iu=s([0.41233895,0.35762064,0.18051042],t.n)
-B.I8=s([0.2126,0.7152,0.0722],t.n)
+B.I7=s([0.2126,0.7152,0.0722],t.n)
 B.Jv=s([0.01932141,0.11916382,0.95034478],t.n)
-B.d1=s([B.Iu,B.I8,B.Jv],t.zg)
+B.d1=s([B.Iu,B.I7,B.Jv],t.zg)
 B.oE=s([0,4,12,1,5,13,3,7,15],t.t)
-B.HS=s(["Flutter","OpenCV","ML Kit","OCR","GetX","Hive","Isolates","Clean Architecture"],t.s)
-B.HU=s(["Flutter","Firebase","Firestore","Storage","GetX"],t.s)
+B.HT=s(["Flutter","Firebase","Firestore","Storage","GetX"],t.s)
 B.XC=new A.fB(0,1)
 B.XH=new A.fB(0.5,1)
 B.XK=new A.fB(0.5375,0.75)
@@ -88938,31 +88938,31 @@ B.XL=new A.fB(0.8875,0.25)
 B.XJ=new A.fB(0.925,0.5)
 B.XD=new A.fB(0.9625,0.75)
 B.XE=new A.fB(1,1)
-B.I0=s([B.XC,B.XH,B.XK,B.XM,B.XI,B.XG,B.XF,B.XL,B.XJ,B.XD,B.XE],A.ar("z<fB>"))
+B.I_=s([B.XC,B.XH,B.XK,B.XM,B.XI,B.XG,B.XF,B.XL,B.XJ,B.XD,B.XE],A.ar("z<fB>"))
 B.cF=new A.kU(0,"left")
 B.eb=new A.kU(1,"right")
 B.dj=new A.kU(2,"center")
 B.fx=new A.kU(3,"justify")
 B.aP=new A.kU(4,"start")
 B.fy=new A.kU(5,"end")
-B.I1=s([B.cF,B.eb,B.dj,B.fx,B.aP,B.fy],A.ar("z<kU>"))
-B.Ie=s([2,1.13276676],t.n)
+B.I0=s([B.cF,B.eb,B.dj,B.fx,B.aP,B.fy],A.ar("z<kU>"))
+B.Id=s([2,1.13276676],t.n)
 B.Hi=s([2.18349805,1.20311921],t.n)
 B.Jb=s([2.33888662,1.28698796],t.n)
 B.Jf=s([2.48660575,1.36351941],t.n)
-B.I4=s([2.62226596,1.44717976],t.n)
-B.I9=s([2.7514899,1.53385819],t.n)
+B.I3=s([2.62226596,1.44717976],t.n)
+B.I8=s([2.7514899,1.53385819],t.n)
 B.IF=s([3.36298265,1.98288283],t.n)
-B.Ii=s([4.08649929,2.23811846],t.n)
+B.Ih=s([4.08649929,2.23811846],t.n)
 B.Iw=s([4.85481134,2.47563463],t.n)
-B.I7=s([5.62945551,2.72948597],t.n)
-B.If=s([6.43023796,2.98020421],t.n)
-B.oF=s([B.Ie,B.Hi,B.Jb,B.Jf,B.I4,B.I9,B.IF,B.Ii,B.Iw,B.I7,B.If],t.zg)
-B.I3=s([B.j2,B.j3],A.ar("z<w4>"))
-B.I6=s([18,15,10,12,15,18,15,12,12],t.n)
-B.Ia=s(["Flutter","Provider","Hive"],t.s)
-B.Ib=s(["Kotlin","Jetpack Compose","CameraX","ML Kit","Hilt","Room","Retrofit","Coroutines","MVVM"],t.s)
-B.Ic=s([1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298],t.t)
+B.I6=s([5.62945551,2.72948597],t.n)
+B.Ie=s([6.43023796,2.98020421],t.n)
+B.oF=s([B.Id,B.Hi,B.Jb,B.Jf,B.I3,B.I8,B.IF,B.Ih,B.Iw,B.I6,B.Ie],t.zg)
+B.I2=s([B.j2,B.j3],A.ar("z<w4>"))
+B.I5=s([18,15,10,12,15,18,15,12,12],t.n)
+B.I9=s(["Flutter","Provider","Hive"],t.s)
+B.Ia=s(["Kotlin","Jetpack Compose","CameraX","ML Kit","Hilt","Room","Retrofit","Coroutines","MVVM"],t.s)
+B.Ib=s([1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298],t.t)
 B.aH=new A.ej(0,"icon")
 B.aW=new A.ej(1,"input")
 B.af=new A.ej(2,"label")
@@ -88974,8 +88974,8 @@ B.aQ=new A.ej(7,"suffixIcon")
 B.bO=new A.ej(8,"helperError")
 B.bP=new A.ej(9,"counter")
 B.cI=new A.ej(10,"container")
-B.Ig=s([B.aH,B.aW,B.af,B.b3,B.b4,B.b5,B.a9,B.aQ,B.bO,B.bP,B.cI],A.ar("z<ej>"))
-B.Ih=s(["Flutter","Riverpod","Firebase","Socket.IO","Hive","GoRouter"],t.s)
+B.If=s([B.aH,B.aW,B.af,B.b3,B.b4,B.b5,B.a9,B.aQ,B.bO,B.bP,B.cI],A.ar("z<ej>"))
+B.Ig=s(["Flutter","Riverpod","Firebase","Socket.IO","Hive","GoRouter"],t.s)
 B.JB=new A.ks("en",null,"US")
 B.oG=s([B.JB],t.ss)
 B.oH=s([0,41,61,101,131,181,251,301,360],t.n)
@@ -88986,9 +88986,10 @@ B.Xt=new A.l9(6,0.11)
 B.Xr=new A.l9(8,0.12)
 B.Xq=new A.l9(12,0.14)
 B.oI=s([B.Xp,B.Xu,B.Xs,B.Xt,B.Xr,B.Xq],A.ar("z<l9>"))
-B.Ip=s(["Flutter (Web & Android)","Riverpod","Supabase","Gemini API","TypeScript/Deno","PostgreSQL","GitHub Actions","Sentry"],t.s)
+B.Io=s(["Flutter (Web & Android)","Riverpod","Supabase","Gemini API","TypeScript/Deno","PostgreSQL","GitHub Actions","Sentry"],t.s)
 B.oJ=s([0,21,51,121,151,191,271,321,360],t.n)
-B.Iq=s(["PHP","Laravel","MySQL","Bootstrap"],t.s)
+B.Ip=s(["PHP","Laravel","MySQL","Bootstrap"],t.s)
+B.Iq=s(["Flutter","Bloc/Cubit","OpenCV","ML Kit","OCR","GoRouter","Hive","Isolates","Clean Architecture"],t.s)
 B.Ir=s([-1,0,0,1,0,0,-1,0,1,0,0,0,-1,1,0,1,1,1,1,0],t.n)
 B.AS=new A.Hb(2,"outer")
 B.mU=new A.r(0.09803921568627451,0,0,0,B.f)
@@ -89076,10 +89077,10 @@ B.Bj=new A.cU(0.75,B.c5,B.mU,B.LZ,1.5)
 B.Jg=s([B.Bj],t.sq)
 B.f1=s([B.cP,B.cs,B.fJ,B.fK,B.j1],t.QP)
 B.Jm=s(["Flutter","Dart","Local Storage"],t.s)
-B.HV=s([0.001200833568784504,0.002389694492170889,0.0002795742885861124],t.n)
+B.HU=s([0.001200833568784504,0.002389694492170889,0.0002795742885861124],t.n)
 B.IT=s([0.0005891086651375999,0.0029785502573438758,0.0003270666104008398],t.n)
-B.I5=s([0.00010146692491640572,0.0005364214359186694,0.0032979401770712076],t.n)
-B.Jq=s([B.HV,B.IT,B.I5],t.zg)
+B.I4=s([0.00010146692491640572,0.0005364214359186694,0.0032979401770712076],t.n)
+B.Jq=s([B.HU,B.IT,B.I4],t.zg)
 B.Jr=s([45,95,45,20,45,90,45,45,45],t.n)
 B.Js=s([120,120,20,45,20,15,20,120,120],t.n)
 B.dU=new A.fY(0,"controlModifier")
@@ -89655,37 +89656,37 @@ B.IC=s([8589934850,8589934850,8589934851,null],t.Z)
 B.uN=new A.dm(["*",B.Hw,"+",B.Hx,"-",B.Hy,".",B.Hz,"/",B.HA,"0",B.HB,"1",B.HC,"2",B.HE,"3",B.HG,"4",B.HH,"5",B.HI,"6",B.HJ,"7",B.HK,"8",B.HL,"9",B.HN,"Alt",B.Iz,"AltGraph",B.Hl,"ArrowDown",B.Hm,"ArrowLeft",B.Hn,"ArrowRight",B.Ho,"ArrowUp",B.Hp,"Clear",B.Hu,"Control",B.IA,"Delete",B.Hk,"End",B.Hq,"Enter",B.Hj,"Home",B.Hr,"Insert",B.Hv,"Meta",B.IB,"PageDown",B.Hs,"PageUp",B.Ht,"Shift",B.IC],A.ar("dm<v,U<q?>>"))
 B.HM=s([B.oU,null,null,B.uA],t.L)
 B.J9=s([B.um,null,null,B.uB],t.L)
-B.Id=s([B.un,null,null,B.uC],t.L)
+B.Ic=s([B.un,null,null,B.uC],t.L)
 B.ID=s([B.uo,null,null,B.d5],t.L)
 B.Hb=s([B.up,null,null,B.uD],t.L)
 B.Jo=s([B.uq,null,null,B.kG],t.L)
 B.Jk=s([B.ur,null,null,B.fb],t.L)
-B.HT=s([B.us,null,null,B.d6],t.L)
+B.HS=s([B.us,null,null,B.d6],t.L)
 B.Ju=s([B.ut,null,null,B.fc],t.L)
 B.Jj=s([B.uu,null,null,B.d7],t.L)
 B.HQ=s([B.uv,null,null,B.kH],t.L)
 B.Hh=s([B.uw,null,null,B.d8],t.L)
-B.I2=s([B.ux,null,null,B.fd],t.L)
+B.I1=s([B.ux,null,null,B.fd],t.L)
 B.Ja=s([B.uy,null,null,B.d9],t.L)
 B.Je=s([B.uz,null,null,B.fe],t.L)
-B.HW=s([B.f9,B.f9,B.hN,null],t.L)
+B.HV=s([B.f9,B.f9,B.hN,null],t.L)
 B.Jp=s([B.hJ,null,B.hJ,null],t.L)
-B.Ij=s([B.bW,null,null,B.d6],t.L)
-B.Ik=s([B.bL,null,null,B.d7],t.L)
-B.Il=s([B.bM,null,null,B.d8],t.L)
+B.Ii=s([B.bW,null,null,B.d6],t.L)
+B.Ij=s([B.bL,null,null,B.d7],t.L)
+B.Ik=s([B.bM,null,null,B.d8],t.L)
 B.Jt=s([B.bX,null,null,B.d9],t.L)
 B.Jh=s([B.kA,null,null,B.kH],t.L)
-B.HX=s([B.f8,B.f8,B.hM,null],t.L)
+B.HW=s([B.f8,B.f8,B.hM,null],t.L)
 B.IN=s([B.aT,null,null,B.d5],t.L)
-B.Im=s([B.d2,null,null,B.fb],t.L)
+B.Il=s([B.d2,null,null,B.fb],t.L)
 B.HP=s([B.hI,null,null,B.kF],t.L)
-B.In=s([B.d3,null,null,B.fd],t.L)
+B.Im=s([B.d3,null,null,B.fd],t.L)
 B.Ji=s([B.f7,null,null,B.kG],t.L)
-B.HY=s([B.fa,B.fa,B.hO,null],t.L)
-B.Io=s([B.f5,null,null,B.fc],t.L)
+B.HX=s([B.fa,B.fa,B.hO,null],t.L)
+B.In=s([B.f5,null,null,B.fc],t.L)
 B.IU=s([B.f6,null,null,B.fe],t.L)
-B.HZ=s([B.cA,B.cA,B.d4,null],t.L)
-B.Li=new A.dm(["*",B.HM,"+",B.J9,"-",B.Id,".",B.ID,"/",B.Hb,"0",B.Jo,"1",B.Jk,"2",B.HT,"3",B.Ju,"4",B.Jj,"5",B.HQ,"6",B.Hh,"7",B.I2,"8",B.Ja,"9",B.Je,"Alt",B.HW,"AltGraph",B.Jp,"ArrowDown",B.Ij,"ArrowLeft",B.Ik,"ArrowRight",B.Il,"ArrowUp",B.Jt,"Clear",B.Jh,"Control",B.HX,"Delete",B.IN,"End",B.Im,"Enter",B.HP,"Home",B.In,"Insert",B.Ji,"Meta",B.HY,"PageDown",B.Io,"PageUp",B.IU,"Shift",B.HZ],A.ar("dm<v,U<e?>>"))
+B.HY=s([B.cA,B.cA,B.d4,null],t.L)
+B.Li=new A.dm(["*",B.HM,"+",B.J9,"-",B.Ic,".",B.ID,"/",B.Hb,"0",B.Jo,"1",B.Jk,"2",B.HS,"3",B.Ju,"4",B.Jj,"5",B.HQ,"6",B.Hh,"7",B.I1,"8",B.Ja,"9",B.Je,"Alt",B.HV,"AltGraph",B.Jp,"ArrowDown",B.Ii,"ArrowLeft",B.Ij,"ArrowRight",B.Ik,"ArrowUp",B.Jt,"Clear",B.Jh,"Control",B.HW,"Delete",B.IN,"End",B.Il,"Enter",B.HP,"Home",B.Im,"Insert",B.Ji,"Meta",B.HX,"PageDown",B.In,"PageUp",B.IU,"Shift",B.HY],A.ar("dm<v,U<e?>>"))
 B.LR={KeyA:0,KeyB:1,KeyC:2,KeyD:3,KeyE:4,KeyF:5,KeyG:6,KeyH:7,KeyI:8,KeyJ:9,KeyK:10,KeyL:11,KeyM:12,KeyN:13,KeyO:14,KeyP:15,KeyQ:16,KeyR:17,KeyS:18,KeyT:19,KeyU:20,KeyV:21,KeyW:22,KeyX:23,KeyY:24,KeyZ:25,Digit1:26,Digit2:27,Digit3:28,Digit4:29,Digit5:30,Digit6:31,Digit7:32,Digit8:33,Digit9:34,Digit0:35,Minus:36,Equal:37,BracketLeft:38,BracketRight:39,Backslash:40,Semicolon:41,Quote:42,Backquote:43,Comma:44,Period:45,Slash:46}
 B.uO=new A.bG(B.LR,["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z","1","2","3","4","5","6","7","8","9","0","-","=","[","]","\\",";","'","`",",",".","/"],t.li)
 B.LO={Abort:0,Again:1,AltLeft:2,AltRight:3,ArrowDown:4,ArrowLeft:5,ArrowRight:6,ArrowUp:7,AudioVolumeDown:8,AudioVolumeMute:9,AudioVolumeUp:10,Backquote:11,Backslash:12,Backspace:13,BracketLeft:14,BracketRight:15,BrightnessDown:16,BrightnessUp:17,BrowserBack:18,BrowserFavorites:19,BrowserForward:20,BrowserHome:21,BrowserRefresh:22,BrowserSearch:23,BrowserStop:24,CapsLock:25,Comma:26,ContextMenu:27,ControlLeft:28,ControlRight:29,Convert:30,Copy:31,Cut:32,Delete:33,Digit0:34,Digit1:35,Digit2:36,Digit3:37,Digit4:38,Digit5:39,Digit6:40,Digit7:41,Digit8:42,Digit9:43,DisplayToggleIntExt:44,Eject:45,End:46,Enter:47,Equal:48,Escape:49,Esc:50,F1:51,F10:52,F11:53,F12:54,F13:55,F14:56,F15:57,F16:58,F17:59,F18:60,F19:61,F2:62,F20:63,F21:64,F22:65,F23:66,F24:67,F3:68,F4:69,F5:70,F6:71,F7:72,F8:73,F9:74,Find:75,Fn:76,FnLock:77,GameButton1:78,GameButton10:79,GameButton11:80,GameButton12:81,GameButton13:82,GameButton14:83,GameButton15:84,GameButton16:85,GameButton2:86,GameButton3:87,GameButton4:88,GameButton5:89,GameButton6:90,GameButton7:91,GameButton8:92,GameButton9:93,GameButtonA:94,GameButtonB:95,GameButtonC:96,GameButtonLeft1:97,GameButtonLeft2:98,GameButtonMode:99,GameButtonRight1:100,GameButtonRight2:101,GameButtonSelect:102,GameButtonStart:103,GameButtonThumbLeft:104,GameButtonThumbRight:105,GameButtonX:106,GameButtonY:107,GameButtonZ:108,Help:109,Home:110,Hyper:111,Insert:112,IntlBackslash:113,IntlRo:114,IntlYen:115,KanaMode:116,KeyA:117,KeyB:118,KeyC:119,KeyD:120,KeyE:121,KeyF:122,KeyG:123,KeyH:124,KeyI:125,KeyJ:126,KeyK:127,KeyL:128,KeyM:129,KeyN:130,KeyO:131,KeyP:132,KeyQ:133,KeyR:134,KeyS:135,KeyT:136,KeyU:137,KeyV:138,KeyW:139,KeyX:140,KeyY:141,KeyZ:142,KeyboardLayoutSelect:143,Lang1:144,Lang2:145,Lang3:146,Lang4:147,Lang5:148,LaunchApp1:149,LaunchApp2:150,LaunchAssistant:151,LaunchControlPanel:152,LaunchMail:153,LaunchScreenSaver:154,MailForward:155,MailReply:156,MailSend:157,MediaFastForward:158,MediaPause:159,MediaPlay:160,MediaPlayPause:161,MediaRecord:162,MediaRewind:163,MediaSelect:164,MediaStop:165,MediaTrackNext:166,MediaTrackPrevious:167,MetaLeft:168,MetaRight:169,MicrophoneMuteToggle:170,Minus:171,NonConvert:172,NumLock:173,Numpad0:174,Numpad1:175,Numpad2:176,Numpad3:177,Numpad4:178,Numpad5:179,Numpad6:180,Numpad7:181,Numpad8:182,Numpad9:183,NumpadAdd:184,NumpadBackspace:185,NumpadClear:186,NumpadClearEntry:187,NumpadComma:188,NumpadDecimal:189,NumpadDivide:190,NumpadEnter:191,NumpadEqual:192,NumpadMemoryAdd:193,NumpadMemoryClear:194,NumpadMemoryRecall:195,NumpadMemoryStore:196,NumpadMemorySubtract:197,NumpadMultiply:198,NumpadParenLeft:199,NumpadParenRight:200,NumpadSubtract:201,Open:202,PageDown:203,PageUp:204,Paste:205,Pause:206,Period:207,Power:208,PrintScreen:209,PrivacyScreenToggle:210,Props:211,Quote:212,Resume:213,ScrollLock:214,Select:215,SelectTask:216,Semicolon:217,ShiftLeft:218,ShiftRight:219,ShowAllWindows:220,Slash:221,Sleep:222,Space:223,Super:224,Suspend:225,Tab:226,Turbo:227,Undo:228,WakeUp:229,ZoomToggle:230}

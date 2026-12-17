@@ -1760,7 +1760,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
           image: 'assets/images/imageflow.png',
           github: 'https://github.com/abir739/imageflow_flutter',
           demoGif: 'assets/images/imageflow_demo.gif',
-          tech: const ['Flutter', 'OpenCV', 'ML Kit', 'OCR', 'GetX', 'Hive', 'Isolates', 'Clean Architecture'],
+          tech: const ['Flutter', 'Bloc/Cubit', 'OpenCV', 'ML Kit', 'OCR', 'GoRouter', 'Hive', 'Isolates', 'Clean Architecture'],
           bullets: [
             _tr(
               'Own OpenCV page detection (edges, then paper contrast, then text area), scoring each outline by edge contrast so wood grain or a table edge is not taken for the page; perspective correction, draggable corners with a magnifier, 4 looks and multi-page PDF.',
@@ -1771,8 +1771,12 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
               "Les visages sont masqués selon leur forme réelle (contours ML Kit) avec flou, pixellisation ou N&B ; un appui inclut ou exclut un visage, annuler/rétablir, et les données EXIF/GPS sont supprimées. Une seule analyse ML choisit photo ou document en comparant la surface du texte à celle des visages.",
             ),
             _tr(
-              'Every OpenCV job runs in a background isolate, so the UI stays smooth and a photo is analysed in under 2 s on a mid-range Android phone; 73 automated tests cover the domain rules, the image processing and the screens.',
-              "Chaque traitement OpenCV s'exécute dans un isolate en arrière-plan : l'interface reste fluide et une photo est analysée en moins de 2 s sur un téléphone Android milieu de gamme ; 73 tests automatisés couvrent les règles métier, le traitement d'image et les écrans.",
+              'Every OpenCV job runs in a background isolate, so the UI stays smooth and a photo is analysed in under 2 s on a mid-range Android phone.',
+              "Chaque traitement OpenCV s'exécute dans un isolate en arrière-plan : l'interface reste fluide et une photo est analysée en moins de 2 s sur un téléphone Android milieu de gamme.",
+            ),
+            _tr(
+              'Migrated from GetX to Bloc/Cubit, go_router and get_it, one screen per commit, with no change to the domain and data layers; the test suite grew from 73 to 157 automated tests covering the domain rules, the image processing, every Bloc and Cubit, and the screens.',
+              "Migration de GetX vers Bloc/Cubit, go_router et get_it, un écran par commit, sans modifier les couches domain et data ; la suite est passée de 73 à 157 tests automatisés couvrant les règles métier, le traitement d'image, chaque Bloc et Cubit, et les écrans.",
             ),
           ],
           featured: true,
